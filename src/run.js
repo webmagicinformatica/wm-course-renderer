@@ -14,9 +14,12 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/;
 const log = (m) => console.log(`[render] ${m}`);
 
-function sign(secret, id) {
+// HMAC over method, render id, endpoint, timestamp and the body's SHA-256: a signature fits one request only.
+function sign(secret, id, method, action, body = "") {
   const ts = Math.floor(Date.now() / 1000).toString();
-  const sig = crypto.createHmac("sha256", secret).update(`${id}.${ts}`).digest("hex");
+  const bodyHash = crypto.createHash("sha256").update(body).digest("hex");
+  const msg = `${method}\n${id}\n${action}\n${ts}\n${bodyHash}`;
+  const sig = crypto.createHmac("sha256", secret).update(msg).digest("hex");
   return { "X-Render-Timestamp": ts, "X-Render-Signature": sig };
 }
 
@@ -46,7 +49,7 @@ async function http(url, opts, { tries = 3, timeoutMs = 60000, what = "request" 
 
 async function main() {
   const id = (process.env.RENDER_ID || "").trim();
-  const base = (process.env.LMS_URL || "https://webmagicinformatica.com").trim().replace(/\/+$/, "");
+  const base = (process.env.LMS_URL || "https://api.webmagicinformatica.com").trim().replace(/\/+$/, "");
   const secret = process.env.RENDER_SHARED_SECRET || "";
   const server = process.env.GITHUB_SERVER_URL || "https://github.com";
   const runUrl = process.env.GITHUB_REPOSITORY && process.env.GITHUB_RUN_ID ? `${server}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : undefined;
@@ -58,17 +61,18 @@ async function main() {
   const api = `${base}/api/course-studio/render/${id}`;
   const secrets = [secret];
   const callback = async (body) => {
+    const payload = JSON.stringify({ ...body, run_url: runUrl });
     await http(`${api}/callback`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...sign(secret, id) },
-      body: JSON.stringify({ ...body, run_url: runUrl }),
+      headers: { "Content-Type": "application/json", ...sign(secret, id, "POST", "callback", payload) },
+      body: payload,
     }, { what: "callback", timeoutMs: 30000 });
   };
 
   let stage = "fetch";
   try {
     log("fetching job");
-    const res = await http(`${api}/job`, { headers: { Accept: "application/json", ...sign(secret, id) } }, { what: "job fetch" });
+    const res = await http(`${api}/job`, { headers: { Accept: "application/json", ...sign(secret, id, "GET", "job") } }, { what: "job fetch" });
     const job = await res.json();
     const up = job && job.upload ? job.upload : {};
     for (const u of [up.video_put_url, up.captions_put_url]) {

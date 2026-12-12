@@ -20,7 +20,7 @@ runner ── POST .../callback {status: "done", seconds, run_url}   (or {status
 | Where | Name | What |
 |---|---|---|
 | Settings → Secrets and variables → Actions → **Secrets** | `RENDER_SHARED_SECRET` | The render secret the LMS shows once in Course studio settings |
-| Settings → Secrets and variables → Actions → **Variables** | `LMS_URL` (optional) | LMS base URL; defaults to `https://webmagicinformatica.com` |
+| Settings → Secrets and variables → Actions → **Variables** | `LMS_URL` (optional) | LMS base URL; defaults to `https://api.webmagicinformatica.com` (the API host, not the website) |
 
 The LMS needs a fine-grained GitHub token for this repository with **Actions: read and write** to start
 `render.yml`. Nothing else is configured here.
@@ -33,7 +33,8 @@ with Playwright's Chromium, caches pip, npm and the Kokoro model, then runs `nod
 One run per render id (`concurrency: render-<id>`), 120-minute timeout, `contents: read` only.
 
 Requests are signed: `X-Render-Timestamp` (unix seconds) and
-`X-Render-Signature = hex(HMAC-SHA256(RENDER_SHARED_SECRET, "<render_id>.<timestamp>"))`.
+`X-Render-Signature = hex(HMAC-SHA256(RENDER_SHARED_SECRET, "<METHOD>\n<render_id>\n<job|callback>\n<timestamp>\n<sha256 hex of the body>"))`.
+A signature fits only the one request it was made for.
 Any failure after the job is fetched is reported to the LMS as `{status: "failed", error}` (short text with
 URLs and secrets stripped) and the run exits 1.
 

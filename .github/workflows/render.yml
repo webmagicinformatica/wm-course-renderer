@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      LMS_URL: ${{ vars.LMS_URL || 'https://webmagicinformatica.com' }}
+      LMS_URL: ${{ vars.LMS_URL || 'https://api.webmagicinformatica.com' }}
       HF_HOME: ${{ github.workspace }}/.hf-cache
     steps:
       - name: Check render id
