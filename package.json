@@ -1,0 +1,19 @@
+{
+  "name": "wm-course-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Renders narrated lesson videos (Kokoro voice, HTML scenes, Chromium, ffmpeg) for the WebMagic LMS course studio.",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "render:sample": "node src/cli.js render --job examples/sample-job.json --out out/sample",
+    "check": "node --check src/*.js && node src/cli.js validate --job examples/sample-job.json"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.2.6",
+    "@fontsource/jetbrains-mono": "5.2.6",
+    "@fontsource/outfit": "5.2.6",
+    "playwright": "1.63.0"
+  }
+}

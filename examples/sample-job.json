@@ -1,0 +1,49 @@
+{
+  "lesson_title": "APIs: How Apps Talk to Each Other",
+  "course_title": "Backend Basics",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "script": {
+    "id": "sample-apis",
+    "title": "APIs: How Apps Talk to Each Other",
+    "subtitle": "Requests, responses and the two styles you'll meet first",
+    "lines": [
+      { "id": "t1", "scene": "title", "emo": "warm", "text": "How does a weather app know tomorrow's forecast? It asks another program, through an API." },
+      { "id": "w1", "scene": "what", "emo": "warm", "text": "An API is a menu of requests that one program can make to another." },
+      { "id": "w2", "scene": "what", "emo": "warm", "text": "You send a request, and you get a response back, usually as JSON." },
+      { "id": "f1", "scene": "flow", "emo": "calm", "text": "Here's one request, start to finish. Your app calls the API. The server does the work, reads the database, and sends the answer back." },
+      { "id": "c1", "scene": "code", "emo": "calm", "text": "In Python, we import requests, send the request, and read the JSON.", "cap": "In Python: import requests, send the request, read the JSON." },
+      { "id": "c2", "scene": "code", "emo": "calm", "text": "Then we print the temperature." },
+      { "id": "v1", "scene": "styles", "emo": "calm", "text": "You'll meet two common styles. REST uses many fixed URLs. GraphQL uses one endpoint, and the client asks for exactly the fields it needs." },
+      { "id": "q1", "scene": "quiz", "emo": "warm", "text": "Quick question. Your app needs only a user's name, from a big profile. Which style lets you ask for just that one field?" },
+      { "id": "q2", "scene": "quiz", "emo": "warm", "text": "GraphQL. You ask for the name field, and that's all you get back." },
+      { "id": "r1", "scene": "recap", "emo": "calm", "text": "So, an API is a menu of requests. You send a request and get a response. And the style decides how you ask." },
+      { "id": "o1", "scene": "outro", "emo": "warm", "text": "Next, we'll call a real API together." }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      { "id": "title", "template": "title", "title": "APIs: How Apps Talk to Each Other", "cues": [] },
+      { "id": "what", "template": "bullets", "title": "What an API is",
+        "items": ["A **menu** of requests one program can make", "You send a **request**", "You get a **response**, usually JSON"],
+        "cues": [{ "line": "w1", "keyword": "menu", "action": "show" }, { "line": "w2", "keyword": "send", "action": "show" }, { "line": "w2", "keyword": "response", "action": "show" }] },
+      { "id": "flow", "template": "diagram", "title": "One request, start to finish",
+        "items": ["Your app -> API: request", "API -> Server", "Server -> Database"],
+        "cues": [{ "line": "f1", "keyword": "app", "action": "show" }, { "line": "f1", "keyword": "server", "action": "show" }, { "line": "f1", "keyword": "database", "action": "show" }] },
+      { "id": "code", "template": "code", "title": "Calling an API in Python", "language": "python",
+        "code": "import requests\n\nresp = requests.get(\"https://api.example.com/weather?city=Pune\")\ndata = resp.json()\n\nprint(data[\"temp_c\"])  # 31",
+        "cues": [{ "line": "c1", "keyword": "import", "action": "show" }, { "line": "c1", "keyword": "send", "action": "show" }, { "line": "c2", "keyword": "print", "action": "show" }] },
+      { "id": "styles", "template": "compare", "title": "Two styles you'll meet",
+        "items": ["REST | GraphQL", "Many fixed URLs | One endpoint", "The server decides the shape | The client asks for exact fields"],
+        "cues": [{ "line": "v1", "keyword": "REST", "action": "show" }, { "line": "v1", "keyword": "GraphQL", "action": "show" }] },
+      { "id": "quiz", "template": "quiz", "title": "Your app needs only a user's name. Which style lets you ask for just that field?",
+        "items": ["REST", "GraphQL", "Neither, you always get everything"], "answer": "B",
+        "cues": [{ "line": "q2", "keyword": "GraphQL", "action": "answer" }] },
+      { "id": "recap", "template": "recap", "title": "Quick recap",
+        "items": ["An API is a menu of requests", "Send a request, get a response", "The style decides how you ask"],
+        "cues": [{ "line": "r1", "keyword": "menu", "action": "show" }, { "line": "r1", "keyword": "send", "action": "show" }, { "line": "r1", "keyword": "style", "action": "show" }] },
+      { "id": "outro", "template": "outro", "title": "Thanks for watching", "items": ["Next: calling a real API together"], "cues": [] }
+    ]
+  },
+  "upload": { "video_put_url": "", "captions_put_url": "" }
+}
