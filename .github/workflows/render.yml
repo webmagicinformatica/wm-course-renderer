@@ -1,0 +1,77 @@
+# Renders one lesson video for the LMS course studio. Started by the LMS (workflow_dispatch) with only a
+# render id; the job itself is fetched at run time with an HMAC signature. Logs print progress only.
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      render_id:
+        description: "Render id (UUID) issued by the LMS"
+        required: true
+        type: string
+
+run-name: render ${{ inputs.render_id }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ inputs.render_id }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LMS_URL: ${{ vars.LMS_URL || 'https://webmagicinformatica.com' }}
+      HF_HOME: ${{ github.workspace }}/.hf-cache
+    steps:
+      - name: Check render id
+        env:
+          RID: ${{ inputs.render_id }}
+        run: |
+          if [[ ! "$RID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+            echo "render_id is not a UUID"; exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: System packages (ffmpeg, espeak-ng)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng > /dev/null
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Python packages (Kokoro, CPU torch)
+        run: pip install -q --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Node packages and Chromium
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium > /dev/null
+
+      - name: Cache Kokoro model
+        uses: actions/cache@v4
+        with:
+          path: .hf-cache
+          key: kokoro-82m-v1
+
+      - name: Render and upload
+        env:
+          RENDER_ID: ${{ inputs.render_id }}
+          RENDER_SHARED_SECRET: ${{ secrets.RENDER_SHARED_SECRET }}
+          RENDER_PYTHON: python
+        run: node src/run.js

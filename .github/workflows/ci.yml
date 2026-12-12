@@ -1,0 +1,84 @@
+# Proves the engine works: renders the bundled sample lesson (real Kokoro voice) and keeps the MP4.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf-cache
+      RENDER_PYTHON: python
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: System packages (ffmpeg, espeak-ng)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng > /dev/null
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Python packages (Kokoro, CPU torch)
+        run: pip install -q --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Node packages and Chromium
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium > /dev/null
+
+      - name: Cache Kokoro model
+        uses: actions/cache@v4
+        with:
+          path: .hf-cache
+          key: kokoro-82m-v1
+
+      - name: Syntax and job check
+        run: |
+          for f in src/*.js src/page/engine.js; do node --check "$f"; done
+          python -m py_compile src/voice.py
+          node src/cli.js validate --job examples/sample-job.json
+
+      - name: Render the sample lesson
+        run: |
+          node src/cli.js render --job examples/sample-job.json --out out/sample
+          node src/cli.js render --job examples/sample-job.json --out out/sample --stills auto
+
+      - name: Check the output
+        run: |
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,sample_rate -of default=nw=1 out/sample/lesson.mp4
+          head -n 1 out/sample/lesson.vtt | grep -qx WEBVTT
+          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/sample/lesson.mp4)
+          awk -v d="$dur" 'BEGIN { exit !(d > 40) }'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-lesson
+          path: |
+            out/sample/lesson.mp4
+            out/sample/lesson.vtt
+            out/sample/lesson.srt
+            out/sample/stills/*.png
+          retention-days: 14
