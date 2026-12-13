@@ -57,6 +57,7 @@ One JSON object:
 | `script` | yes | `{ "id", "title", "subtitle", "lines": [...] }` |
 | `scene_plan` | yes | `{ "scenes": [...] }` |
 | `upload` | **no** | must not be present |
+| `hold` | optional | `true` keeps the file out of the daily run until the owner approves (a sample run with `only` still renders it); remove it to publish |
 
 ### Lines (`script.lines`)
 

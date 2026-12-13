@@ -393,6 +393,17 @@ test("plan: order.txt first, then alphabetical; file names numeric; _ folders ig
   assert.equal(jobs.plan({ dir, state: {}, limit: 2 }).picked.length, 2);
 });
 
+test("plan: an English job with \"hold\": true waits for the owner; `only` still renders it; hold must be boolean", () => {
+  const { dir, ids } = fixtureJobs();
+  const file = path.join(dir, "beta", `001-${ids.b1}.json`);
+  fs.writeFileSync(file, JSON.stringify({ ...JSON.parse(fs.readFileSync(file, "utf8")), hold: true }));
+  assert.deepEqual(jobs.plan({ dir, state: {}, limit: 30 }).picked.map((p) => p.lesson_id), [ids.z1, ids.b2, ids.b10, ids.a1]);
+  assert.equal(jobs.validateJobFile(file).errors.length, 0);
+  assert.deepEqual(jobs.plan({ dir, only: jobs.rel(file) }).picked.map((p) => p.lesson_id), [ids.b1]);
+  fs.writeFileSync(file, JSON.stringify({ ...JSON.parse(fs.readFileSync(file, "utf8")), hold: "yes" }));
+  assert.match(jobs.validateJobFile(file).errors.join(), /hold must be true or false/);
+});
+
 test("plan: skips published, picks youtube-pending only when YouTube is configured", () => {
   const { dir, ids } = fixtureJobs();
   const state = { [ids.z1]: { youtube_id: "abcdefghijk", blob: true }, [ids.b1]: { youtube_id: null, blob: true }, [ids.b2]: { skipped: true, blob: false, youtube_id: null } };

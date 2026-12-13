@@ -42,6 +42,7 @@ function validateJobFile(file, { raw, pronounce } = {}) {
   if (typeof raw.course_url !== "string" || !/^https:\/\/[^\s<>"]+$/.test(raw.course_url)) errors.push("course_url must be an https URL");
   if (typeof raw.lesson_title !== "string" || !raw.lesson_title.trim()) errors.push("lesson_title is missing");
   if (raw.upload !== undefined) errors.push("upload must not be set in a job file");
+  if (raw.hold !== undefined && typeof raw.hold !== "boolean") errors.push("hold must be true or false");
   if (raw.voice !== undefined && raw.voice !== VOICE) errors.push(`voice must be "${VOICE}" (or left out)`);
   if (!raw.scene_plan || !Array.isArray(raw.scene_plan.scenes)) errors.push("scene_plan.scenes is missing");
 
@@ -205,6 +206,7 @@ function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasL
     if (picked.length >= limit) break;
     const v = validateJobFile(e.file, { pronounce });
     if (v.errors.length || seen.has(v.lessonId)) { invalid.push({ file: rel(e.file), errors: v.errors.length ? v.errors : ["duplicate lesson_id"] }); continue; }
+    if (v.raw && v.raw.hold === true) continue; // "hold": true, waiting for the owner's OK (sample runs use `only`)
     seen.add(v.lessonId);
     picked.push({ file: rel(e.file), lesson_id: v.lessonId, mode: needs(state[v.lessonId], { hasYouTube, hasLms }) });
   }
