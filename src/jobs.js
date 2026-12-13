@@ -211,10 +211,18 @@ function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasL
     picked.push({ file: rel(e.file), lesson_id: v.lessonId, mode: needs(state[v.lessonId], { hasYouTube, hasLms }) });
   }
   if (hasLms) {
+    // English job file per lesson: a lesson whose English job is held gets no second-language video either
+    // (its English video can already be in Blob from a sample run with `only`)
+    const english = new Map();
+    for (const e of all.filter((x) => !x.lang)) {
+      const m = e.name.match(FILE);
+      if (m) english.set(m[2].toLowerCase(), e.file);
+    }
     for (const e of all.filter((x) => x.lang)) {
       const id = e.name.match(LANG_FILE)[2].toLowerCase();
       if (!needsLang(state[id], e.lang)) continue;
       if (heldLang(e.file)) continue; // "hold": true, waiting for the owner's OK (sample runs use `only`)
+      if (english.has(id) && heldLang(english.get(id))) continue; // the English job is held
       if (picked.length >= limit) break;
       const v = validateLangFile(e.file, { pronounce });
       if (v.errors.length) { invalid.push({ file: rel(e.file), errors: v.errors }); continue; }

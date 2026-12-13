@@ -474,6 +474,20 @@ test("checkLang: missing lines, Latin letters in the voice text, wrong lesson", 
   assert.match(lang.checkLang(en, { ...tr, voice: "kokoro:am_fenrir" }, "hi").join(";"), /voice/);
 });
 
+test("plan: no Hindi video for a lesson whose English job is held (even after an English sample run)", () => {
+  const { hiFile, enFile } = hindiFixture();
+  const dir = path.dirname(path.dirname(hiFile));
+  const course = path.join(dir, "example");
+  fs.renameSync(path.dirname(hiFile), course);
+  const en = path.join(course, path.basename(enFile));
+  fs.writeFileSync(en, JSON.stringify({ ...JSON.parse(fs.readFileSync(en, "utf8")), course_slug: "example", hold: true }));
+  const pick = (state) => jobs.plan({ dir, state, limit: 30, hasLms: true }).picked.map((p) => [p.mode, p.lang || null]);
+  assert.deepEqual(pick({}), []);
+  assert.deepEqual(pick({ [ID]: { blob: true, youtube_id: null } }), []); // English in Blob from an `only` sample
+  fs.writeFileSync(en, JSON.stringify({ ...JSON.parse(fs.readFileSync(en, "utf8")), hold: false }));
+  assert.deepEqual(pick({ [ID]: { blob: true, youtube_id: null } }), [["lang", "hi"]]);
+});
+
 test("plan: Hindi only after the English video is in Blob, and only once", () => {
   const { hiFile } = hindiFixture();
   const dir = path.dirname(path.dirname(hiFile));

@@ -193,7 +193,7 @@ private `webmagicinformatica/wm-lms` repository (`tools/curriculum`, "Curriculum
    `jobs/order.txt` go first, in that order, then the others alphabetically; within a course, by file name.
    Folders starting with `_` are ignored. Invalid files are skipped and listed in the run summary.
    A file with `"hold": true` is skipped until someone removes the hold (a run with `only` still renders it,
-   for a sample).
+   for a sample). While an English job is held, its lesson's second-language files are skipped too.
    A lesson is pending when it has no state entry, or when it has `blob: true` but no `youtube_id` and
    YouTube is configured (then only the YouTube upload is done). If nothing is pending, the run stops there.
 2. **video** (a matrix, 20 at a time, 120 min each, `fail-fast: false`): renders the MP4 and WebVTT, then
