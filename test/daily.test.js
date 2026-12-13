@@ -64,7 +64,9 @@ function fakeRender() {
 async function run(env, opts = {}) {
   const lines = [];
   const orig = console.log;
-  console.log = (...a) => lines.push(a.join(" "));
+  // "::add-mask::<value>" is a GitHub Actions command (it is consumed by the runner and never shown in the log);
+  // it is only printed when GITHUB_ACTIONS is set, so it is left out of the leak check.
+  console.log = (...a) => { const l = a.join(" "); if (!l.startsWith("::add-mask::")) lines.push(l); };
   try {
     const res = await processJob({ file: EXAMPLE, env: { LMS_URL: "https://lms.test", ...env }, render: fakeRender(), outDir: path.join(tmp(), "out"), state: opts.state || {}, ytSendOpts: { baseDelayMs: 1 } });
     const text = lines.join("\n") + JSON.stringify(res);
