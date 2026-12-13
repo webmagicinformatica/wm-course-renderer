@@ -8,6 +8,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { render } = require("./pipeline");
+const { clean } = require("./net");
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // plain http only to this machine (local tests against a mock LMS)
@@ -21,14 +22,6 @@ function sign(secret, id, method, action, body = "") {
   const msg = `${method}\n${id}\n${action}\n${ts}\n${bodyHash}`;
   const sig = crypto.createHmac("sha256", secret).update(msg).digest("hex");
   return { "X-Render-Timestamp": ts, "X-Render-Signature": sig };
-}
-
-// short, secret-free error text for the LMS and the log
-function clean(msg, secrets) {
-  let s = String(msg || "error");
-  for (const x of secrets) if (x) s = s.split(x).join("[redacted]");
-  s = s.replace(/https?:\/\/\S+/g, "[url]").replace(/sig=[^&\s]+/gi, "sig=[redacted]").replace(/\s+/g, " ").trim();
-  return s.slice(0, 300);
 }
 
 async function http(url, opts, { tries = 3, timeoutMs = 60000, what = "request" } = {}) {
