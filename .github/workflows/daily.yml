@@ -42,7 +42,9 @@ jobs:
           LIMIT: ${{ inputs.limit || vars.VIDEOS_PER_DAY || 30 }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'unlisted' }}
           HAS_LMS: ${{ secrets.LMS_PIPELINE_TOKEN != '' }}
-          HAS_YT: ${{ secrets.YT_CLIENT_ID != '' && secrets.YT_CLIENT_SECRET != '' && secrets.YT_REFRESH_TOKEN != '' }}
+          # YouTube is switched off (owner, 13 Dec 2026): videos stay in the LMS's Blob storage and
+          # play in the site's own player. The YouTube code is kept but never runs.
+          HAS_YT: 'false'
         run: node src/daily.js plan
 
   video:
@@ -110,10 +112,6 @@ jobs:
           FILE: ${{ matrix.file }}
           LMS_URL: ${{ vars.LMS_URL || 'https://api.webmagicinformatica.com' }}
           LMS_PIPELINE_TOKEN: ${{ secrets.LMS_PIPELINE_TOKEN }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'unlisted' }}
           RENDER_PYTHON: python
           DAILY_RESULT_DIR: ${{ runner.temp }}/result
           DAILY_KEEP_DIR: ${{ runner.temp }}/dry-run

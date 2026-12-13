@@ -5,7 +5,7 @@ scene plan into a narrated 1080p MP4 with WebVTT captions, on free GitHub Action
 
 This repository holds the engine and no keys. Course-studio renders fetch the lesson from the LMS at run
 time and send the results straight to Azure Blob storage. The [daily pipeline](#daily-pipeline) instead reads
-lesson job files committed to `jobs/` (public lesson content) and publishes to Blob and YouTube.
+lesson job files committed to `jobs/` (public lesson content) and publishes to the LMS's Blob storage. (YouTube upload is switched off; the code is kept but the workflow never runs it.)
 
 ```
 LMS ──workflow_dispatch(render_id)──► render.yml (ubuntu-latest)
