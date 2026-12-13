@@ -38,8 +38,8 @@ function mockFetch(routes) {
 }
 
 const is = (method, re) => (c) => c.method === method && re.test(c.url);
-const lmsRoutes = ({ uploadStatus = 200, attach = 200 } = {}) => [
-  [is("POST", /^https:\/\/lms\.test\/api\/video-pipeline\/lessons\/[0-9a-f-]+\/upload$/), { status: uploadStatus, body: uploadStatus === 200 ? { upload_id: "up-1", video_put_url: `https://blob.test/v.mp4?${SAS}`, captions_put_url: `https://blob.test/v.vtt?${SAS}`, expires_at: "2026-12-14T00:00:00Z" } : { detail: "conflict" } }],
+const lmsRoutes = ({ uploadStatus = 200, attach = 200, detail = "This lesson already has a video." } = {}) => [
+  [is("POST", /^https:\/\/lms\.test\/api\/video-pipeline\/lessons\/[0-9a-f-]+\/upload$/), { status: uploadStatus, body: uploadStatus === 200 ? { upload_id: "up-1", video_put_url: `https://blob.test/v.mp4?${SAS}`, captions_put_url: `https://blob.test/v.vtt?${SAS}`, expires_at: "2026-12-14T00:00:00Z" } : { detail } }],
   [is("PUT", /^https:\/\/blob\.test\//), { status: 201 }],
   [is("POST", /\/attach$/), typeof attach === "function" ? attach : { status: attach, body: {} }],
 ];
@@ -189,6 +189,14 @@ test("409 from the LMS upload: skipped, no blob, no YouTube", async () => {
   const calls = mockFetch([...lmsRoutes({ uploadStatus: 409 }), ...ytRoutes()]);
   const { res } = await run(SECRETS);
   assert.equal(res.status, "skipped");
+  assert.equal(calls.length, 1);
+});
+
+test("409 'claim first' from the LMS upload: failed (stays pending), not skipped", async () => {
+  const calls = mockFetch([...lmsRoutes({ uploadStatus: 409, detail: "Claim this lesson first: it has no live claim." }), ...ytRoutes()]);
+  const { res } = await run(SECRETS);
+  assert.equal(res.status, "failed");
+  assert.match(res.error, /Claim this lesson first/);
   assert.equal(calls.length, 1);
 });
 
