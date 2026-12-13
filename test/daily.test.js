@@ -1,0 +1,367 @@
+// Unit tests for the daily pipeline with a mocked fetch: YouTube request building, the LMS flow,
+// state merging and planning. No network, no render.   node test/daily.test.js
+const assert = require("assert/strict");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const yt = require("../src/youtube");
+const jobs = require("../src/jobs");
+const { processJob } = require("../src/daily");
+
+const EXAMPLE = path.join(__dirname, "..", "jobs", "_example", "001-3f6c2a1e-8b4d-4c7a-9e2f-5a1b7c9d0e42.json");
+const ID = "3f6c2a1e-8b4d-4c7a-9e2f-5a1b7c9d0e42";
+const SECRETS = { LMS_PIPELINE_TOKEN: "lms-token-SECRET-123", YT_CLIENT_ID: "client-id-abc.apps.googleusercontent.com", YT_CLIENT_SECRET: "client-SECRET-xyz", YT_REFRESH_TOKEN: "1//refresh-SECRET-token" };
+const SAS = "sv=2024&sig=SASSIGNATURE123";
+const ACCESS = "ya29.ACCESS-SECRET";
+const SESSION = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&upload_id=SESSION-SECRET";
+
+const tests = [];
+const test = (name, fn) => tests.push({ name, fn });
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "daily-test-"));
+
+// fetch mock: a list of [matcher, responder]; records every call
+function mockFetch(routes) {
+  const calls = [];
+  global.fetch = async (url, opts = {}) => {
+    const call = { url: String(url), method: opts.method || "GET", headers: opts.headers || {}, body: opts.body };
+    calls.push(call);
+    for (const [match, respond] of routes) {
+      if (match(call)) {
+        const r = typeof respond === "function" ? await respond(call) : respond;
+        if (r instanceof Error) throw r;
+        return new Response(r.body === undefined ? null : typeof r.body === "string" ? r.body : JSON.stringify(r.body), { status: r.status || 200, headers: r.headers || {} });
+      }
+    }
+    throw new Error(`unexpected fetch ${call.method} ${call.url}`);
+  };
+  return calls;
+}
+
+const is = (method, re) => (c) => c.method === method && re.test(c.url);
+const lmsRoutes = ({ uploadStatus = 200, attach = 200 } = {}) => [
+  [is("POST", /^https:\/\/lms\.test\/api\/video-pipeline\/lessons\/[0-9a-f-]+\/upload$/), { status: uploadStatus, body: uploadStatus === 200 ? { upload_id: "up-1", video_put_url: `https://blob.test/v.mp4?${SAS}`, captions_put_url: `https://blob.test/v.vtt?${SAS}`, expires_at: "2026-12-14T00:00:00Z" } : { detail: "conflict" } }],
+  [is("PUT", /^https:\/\/blob\.test\//), { status: 201 }],
+  [is("POST", /\/attach$/), typeof attach === "function" ? attach : { status: attach, body: {} }],
+];
+const ytRoutes = ({ init = null } = {}) => [
+  [is("POST", /^https:\/\/oauth2\.googleapis\.com\/token$/), { body: { access_token: ACCESS, expires_in: 3599 } }],
+  [is("POST", /^https:\/\/www\.googleapis\.com\/upload\/youtube\/v3\/videos\?uploadType=resumable&part=snippet,status$/), init || { status: 200, headers: { Location: SESSION } }],
+  [is("PUT", /upload_id=SESSION-SECRET/), { status: 200, body: { id: "dQw4w9WgXcQ" } }],
+  [is("POST", /\/youtube\/v3\/captions\?uploadType=multipart&part=snippet$/), { body: { id: "cap1" } }],
+];
+
+function fakeRender() {
+  return async (raw, { out }) => {
+    fs.mkdirSync(out, { recursive: true });
+    const mp4 = path.join(out, "lesson.mp4"), vtt = path.join(out, "lesson.vtt");
+    fs.writeFileSync(mp4, Buffer.alloc(1000, 7));
+    fs.writeFileSync(vtt, "WEBVTT\n\n00:00:01.000 --> 00:00:02.000\nhello\n");
+    return { mp4, vtt, seconds: 241.6 };
+  };
+}
+
+// runs processJob with console output captured, and checks no secret reached it
+async function run(env, opts = {}) {
+  const lines = [];
+  const orig = console.log;
+  console.log = (...a) => lines.push(a.join(" "));
+  try {
+    const res = await processJob({ file: EXAMPLE, env: { LMS_URL: "https://lms.test", ...env }, render: fakeRender(), outDir: path.join(tmp(), "out"), state: opts.state || {}, ytSendOpts: { baseDelayMs: 1 } });
+    const text = lines.join("\n") + JSON.stringify(res);
+    for (const s of [...Object.values(SECRETS), SAS, "SASSIGNATURE123", ACCESS, "SESSION-SECRET", "dQw4w9WgXcQ\n"]) assert.ok(!lines.join("\n").includes(s), `log leaked a secret`);
+    for (const s of [SECRETS.LMS_PIPELINE_TOKEN, SECRETS.YT_REFRESH_TOKEN, ACCESS, SAS]) assert.ok(!text.includes(s), "result leaked a secret");
+    assert.ok(!lines.join("\n").includes("dQw4w9WgXcQ"), "log printed the YouTube id");
+    return { res, lines };
+  } finally { console.log = orig; }
+}
+
+// ---------- YouTube request building ----------
+
+test("video metadata: snippet and status", () => {
+  const m = yt.videoMetadata({ title: "T", description: "D", tags: ["a", "b"] }, "public");
+  assert.deepEqual(m, {
+    snippet: { title: "T", description: "D", tags: ["a", "b"], categoryId: "27", defaultLanguage: "en", defaultAudioLanguage: "en" },
+    status: { privacyStatus: "public", selfDeclaredMadeForKids: false, embeddable: true },
+  });
+  assert.equal(yt.videoMetadata({ title: "T", description: "D" }, "everyone").status.privacyStatus, "unlisted");
+});
+
+test("token exchange: form body to oauth2.googleapis.com", async () => {
+  const calls = mockFetch([[is("POST", /oauth2\.googleapis\.com\/token/), { body: { access_token: ACCESS } }]]);
+  const t = await yt.accessToken({ clientId: "cid", clientSecret: "cs", refreshToken: "rt" });
+  assert.equal(t, ACCESS);
+  assert.equal(calls[0].headers["Content-Type"], "application/x-www-form-urlencoded");
+  const p = new URLSearchParams(calls[0].body);
+  assert.deepEqual(Object.fromEntries(p), { client_id: "cid", client_secret: "cs", refresh_token: "rt", grant_type: "refresh_token" });
+});
+
+test("token exchange: invalid_grant is reported by reason only", async () => {
+  mockFetch([[is("POST", /token/), { status: 400, body: { error: "invalid_grant", error_description: "Token has been expired or revoked." } }]]);
+  await assert.rejects(yt.accessToken({ clientId: "a", clientSecret: "b", refreshToken: "c" }), (e) => e.message === "youtube token: HTTP 400 invalid_grant" && !e.quota);
+});
+
+test("resumable upload: init headers and body, then PUT of the bytes", async () => {
+  const dir = tmp();
+  const file = path.join(dir, "v.mp4");
+  fs.writeFileSync(file, Buffer.alloc(1234, 1));
+  const calls = mockFetch(ytRoutes());
+  const up = await yt.uploadVideo({ token: ACCESS, file, meta: { title: "T", description: "D", tags: ["x"] }, privacy: "unlisted" });
+  assert.equal(up.id, "dQw4w9WgXcQ");
+  const [init, put] = calls;
+  assert.equal(init.headers.Authorization, `Bearer ${ACCESS}`);
+  assert.equal(init.headers["X-Upload-Content-Type"], "video/mp4");
+  assert.equal(init.headers["X-Upload-Content-Length"], "1234");
+  assert.equal(JSON.parse(init.body).snippet.categoryId, "27");
+  assert.equal(put.method, "PUT");
+  assert.equal(put.body.length, 1234);
+  assert.equal(put.headers["Content-Range"], undefined);
+});
+
+test("resumable upload: resumes after a network error from the reported offset", async () => {
+  const data = Buffer.alloc(500, 2);
+  let n = 0;
+  const calls = mockFetch([
+    [(c) => c.method === "PUT" && c.headers["Content-Range"] === "bytes */500", { status: 308, headers: { Range: "bytes=0-199" } }],
+    [(c) => c.method === "PUT", () => (++n === 1 ? new TypeError("fetch failed") : { status: 201, body: { id: "abcdefghijk" } })],
+  ]);
+  const id = await yt.sendBytes(SESSION, data, { baseDelayMs: 1 });
+  assert.equal(id, "abcdefghijk");
+  const last = calls[calls.length - 1];
+  assert.equal(last.headers["Content-Range"], "bytes 200-499/500");
+  assert.equal(last.body.length, 300);
+});
+
+test("resumable upload: quotaExceeded and uploadLimitExceeded are flagged as quota", async () => {
+  for (const reason of ["quotaExceeded", "uploadLimitExceeded"]) {
+    mockFetch([[is("POST", /videos/), { status: 403, body: { error: { code: 403, message: "x", errors: [{ reason, message: "x" }] } } }]]);
+    await assert.rejects(yt.startUpload(ACCESS, {}, 10), (e) => e.quota === true && e.reason === reason);
+  }
+});
+
+test("captions: multipart/related body with snippet then the VTT", async () => {
+  const dir = tmp();
+  const file = path.join(dir, "c.vtt");
+  fs.writeFileSync(file, "WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nhi\n");
+  const calls = mockFetch([[is("POST", /captions/), { body: { id: "c1" } }]]);
+  await yt.uploadCaptions({ token: ACCESS, videoId: "VID12345678", file });
+  const c = calls[0];
+  const b = c.headers["Content-Type"].match(/^multipart\/related; boundary=(\S+)$/)[1];
+  const body = c.body.toString();
+  assert.ok(body.startsWith(`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n`));
+  assert.ok(body.includes(JSON.stringify({ snippet: { videoId: "VID12345678", language: "en", name: "English" } })));
+  assert.ok(body.includes("\r\nContent-Type: application/octet-stream\r\n\r\nWEBVTT"));
+  assert.ok(body.endsWith(`\r\n--${b}--\r\n`));
+});
+
+// ---------- the per-lesson flow ----------
+
+test("full run: LMS upload, blob PUTs, attach blob, YouTube, captions, attach youtube", async () => {
+  const calls = mockFetch([...lmsRoutes(), ...ytRoutes()]);
+  const { res } = await run({ ...SECRETS, YT_PRIVACY: "unlisted" });
+  assert.equal(res.status, "published");
+  assert.equal(res.blob, true);
+  assert.equal(res.youtube_id, "dQw4w9WgXcQ");
+  assert.equal(res.duration_seconds, 242);
+  const seq = calls.map((c) => `${c.method} ${c.url.replace(/\?.*/, "").replace(/^https:\/\/[^/]+/, "")}`);
+  assert.deepEqual(seq, [
+    `POST /api/video-pipeline/lessons/${ID}/upload`,
+    "PUT /v.mp4", "PUT /v.vtt",
+    `POST /api/video-pipeline/lessons/${ID}/attach`,
+    "POST /token", "POST /upload/youtube/v3/videos", "PUT /upload/youtube/v3/videos", "POST /upload/youtube/v3/captions",
+    `POST /api/video-pipeline/lessons/${ID}/attach`,
+  ]);
+  assert.equal(calls[0].headers["X-Pipeline-Token"], SECRETS.LMS_PIPELINE_TOKEN);
+  assert.equal(calls[1].headers["x-ms-blob-type"], "BlockBlob");
+  assert.equal(calls[1].headers["Content-Type"], "video/mp4");
+  assert.equal(calls[2].headers["Content-Type"], "text/vtt");
+  assert.deepEqual(JSON.parse(calls[3].body), { source: "blob", upload_id: "up-1", duration_seconds: 242 });
+  const meta = JSON.parse(calls[5].body);
+  const job = JSON.parse(fs.readFileSync(EXAMPLE, "utf8"));
+  assert.equal(meta.snippet.title, job.youtube.title);
+  assert.deepEqual(meta.snippet.tags, job.youtube.tags);
+  assert.equal(meta.status.privacyStatus, "unlisted");
+  assert.deepEqual(JSON.parse(calls[8].body), { source: "youtube", youtube_id: "dQw4w9WgXcQ", duration_seconds: 242 });
+});
+
+test("409 from the LMS upload: skipped, no blob, no YouTube", async () => {
+  const calls = mockFetch([...lmsRoutes({ uploadStatus: 409 }), ...ytRoutes()]);
+  const { res } = await run(SECRETS);
+  assert.equal(res.status, "skipped");
+  assert.equal(calls.length, 1);
+});
+
+test("LMS 5xx is retried", async () => {
+  let n = 0;
+  const routes = lmsRoutes();
+  routes.unshift([is("POST", /\/upload$/), () => (++n === 1 ? { status: 503 } : routes[1][1])]);
+  const calls = mockFetch(routes);
+  const { res } = await run({ LMS_PIPELINE_TOKEN: SECRETS.LMS_PIPELINE_TOKEN });
+  assert.equal(res.status, "published");
+  assert.equal(calls.filter((c) => /\/upload$/.test(c.url)).length, 2);
+});
+
+test("YouTube quota: blob kept, partial, no more YouTube calls; state makes it pending for YouTube", async () => {
+  const calls = mockFetch([...lmsRoutes(), ...ytRoutes({ init: { status: 403, body: { error: { errors: [{ reason: "quotaExceeded" }] } } } })]);
+  const { res } = await run(SECRETS);
+  assert.equal(res.status, "partial");
+  assert.equal(res.blob, true);
+  assert.equal(res.youtube_id, null);
+  assert.equal(res.quota, true);
+  assert.match(res.error, /quotaExceeded/);
+  assert.equal(calls.filter((c) => /googleapis\.com\/upload/.test(c.url)).length, 1);
+  const { state } = jobs.mergeResults({}, [res], { run: "1", now: "T" });
+  assert.deepEqual(state[ID], { youtube_id: null, blob: true, duration_seconds: 242, at: "T", run: "1" });
+  assert.equal(jobs.needs(state[ID], { hasYouTube: true, hasLms: true }), "youtube");
+  assert.equal(jobs.needs(state[ID], { hasYouTube: false, hasLms: true }), null);
+});
+
+test("youtube-only rerun: no LMS upload, YouTube then attach youtube", async () => {
+  const calls = mockFetch([...lmsRoutes(), ...ytRoutes()]);
+  const { res } = await run(SECRETS, { state: { [ID]: { youtube_id: null, blob: true, at: "T", run: "1" } } });
+  assert.equal(res.status, "published");
+  assert.equal(res.blob, true);
+  assert.ok(!calls.some((c) => /\/upload$/.test(c.url) || /blob\.test/.test(c.url)));
+  assert.equal(JSON.parse(calls[calls.length - 1].body).source, "youtube");
+});
+
+test("attach youtube fails: partial with yt_attach false, then an attach-only run", async () => {
+  mockFetch([...lmsRoutes({ attach: (c) => (JSON.parse(c.body).source === "youtube" ? { status: 400, body: {} } : { status: 200, body: {} }) }), ...ytRoutes()]);
+  const { res } = await run(SECRETS);
+  assert.equal(res.status, "partial");
+  assert.equal(res.yt_attach, false);
+  const { state } = jobs.mergeResults({}, [res], { run: "1", now: "T" });
+  assert.equal(state[ID].yt_attach, false);
+  assert.equal(jobs.needs(state[ID], { hasLms: true, hasYouTube: true }), "attach");
+  const calls = mockFetch(lmsRoutes());
+  let rendered = false;
+  const r2 = await processJob({ file: EXAMPLE, env: { LMS_URL: "https://lms.test", ...SECRETS }, render: async () => { rendered = true; }, state });
+  assert.equal(rendered, false);
+  assert.equal(r2.status, "attached");
+  assert.equal(calls.length, 1);
+  assert.deepEqual(JSON.parse(calls[0].body), { source: "youtube", youtube_id: "dQw4w9WgXcQ", duration_seconds: 242 });
+  const s3 = jobs.mergeResults(state, [r2], { run: "2", now: "T2" }).state;
+  assert.equal(s3[ID].yt_attach, undefined);
+  assert.equal(jobs.needs(s3[ID], { hasLms: true, hasYouTube: true }), null);
+});
+
+test("dry run: neither target configured, MP4 kept, state untouched", async () => {
+  const calls = mockFetch([]);
+  const keep = path.join(tmp(), "keep");
+  const res = await processJob({ file: EXAMPLE, env: { LMS_URL: "https://lms.test" }, render: fakeRender(), outDir: path.join(tmp(), "o"), keepDir: keep, state: {} });
+  assert.equal(res.status, "dry_run");
+  assert.equal(calls.length, 0);
+  assert.ok(fs.existsSync(path.join(keep, "lesson.mp4")) && fs.existsSync(path.join(keep, "lesson.vtt")));
+  assert.equal(jobs.mergeResults({}, [res]).changed.length, 0);
+});
+
+test("errors are cleaned: SAS URL in a failure never reaches the result", async () => {
+  mockFetch([...lmsRoutes().slice(0, 1), [is("PUT", /blob\.test/), new TypeError(`connect failed https://blob.test/v.mp4?${SAS}`)]]);
+  const { res } = await run({ LMS_PIPELINE_TOKEN: SECRETS.LMS_PIPELINE_TOKEN });
+  assert.equal(res.status, "failed");
+  assert.match(res.error, /^blob upload: video upload failed/);
+});
+
+// ---------- state and planning ----------
+
+test("mergeResults: statuses", () => {
+  const prev = { "11111111-1111-4111-8111-111111111111": { youtube_id: null, blob: true, at: "old", run: "0" } };
+  const r = [
+    { lesson_id: "11111111-1111-4111-8111-111111111111", status: "published", youtube_id: "abcdefghijk", blob: true, duration_seconds: 300.4 },
+    { lesson_id: "22222222-2222-4222-8222-222222222222", status: "failed", error: "x" },
+    { lesson_id: "33333333-3333-4333-8333-333333333333", status: "skipped" },
+    { lesson_id: "44444444-4444-4444-8444-444444444444", status: "published", youtube_id: "zyxwvutsrqp", blob: false },
+    { lesson_id: "not-a-uuid", status: "published", blob: true },
+    { lesson_id: "55555555-5555-4555-8555-555555555555", status: "published", youtube_id: "bad id <script>", blob: true },
+  ];
+  const { state, changed } = jobs.mergeResults(prev, r, { run: "9", now: "NOW" });
+  assert.deepEqual(state["11111111-1111-4111-8111-111111111111"], { youtube_id: "abcdefghijk", blob: true, duration_seconds: 300, at: "NOW", run: "9" });
+  assert.equal(state["22222222-2222-4222-8222-222222222222"], undefined);
+  assert.deepEqual(state["33333333-3333-4333-8333-333333333333"], { youtube_id: null, blob: false, skipped: true, at: "NOW", run: "9" });
+  assert.deepEqual(state["44444444-4444-4444-8444-444444444444"], { youtube_id: "zyxwvutsrqp", blob: false, at: "NOW", run: "9" });
+  assert.equal(state["55555555-5555-4555-8555-555555555555"].youtube_id, null);
+  assert.equal(changed.length, 4);
+  assert.equal(jobs.needs(state["33333333-3333-4333-8333-333333333333"], { hasYouTube: true, hasLms: true }), null);
+});
+
+test("writeState/readState round trip, sorted keys", () => {
+  const f = path.join(tmp(), "state", "published.json");
+  jobs.writeState({ b: { blob: true }, a: { blob: false } }, f);
+  assert.deepEqual(Object.keys(jobs.readState(f)), ["a", "b"]);
+  assert.ok(fs.readFileSync(f, "utf8").endsWith("}\n"));
+});
+
+test("clampLimit", () => {
+  assert.equal(jobs.clampLimit(""), 30);
+  assert.equal(jobs.clampLimit("abc"), 30);
+  assert.equal(jobs.clampLimit("0"), 1);
+  assert.equal(jobs.clampLimit("250"), 100);
+  assert.equal(jobs.clampLimit(" 12 "), 12);
+});
+
+function fixtureJobs() {
+  const dir = path.join(tmp(), "jobs");
+  const base = JSON.parse(fs.readFileSync(EXAMPLE, "utf8"));
+  let n = 0;
+  const add = (slug, nnn) => {
+    const id = `00000000-0000-4000-8000-${String(++n).padStart(12, "0")}`;
+    fs.mkdirSync(path.join(dir, slug), { recursive: true });
+    fs.writeFileSync(path.join(dir, slug, `${nnn}-${id}.json`), JSON.stringify({ ...base, lesson_id: id, course_slug: slug.replace(/^_/, "x") }));
+    return id;
+  };
+  const ids = {
+    b2: add("beta", "002"), b1: add("beta", "001"), b10: add("beta", "010"),
+    a1: add("alpha", "001"), z1: add("zeta", "001"), ex: add("_example", "001"),
+  };
+  fs.writeFileSync(path.join(dir, "zeta", "002-bad.json"), "{}");
+  fs.writeFileSync(path.join(dir, "order.txt"), "# comment\nzeta\n\nbeta  # second\n");
+  return { dir, ids };
+}
+
+test("plan: order.txt first, then alphabetical; file names numeric; _ folders ignored; limit", () => {
+  const { dir, ids } = fixtureJobs();
+  const { picked, invalid } = jobs.plan({ dir, state: {}, limit: 30 });
+  assert.deepEqual(picked.map((p) => p.lesson_id), [ids.z1, ids.b1, ids.b2, ids.b10, ids.a1]);
+  assert.equal(invalid.length, 1);
+  assert.equal(jobs.plan({ dir, state: {}, limit: 2 }).picked.length, 2);
+});
+
+test("plan: skips published, picks youtube-pending only when YouTube is configured", () => {
+  const { dir, ids } = fixtureJobs();
+  const state = { [ids.z1]: { youtube_id: "abcdefghijk", blob: true }, [ids.b1]: { youtube_id: null, blob: true }, [ids.b2]: { skipped: true, blob: false, youtube_id: null } };
+  assert.deepEqual(jobs.plan({ dir, state, limit: 30 }).picked.map((p) => p.lesson_id), [ids.b10, ids.a1]);
+  const withYt = jobs.plan({ dir, state, limit: 30, hasYouTube: true }).picked;
+  assert.deepEqual(withYt.map((p) => [p.lesson_id, p.mode]), [[ids.b1, "youtube"], [ids.b10, "full"], [ids.a1, "full"]]);
+});
+
+test("validateJobFile: YouTube rules and extra fields", () => {
+  const base = JSON.parse(fs.readFileSync(EXAMPLE, "utf8"));
+  const dir = path.join(tmp(), "jobs", "networking-fundamentals");
+  fs.mkdirSync(dir, { recursive: true });
+  const f = path.join(dir, `001-${ID}.json`);
+  const check = (mut) => { const j = structuredClone(base); mut(j); return jobs.validateJobFile(f, { raw: j }).errors; };
+  assert.deepEqual(check(() => {}), []);
+  assert.ok(check((j) => (j.youtube.title = "a".repeat(101))).some((e) => /youtube.title is 101/.test(e)));
+  assert.ok(check((j) => (j.youtube.description += " <b>")).some((e) => /< or >/.test(e)));
+  assert.ok(check((j) => (j.youtube.description = "x".repeat(4901))).some((e) => /max 4900/.test(e)));
+  assert.ok(check((j) => (j.upload = {})).some((e) => /upload/.test(e)));
+  assert.ok(check((j) => (j.lesson_id = "00000000-0000-4000-8000-000000000000")).some((e) => /file name/.test(e)));
+  assert.ok(check((j) => (j.course_slug = "other")).some((e) => /folder/.test(e)));
+  assert.ok(check((j) => (j.course_url = "http://x")).some((e) => /course_url/.test(e)));
+  assert.ok(check((j) => (j.youtube.tags = ["a,b"])).some((e) => /commas/.test(e)));
+  assert.ok(check((j) => (j.script.lines = [])).some((e) => /render job/.test(e)));
+  assert.ok(check((j) => (j.voice = "kokoro:af_heart")).some((e) => /voice/.test(e)));
+});
+
+test("docs/script-guide.md embeds the example job file unchanged", () => {
+  const guide = fs.readFileSync(path.join(__dirname, "..", "docs", "script-guide.md"), "utf8");
+  assert.ok(guide.includes("```json\n" + fs.readFileSync(EXAMPLE, "utf8").trimEnd() + "\n```"), "update the example in docs/script-guide.md");
+});
+
+(async () => {
+  let failed = 0;
+  for (const t of tests) {
+    try { await t.fn(); console.log(`ok   ${t.name}`); } catch (e) { failed++; console.log(`FAIL ${t.name}\n     ${e.stack.split("\n").slice(0, 3).join("\n     ")}`); }
+  }
+  console.log(`${tests.length - failed}/${tests.length} passed`);
+  process.exitCode = failed ? 1 : 0;
+})();
