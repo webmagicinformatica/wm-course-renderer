@@ -131,6 +131,7 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
         fs.mkdirSync(keepDir, { recursive: true });
         fs.copyFileSync(rendered.mp4, path.join(keepDir, "lesson.mp4"));
         fs.copyFileSync(rendered.vtt, path.join(keepDir, "lesson.vtt"));
+        if (rendered.chapters) fs.copyFileSync(rendered.chapters, path.join(keepDir, "lesson.chapters.vtt"));
       }
       result.status = "dry_run";
       log("dry run: no LMS token and no YouTube secrets, the MP4 is kept as an artifact");
@@ -152,6 +153,13 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
       stage = "blob upload";
       await putBlob(vUrl, rendered.mp4, "video/mp4", "video");
       await putBlob(cUrl, rendered.vtt, "text/vtt", "captions");
+      // chapters (optional until the LMS returns chapters_put_url); never fails the lesson
+      const chUrl = up.data && up.data.chapters_put_url;
+      if (typeof chUrl === "string" && (/^https:\/\//.test(chUrl) || LOCAL.test(chUrl)) && rendered.chapters) {
+        secrets.push(chUrl, chUrl.split("?")[1]);
+        mask(chUrl, chUrl.split("?")[1]);
+        try { await putBlob(chUrl, rendered.chapters, "text/vtt", "chapters"); } catch (e) { log(`chapters upload failed (not fatal): ${clean(e.message, secrets)}`); }
+      }
       stage = "attach blob";
       const at = await lms(cfg, id, "attach", { source: "blob", upload_id: uploadId, duration_seconds: duration }, secrets);
       if (at.conflict) { result.status = "skipped"; log("lms attach: lesson already has a video (409), skipped"); return result; }

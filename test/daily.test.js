@@ -7,6 +7,7 @@ const path = require("path");
 const yt = require("../src/youtube");
 const jobs = require("../src/jobs");
 const { processJob } = require("../src/daily");
+const { chapters, chaptersVtt, cleanTitle } = require("../src/chapters");
 
 const EXAMPLE = path.join(__dirname, "..", "jobs", "_example", "001-3f6c2a1e-8b4d-4c7a-9e2f-5a1b7c9d0e42.json");
 const ID = "3f6c2a1e-8b4d-4c7a-9e2f-5a1b7c9d0e42";
@@ -38,8 +39,9 @@ function mockFetch(routes) {
 }
 
 const is = (method, re) => (c) => c.method === method && re.test(c.url);
-const lmsRoutes = ({ uploadStatus = 200, attach = 200, detail = "This lesson already has a video." } = {}) => [
-  [is("POST", /^https:\/\/lms\.test\/api\/video-pipeline\/lessons\/[0-9a-f-]+\/upload$/), { status: uploadStatus, body: uploadStatus === 200 ? { upload_id: "up-1", video_put_url: `https://blob.test/v.mp4?${SAS}`, captions_put_url: `https://blob.test/v.vtt?${SAS}`, expires_at: "2026-12-14T00:00:00Z" } : { detail } }],
+const lmsRoutes = ({ uploadStatus = 200, attach = 200, detail = "This lesson already has a video.", chapters = false, chaptersPut = { status: 201 } } = {}) => [
+  [is("POST", /^https:\/\/lms\.test\/api\/video-pipeline\/lessons\/[0-9a-f-]+\/upload$/), { status: uploadStatus, body: uploadStatus === 200 ? { upload_id: "up-1", video_put_url: `https://blob.test/v.mp4?${SAS}`, captions_put_url: `https://blob.test/v.vtt?${SAS}`, ...(chapters ? { chapters_put_url: `https://blob.test/v.chapters.vtt?${SAS}` } : {}), expires_at: "2026-12-14T00:00:00Z" } : { detail } }],
+  [is("PUT", /^https:\/\/blob\.test\/v\.chapters\.vtt/), chaptersPut],
   [is("PUT", /^https:\/\/blob\.test\//), { status: 201 }],
   [is("POST", /\/attach$/), typeof attach === "function" ? attach : { status: attach, body: {} }],
 ];
@@ -56,7 +58,9 @@ function fakeRender() {
     const mp4 = path.join(out, "lesson.mp4"), vtt = path.join(out, "lesson.vtt");
     fs.writeFileSync(mp4, Buffer.alloc(1000, 7));
     fs.writeFileSync(vtt, "WEBVTT\n\n00:00:01.000 --> 00:00:02.000\nhello\n");
-    return { mp4, vtt, seconds: 241.6 };
+    const chapters = path.join(out, "lesson.chapters.vtt");
+    fs.writeFileSync(chapters, "WEBVTT\n\n00:00:00.000 --> 00:04:01.600\nIntroduction\n");
+    return { mp4, vtt, chapters, seconds: 241.6 };
   };
 }
 
@@ -183,6 +187,60 @@ test("full run: LMS upload, blob PUTs, attach blob, YouTube, captions, attach yo
   assert.deepEqual(meta.snippet.tags, job.youtube.tags);
   assert.equal(meta.status.privacyStatus, "unlisted");
   assert.deepEqual(JSON.parse(calls[8].body), { source: "youtube", youtube_id: "dQw4w9WgXcQ", duration_seconds: 242 });
+});
+
+test("chapters: PUT after captions when chapters_put_url is present; URL never printed", async () => {
+  const calls = mockFetch(lmsRoutes({ chapters: true }));
+  const { res, lines } = await run({ LMS_PIPELINE_TOKEN: SECRETS.LMS_PIPELINE_TOKEN });
+  assert.equal(res.status, "published");
+  const puts = calls.filter((c) => c.method === "PUT");
+  assert.deepEqual(puts.map((c) => c.url.replace(/\?.*/, "")), ["https://blob.test/v.mp4", "https://blob.test/v.vtt", "https://blob.test/v.chapters.vtt"]);
+  assert.equal(puts[2].headers["Content-Type"], "text/vtt");
+  assert.equal(puts[2].headers["x-ms-blob-type"], "BlockBlob");
+  assert.ok(String(puts[2].body).startsWith("WEBVTT"));
+  assert.ok(!lines.join("\n").includes("v.chapters.vtt"), "chapters URL printed");
+});
+
+test("chapters: skipped when the LMS returns no chapters_put_url", async () => {
+  const calls = mockFetch(lmsRoutes());
+  const { res } = await run({ LMS_PIPELINE_TOKEN: SECRETS.LMS_PIPELINE_TOKEN });
+  assert.equal(res.status, "published");
+  assert.equal(calls.filter((c) => c.method === "PUT").length, 2);
+});
+
+test("chapters: upload failure is not fatal, video still attaches, nothing leaks", async () => {
+  const calls = mockFetch(lmsRoutes({ chapters: true, chaptersPut: { status: 403 } }));
+  const { res, lines } = await run({ LMS_PIPELINE_TOKEN: SECRETS.LMS_PIPELINE_TOKEN });
+  assert.equal(res.status, "published");
+  assert.equal(res.blob, true);
+  assert.ok(lines.some((l) => l.includes("chapters upload failed (not fatal):")));
+  assert.ok(calls.some((c) => c.method === "POST" && /\/attach$/.test(c.url)));
+});
+
+test("chapters builder: titles, merging short scenes, timestamp format", () => {
+  const scenes = [
+    { id: "title", template: "title", title: "How DNS works" },
+    { id: "why", template: "bullets", title: "Why **names** need a `lookup`" },
+    { id: "blip", template: "bullets", title: "Tiny" },
+    { id: "cmp", template: "compare", title: "A --> B title that is far too long to fit into one chapter label on the bar" },
+    { id: "quiz", template: "quiz", title: "Which answer is right?" },
+    { id: "recap", template: "recap", title: "Quick recap" },
+    { id: "no_title", template: "diagram", title: "" },
+  ];
+  const tl = { total: 3725.5, segments: [
+    { scene: 0, start: 0 }, { scene: 1, start: 21.4 }, { scene: 2, start: 60 }, { scene: 3, start: 64 },
+    { scene: 4, start: 100 }, { scene: 5, start: 130 }, { scene: 6, start: 160 }, { scene: -2, start: 3700 },
+  ] };
+  const list = chapters(tl, scenes);
+  assert.deepEqual(list.map((c) => c.title.slice(0, 12)), ["Introduction", "Why names ne", "A \u2192 B title ", "Quiz", "Recap", "No title", "Wrap-up"]);
+  assert.equal(list[1].start, 21.4);
+  assert.equal(list[1].end, 64);
+  for (const c of list) { assert.ok(c.title.length <= 60); assert.ok(!c.title.includes("-->")); assert.ok(!/\n/.test(c.title)); }
+  const vtt = chaptersVtt(tl, scenes);
+  assert.ok(vtt.startsWith("WEBVTT\n\n00:00:00.000 --> 00:00:21.400\nIntroduction\n\n00:00:21.400 --> 00:01:04.000\n"));
+  assert.ok(vtt.includes("--> 01:02:05.500\nWrap-up\n"));
+  assert.equal(chapters({ total: 30, segments: [{ scene: -1, start: 0 }, { scene: 0, start: 3.2 }] }, [{ id: "a", template: "bullets", title: "First" }])[0].title, "First");
+  assert.equal(cleanTitle("**x**\n\n`y`"), "x y");
 });
 
 test("409 from the LMS upload: skipped, no blob, no YouTube", async () => {

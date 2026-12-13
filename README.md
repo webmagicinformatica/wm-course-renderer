@@ -110,6 +110,11 @@ Narration clips are cached in `<out>/work/voice`, so re-renders only regenerate 
 - `lesson.mp4`: H.264 1920×1080 (yuv420p, CRF 20), AAC 160 kb/s 48 kHz stereo, narration at −16 LUFS, `+faststart`.
 - `lesson.vtt`: **WebVTT** captions (`WEBVTT` header, `00:00:01.000 --> 00:00:03.500` cues). This is the file
   uploaded to `captions_put_url` with `Content-Type: text/vtt`, so browsers can use it in `<track>`.
+- `lesson.chapters.vtt`: **chapters** WebVTT for the player's seek bar: one cue per scene (start = scene start,
+  end = next scene start), titled from the scene's `title` (`Introduction`, `Quiz`, `Recap` and `Wrap-up` for the
+  title, quiz, recap and outro templates), titles up to 60 characters, scenes shorter than 8 s merged into the
+  previous chapter. It is derived from the scenes, so no new job fields are needed. When the LMS upload response
+  includes `chapters_put_url` it is PUT there (`text/vtt`); a failure is logged and does not fail the lesson.
 - `lesson.srt`: the same cues as SRT, kept locally (not uploaded).
 
 Long lines are split into caption chunks of up to ~84 characters at sentence and comma breaks, each timed

@@ -7,6 +7,7 @@ const { narrate } = require("./voice");
 const { build } = require("./timeline");
 const { renderVideo, renderStills } = require("./frames");
 const { mix } = require("./mix");
+const { chaptersVtt } = require("./chapters");
 
 function estimateClips(job) {
   const clips = {};
@@ -50,6 +51,8 @@ async function render(rawJob, opts = {}) {
   log(`frames: done in ${vid.seconds.toFixed(0)}s`);
   if (opts.noVoice) { log("no voice: silent video only"); return { video: vid.file, timeline: tl }; }
   const res = mix(tl, { video: vid.file, clipsDir, work, outMp4: path.join(outDir, "lesson.mp4"), outSrt: path.join(outDir, "lesson.srt"), outVtt: path.join(outDir, "lesson.vtt") });
+  res.chapters = path.join(outDir, "lesson.chapters.vtt");
+  fs.writeFileSync(res.chapters, chaptersVtt(tl, job.scenes));
   fs.unlinkSync(vid.file);
   const wall = (Date.now() - t0) / 1000;
   log(`done: ${tl.total.toFixed(1)}s of video in ${wall.toFixed(0)}s wall time`);

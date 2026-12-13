@@ -117,6 +117,10 @@ the digits.
   yellow and `` `code` `` in monospace. Use accent on one or two key words per item, not whole sentences.
 - `cues`: up to 40, see [Cues](#cues).
 
+Chapters on the video's seek bar come from the scenes: each scene's `title` becomes a chapter (quiz, recap and
+outro scenes are called "Quiz", "Recap" and "Wrap-up"), so give every scene a short, meaningful title. Scenes
+shorter than about 8 seconds are folded into the previous chapter. No extra fields are needed.
+
 Every word on screen must come from the lesson's own content. Screen text is a summary of the narration,
 never a transcript of it.
 
