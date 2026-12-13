@@ -4,6 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 const { normalizeJob, loadPronounce } = require("./job");
+const lang = require("./lang");
 
 const ROOT = path.join(__dirname, "..");
 const JOBS_DIR = path.join(ROOT, "jobs");
@@ -11,6 +12,8 @@ const STATE_FILE = path.join(ROOT, "state", "published.json");
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SLUG = /^[a-z0-9][a-z0-9-]{0,99}$/;
 const FILE = /^(\d{1,4})-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.json$/i;
+// a second-language script next to its English job: <nnn>-<lesson_id>.<lang>.json (src/lang.js)
+const LANG_FILE = /^(\d{1,4})-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.([a-z]{2})\.json$/i;
 const VOICE = "kokoro:am_fenrir";
 const LIMITS = { title: 100, description: 4900, tags: 500 };
 
@@ -73,6 +76,35 @@ function validateJobFile(file, { raw, pronounce } = {}) {
   return { errors, warnings, job, lessonId: UUID.test(id) ? id.toLowerCase() : null, raw };
 }
 
+// A language file (<nnn>-<id>.<lang>.json): its English job must be valid, and the script must fit it.
+// Returns the same shape as validateJobFile, plus lang; `raw` is the localized render job.
+function validateLangFile(file, { pronounce } = {}) {
+  const base = path.basename(file);
+  const m = base.match(LANG_FILE);
+  if (!m) return { errors: ["file name must be <nnn>-<lesson_id>.<lang>.json"], warnings: [] };
+  const code = m[3].toLowerCase();
+  const enFile = path.join(path.dirname(file), `${m[1]}-${m[2]}.json`);
+  if (!fs.existsSync(enFile)) return { errors: ["no English job file next to it"], warnings: [], lang: code };
+  const en = validateJobFile(enFile, { pronounce });
+  if (en.errors.length) return { errors: [`English job: ${en.errors[0]}`], warnings: [], lang: code };
+  let tr;
+  try { tr = lang.readJson(file); } catch (e) { return { errors: [`not valid JSON (${e.name})`], warnings: [], lang: code }; }
+  const errors = lang.checkLang(en.raw, tr, code);
+  if (errors.length) return { errors, warnings: [], lang: code, lessonId: en.lessonId };
+  const raw = lang.localize(en.raw, tr, code);
+  const warnings = [];
+  let job;
+  try {
+    job = normalizeJob(raw, { pronounce: pronounce || loadPronounce() });
+    warnings.push(...job.warnings);
+  } catch (e) {
+    errors.push(`render job: ${e.message}`);
+  }
+  return { errors, warnings, job, lessonId: en.lessonId, raw, lang: code, enFile };
+}
+
+const isLangFile = (name) => LANG_FILE.test(name);
+
 // every *.json under jobs/<folder>/ (folders starting with "_" only when includeUnderscore)
 function listJobFiles({ dir = JOBS_DIR, includeUnderscore = false } = {}) {
   if (!fs.existsSync(dir)) return [];
@@ -81,7 +113,7 @@ function listJobFiles({ dir = JOBS_DIR, includeUnderscore = false } = {}) {
     if (!d.isDirectory() || d.name.startsWith(".")) continue;
     if (d.name.startsWith("_") && !includeUnderscore) continue;
     for (const f of fs.readdirSync(path.join(dir, d.name), { withFileTypes: true })) {
-      if (f.isFile() && f.name.endsWith(".json")) out.push({ slug: d.name, name: f.name, file: path.join(dir, d.name, f.name) });
+      if (f.isFile() && f.name.endsWith(".json")) out.push({ slug: d.name, name: f.name, file: path.join(dir, d.name, f.name), lang: (f.name.match(LANG_FILE) || [])[3]?.toLowerCase() || null });
     }
   }
   return out;
@@ -131,17 +163,34 @@ function needs(entry, { hasYouTube = false, hasLms = false } = {}) {
   return null;
 }
 
+// A second-language video is owed once the English one is in Blob and this language has none yet.
+function needsLang(entry, code) {
+  if (!entry || !entry.blob || entry.skipped) return null;
+  const e = entry[code];
+  return e && (e.blob || e.skipped) ? null : "lang";
+}
+
 function clampLimit(v) {
   const n = parseInt(String(v ?? "").trim(), 10);
   return Number.isFinite(n) ? Math.min(100, Math.max(1, n)) : 30;
 }
 
 // Pending job files, in publishing order, at most `limit`. Invalid files are skipped and reported.
-function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasLms = false } = {}) {
+// English videos first, then second-language videos (only for lessons whose English video is in Blob).
+// `only` (a repo-relative job path) picks just that file, whatever the state (a sample render).
+function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasLms = false, only = "" } = {}) {
   const pronounce = loadPronounce();
-  const files = sortJobs(listJobFiles({ dir }), readOrder(dir));
+  const all = sortJobs(listJobFiles({ dir, includeUnderscore: !!only }), readOrder(dir));
   const picked = [], invalid = [], seen = new Set();
-  for (const e of files) {
+  if (only) {
+    const e = all.find((x) => rel(x.file) === only);
+    if (!e) return { picked, invalid: [{ file: String(only).slice(0, 200), errors: ["no such job file"] }] };
+    const v = e.lang ? validateLangFile(e.file, { pronounce }) : validateJobFile(e.file, { pronounce });
+    if (v.errors.length) invalid.push({ file: rel(e.file), errors: v.errors });
+    else picked.push({ file: rel(e.file), lesson_id: v.lessonId, mode: e.lang ? "lang" : "full", ...(e.lang ? { lang: e.lang } : {}) });
+    return { picked, invalid };
+  }
+  for (const e of all.filter((x) => !x.lang)) {
     const m = e.name.match(FILE);
     const id = m ? m[2].toLowerCase() : null;
     if (id && !needs(state[id], { hasYouTube, hasLms })) continue; // cheap check before parsing
@@ -150,6 +199,16 @@ function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasL
     if (v.errors.length || seen.has(v.lessonId)) { invalid.push({ file: rel(e.file), errors: v.errors.length ? v.errors : ["duplicate lesson_id"] }); continue; }
     seen.add(v.lessonId);
     picked.push({ file: rel(e.file), lesson_id: v.lessonId, mode: needs(state[v.lessonId], { hasYouTube, hasLms }) });
+  }
+  if (hasLms) {
+    for (const e of all.filter((x) => x.lang)) {
+      const id = e.name.match(LANG_FILE)[2].toLowerCase();
+      if (!needsLang(state[id], e.lang)) continue;
+      if (picked.length >= limit) break;
+      const v = validateLangFile(e.file, { pronounce });
+      if (v.errors.length) { invalid.push({ file: rel(e.file), errors: v.errors }); continue; }
+      picked.push({ file: rel(e.file), lesson_id: v.lessonId, mode: "lang", lang: e.lang });
+    }
   }
   return { picked, invalid };
 }
@@ -163,6 +222,20 @@ function mergeResults(state, results, { run = "", now = new Date().toISOString()
     if (!r || typeof r.lesson_id !== "string" || !UUID.test(r.lesson_id)) continue;
     const id = r.lesson_id.toLowerCase();
     const prev = next[id] || null;
+    if (typeof r.lang === "string" && r.lang) {
+      const code = r.lang.toLowerCase();
+      if (!lang.LANGS[code] || !prev) continue;
+      let le;
+      if (r.status === "skipped") le = { blob: false, skipped: true };
+      else if (r.status === "published" && r.blob) le = { blob: true };
+      else continue;
+      if (Number.isFinite(r.duration_seconds)) le.duration_seconds = Math.round(r.duration_seconds);
+      le.at = now;
+      le.run = String(run);
+      next[id] = { ...prev, [code]: le };
+      changed.push(`${id}:${code}`);
+      continue;
+    }
     const ytId = typeof r.youtube_id === "string" && /^[A-Za-z0-9_-]{6,20}$/.test(r.youtube_id) ? r.youtube_id : null;
     let entry;
     if (r.status === "skipped") {
@@ -176,10 +249,11 @@ function mergeResults(state, results, { run = "", now = new Date().toISOString()
     if (dur) entry.duration_seconds = dur;
     entry.at = now;
     entry.run = String(run);
+    for (const code of Object.keys(lang.LANGS)) if (prev && prev[code]) entry[code] = prev[code];
     next[id] = entry;
     changed.push(id);
   }
   return { state: next, changed };
 }
 
-module.exports = { validateJobFile, listJobFiles, readOrder, sortJobs, readState, writeState, needs, clampLimit, plan, mergeResults, rel, UUID, ROOT, JOBS_DIR, STATE_FILE };
+module.exports = { validateJobFile, validateLangFile, isLangFile, needsLang, LANG_FILE, listJobFiles, readOrder, sortJobs, readState, writeState, needs, clampLimit, plan, mergeResults, rel, UUID, ROOT, JOBS_DIR, STATE_FILE };

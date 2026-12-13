@@ -16,7 +16,8 @@ const D = {
   cueLead: 0.15,      // things start appearing just before their word
 };
 
-const nw = (w) => String(w).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
+// letters and digits only; Devanagari (U+0900–U+097F) kept for Hindi narration
+const nw = (w) => String(w).toLowerCase().normalize("NFKD").replace(/[^a-z0-9\u0900-\u097f]/g, "");
 const NUM = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10" };
 const same = (a, b) => a === b || NUM[a] === b || NUM[b] === a;
 
@@ -28,7 +29,7 @@ function wordIndex(words, key) {
 
 // split a caption into readable chunks (≤ ~84 chars), timed by character share of the clip
 function captionChunks(text, start, end) {
-  const sentences = text.replace(/\s+/g, " ").trim().split(/(?<=[.?!;])\s+(?=\S)/);
+  const sentences = text.replace(/\s+/g, " ").trim().split(/(?<=[.?!;\u0964])\s+(?=\S)/); // \u0964 = "।" (Hindi full stop)
   const chunks = [];
   for (const s of sentences) {
     if (s.length <= 84) { chunks.push(s); continue; }

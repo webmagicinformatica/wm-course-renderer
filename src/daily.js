@@ -46,7 +46,9 @@ function cmdPlan() {
   if (!yt.PRIVACY.includes(privacy)) throw new Error(`YT_PRIVACY must be one of ${yt.PRIVACY.join(", ")}`);
   const limit = jobs.clampLimit(env.LIMIT);
   const state = jobs.readState(env.STATE_FILE || jobs.STATE_FILE);
-  const { picked, invalid } = jobs.plan({ dir: env.JOBS_DIR || jobs.JOBS_DIR, state, limit, ...cfg });
+  const only = (env.ONLY || "").trim();
+  if (only && !/^jobs\/[a-z0-9_][a-z0-9-]*\/\d{1,4}-[0-9a-f-]{36}(\.[a-z]{2})?\.json$/i.test(only)) throw new Error("ONLY must be a job file path under jobs/");
+  const { picked, invalid } = jobs.plan({ dir: env.JOBS_DIR || jobs.JOBS_DIR, state, limit, ...cfg, only });
   for (const x of invalid) log(`invalid, skipped: ${x.file}: ${x.errors.join("; ")}`);
   log(`targets: blob=${cfg.hasLms ? "on" : "off"} youtube=${cfg.hasYouTube ? "on" : "off"}; limit ${limit}; ${picked.length} pending job(s) picked`);
   for (const p of picked) log(`  ${p.file} (${p.mode})`);
@@ -60,6 +62,7 @@ function cmdPlan() {
 
 // ---------- video ----------
 
+// action: "upload" | "attach" for the lesson's video, or "tracks/<lang>/upload" | "tracks/<lang>/attach"
 async function lms(cfg, lessonId, action, body, secrets) {
   const res = await request(`${cfg.lmsUrl}/api/video-pipeline/lessons/${lessonId}/${action}`, {
     method: "POST",
@@ -94,6 +97,7 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
   mask(cfg.lmsToken, cfg.yt.clientId, cfg.yt.clientSecret, cfg.yt.refreshToken);
   if (!HTTPS.test(cfg.lmsUrl) && !LOCAL.test(cfg.lmsUrl)) throw new Error("LMS_URL must be an https URL");
 
+  if (jobs.isLangFile(path.basename(file))) return processLangJob({ file, env, render, outDir, keepDir, state, cfg, secrets });
   const v = jobs.validateJobFile(file);
   const result = { lesson_id: v.lessonId, file: jobs.rel(file), status: "failed", youtube_id: null, blob: false, error: null };
   if (v.errors.length) { result.error = clean(`invalid job file: ${v.errors[0]}`, secrets); return result; }
@@ -217,6 +221,72 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
   }
 }
 
+// A second-language video (jobs/<course>/<nnn>-<id>.<lang>.json): render the localized job, then upload it
+// to the lesson's language track (POST …/tracks/<lang>/upload, PUT the files, POST …/tracks/<lang>/attach).
+// The LMS keeps it next to the English video; the player offers both.
+async function processLangJob({ file, env, render, outDir, keepDir, state, cfg, secrets }) {
+  const v = jobs.validateLangFile(file);
+  const result = { lesson_id: v.lessonId || null, lang: v.lang || null, file: jobs.rel(file), status: "failed", youtube_id: null, blob: false, error: null };
+  if (v.errors.length) { result.error = clean(`invalid job file: ${v.errors[0]}`, secrets); return result; }
+  const id = v.lessonId;
+  const code = v.lang;
+  const entry = (state || jobs.readState())[id];
+  if (cfg.hasLms && !jobs.needsLang(entry, code)) {
+    result.status = entry && entry[code] && entry[code].blob ? "noop" : "failed";
+    if (result.status === "failed") result.error = "the English video isn't in Blob yet";
+    return result;
+  }
+  log(`lesson ${id}: ${code} video`);
+  let stage = "render";
+  try {
+    const out = outDir || path.join(env.RUNNER_TEMP || os.tmpdir(), `daily-${id}-${code}`);
+    const fps = parseInt(env.RENDER_FPS || "30", 10);
+    const rendered = await render(v.raw, { out, fps: [24, 25, 30].includes(fps) ? fps : 30, log, quiet: true });
+    const duration = Math.max(1, Math.round(rendered.seconds));
+    result.duration_seconds = duration;
+    if (!cfg.hasLms) {
+      if (keepDir) {
+        fs.mkdirSync(keepDir, { recursive: true });
+        fs.copyFileSync(rendered.mp4, path.join(keepDir, `lesson.${code}.mp4`));
+        fs.copyFileSync(rendered.vtt, path.join(keepDir, `lesson.${code}.vtt`));
+        if (rendered.chapters) fs.copyFileSync(rendered.chapters, path.join(keepDir, `lesson.${code}.chapters.vtt`));
+      }
+      result.status = "dry_run";
+      log("dry run: no LMS token, the MP4 is kept as an artifact");
+      return result;
+    }
+    stage = "lms upload";
+    const up = await lms(cfg, id, `tracks/${code}/upload`, {}, secrets);
+    if (up.conflict) { result.status = "skipped"; log(`lms: ${code} track refused (409), skipped`); return result; }
+    const { upload_id: uploadId, video_put_url: vUrl, captions_put_url: cUrl, chapters_put_url: chUrl } = up.data || {};
+    if (typeof uploadId !== "string" || !uploadId) throw new Error("lms upload: no upload_id");
+    for (const u of [vUrl, cUrl]) {
+      if (typeof u !== "string" || !(/^https:\/\//.test(u) || LOCAL.test(u))) throw new Error("lms upload: no upload URLs");
+      secrets.push(u, u.split("?")[1]);
+      mask(u, u.split("?")[1]);
+    }
+    stage = "blob upload";
+    await putBlob(vUrl, rendered.mp4, "video/mp4", "video");
+    await putBlob(cUrl, rendered.vtt, "text/vtt", "captions");
+    if (typeof chUrl === "string" && (/^https:\/\//.test(chUrl) || LOCAL.test(chUrl)) && rendered.chapters) {
+      secrets.push(chUrl, chUrl.split("?")[1]);
+      mask(chUrl, chUrl.split("?")[1]);
+      try { await putBlob(chUrl, rendered.chapters, "text/vtt", "chapters"); } catch (e) { log(`chapters upload failed (not fatal): ${clean(e.message, secrets)}`); }
+    }
+    stage = "attach";
+    const at = await lms(cfg, id, `tracks/${code}/attach`, { upload_id: uploadId, duration_seconds: duration }, secrets);
+    if (at.conflict) { result.status = "skipped"; log(`lms attach: ${code} track refused (409), skipped`); return result; }
+    result.blob = true;
+    result.status = "published";
+    log(`${code}: attached`);
+    return result;
+  } catch (e) {
+    result.error = clean(`${stage}: ${e.message}`, secrets);
+    log(`failed: ${result.error}`);
+    return result;
+  }
+}
+
 async function cmdVideo(file) {
   if (!file) throw new Error("--file is required");
   const resultDir = process.env.DAILY_RESULT_DIR || path.join(process.env.RUNNER_TEMP || os.tmpdir(), "daily-result");
@@ -227,7 +297,7 @@ async function cmdVideo(file) {
     result = await processJob({ file, render, keepDir });
   } catch (e) {
     const cfg = config();
-    const m = path.basename(file).match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.json$/i);
+    const m = path.basename(file).match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:\.[a-z]{2})?\.json$/i);
     result = { lesson_id: m ? m[1].toLowerCase() : null, file, status: "failed", youtube_id: null, blob: false, error: clean(e.message, [cfg.lmsToken, cfg.yt.clientSecret, cfg.yt.refreshToken]) };
   }
   fs.mkdirSync(resultDir, { recursive: true });
@@ -262,7 +332,7 @@ function cmdMerge(dir, stateFile, run) {
   const safeStatus = (x) => (/^[a-z_]{1,20}$/.test(x || "") ? x : "unknown");
   summary(`### Daily results\n\n${Object.entries(counts).map(([k, n]) => `${safeStatus(k)}: ${n}`).join(", ") || "no results"}\n\n` +
     `| Lesson | Status | Blob | YouTube |\n|---|---|---|---|\n` +
-    results.map((r) => `| \`${safeId(r.lesson_id)}\` | ${safeStatus(r.status)} | ${r.blob ? "yes" : "no"} | ${r.youtube_id ? "yes" : "no"} |`).join("\n"));
+    results.map((r) => `| \`${safeId(r.lesson_id)}\`${/^[a-z]{2}$/.test(r.lang || "") ? ` (${r.lang})` : ""} | ${safeStatus(r.status)} | ${r.blob ? "yes" : "no"} | ${r.youtube_id ? "yes" : "no"} |`).join("\n"));
 }
 
 // ---------- cli ----------
