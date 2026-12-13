@@ -76,7 +76,7 @@ function validateJobs(paths, strict) {
     stills: arg("--stills"),
     noVoice: flag("--no-voice"),
   });
-  if (res.mp4) console.log(`${res.mp4}\n${res.vtt}\n${res.srt}`);
+  if (res.mp4) console.log(`${res.mp4}\n${res.vtt}\n${res.srt}\n${res.chapters}`);
 })().catch((e) => {
   console.error(`error: ${e.message}`);
   process.exit(1);
