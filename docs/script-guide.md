@@ -34,6 +34,11 @@ jobs/order.txt          one course slug per line; publishing order (unlisted cou
 - Folders whose names start with `_` (for example `jobs/_example/`) are checked by `validate-jobs` but
   never published.
 - Once a lesson is in `state/published.json`, editing its file does not re-publish it.
+- **Claim before committing.** The LMS only accepts an upload for a lesson with a live claim
+  (`POST /api/video-pipeline/claim`, which holds a lesson for 7 days). The writer claims the lessons it
+  commits job files for, and commits no more than the daily run can publish inside those 7 days. A lesson
+  whose claim has lapsed fails with "Claim this lesson first" and stays pending; claim it again and the next
+  run picks it up.
 
 ## File format
 

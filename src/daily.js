@@ -66,7 +66,15 @@ async function lms(cfg, lessonId, action, body, secrets) {
     headers: { "Content-Type": "application/json", Accept: "application/json", "X-Pipeline-Token": cfg.lmsToken },
     body: JSON.stringify(body),
   }, { what: `lms ${action}`, timeoutMs: 60000 });
-  if (res.status === 409) return { conflict: true };
+  if (res.status === 409) {
+    let detail = "";
+    try { detail = String((await json(res))?.detail || ""); } catch { /* no body */ }
+    // Only "this lesson already has a video" means there is nothing to do. Any other
+    // 409 (no live claim, course not eligible, upload_id stale) is a failure, so the
+    // lesson stays pending and the next run tries again.
+    if (/already has (a|its) video/i.test(detail)) return { conflict: true, detail };
+    throw Object.assign(new Error(`lms ${action} refused (409): ${detail.slice(0, 200) || "no detail"}`), { status: 409 });
+  }
   if (!res.ok) throw Object.assign(new Error(`lms ${action} failed: HTTP ${res.status}`), { status: res.status });
   return { data: await json(res) };
 }
