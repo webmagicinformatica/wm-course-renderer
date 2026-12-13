@@ -480,6 +480,14 @@ test("plan: Hindi only after the English video is in Blob, and only once", () =>
   assert.deepEqual(jobs.plan({ dir, state: { [ID]: { blob: true } }, limit: 30, hasLms: false }).picked, []);
   const only = jobs.plan({ dir, state: { [ID]: { blob: true, hi: { blob: true } } }, limit: 30, only: jobs.rel(path.join(course, path.basename(hiFile))) });
   assert.deepEqual(only.picked.map((p) => p.lang), ["hi"]);
+  // "hold": true keeps it out of the daily run until the owner approves; a sample run (`only`) still renders it
+  const heldFile = path.join(course, path.basename(hiFile));
+  fs.writeFileSync(heldFile, JSON.stringify({ ...JSON.parse(fs.readFileSync(heldFile, "utf8")), hold: true }));
+  assert.deepEqual(pick({ [ID]: { blob: true, youtube_id: null } }), []);
+  const onlyHeld = jobs.plan({ dir, state: { [ID]: { blob: true } }, limit: 30, hasLms: true, only: jobs.rel(heldFile) });
+  assert.deepEqual(onlyHeld.picked.map((p) => p.lang), ["hi"]);
+  fs.writeFileSync(heldFile, JSON.stringify({ ...JSON.parse(fs.readFileSync(heldFile, "utf8")), hold: "yes" }));
+  assert.match(jobs.validateLangFile(heldFile).errors.join(), /hold must be true or false/);
 });
 
 test("mergeResults: Hindi result goes under the lesson; an English update keeps it", () => {

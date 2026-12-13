@@ -236,6 +236,9 @@ A Hindi video goes to the lesson's Hindi track: `POST …/lessons/{id}/tracks/hi
 **Samples:** run the daily workflow by hand with `only` = a job file path and `dry_run` ticked. Nothing is
 uploaded; the MP4 and captions are kept as the run's `dry-run-…` artifact.
 
+**Hold:** `"hold": true` in a language file keeps the daily run from publishing it (a sample run with `only`
+still renders it). Take it out once the owner has approved the sample.
+
 ### Setup
 
 | Where (Settings → Secrets and variables → Actions) | Name | What |

@@ -164,6 +164,14 @@ function needs(entry, { hasYouTube = false, hasLms = false } = {}) {
 }
 
 // A second-language video is owed once the English one is in Blob and this language has none yet.
+function heldLang(file) {
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8")).hold === true;
+  } catch {
+    return false; // unreadable: validateLangFile reports it
+  }
+}
+
 function needsLang(entry, code) {
   if (!entry || !entry.blob || entry.skipped) return null;
   const e = entry[code];
@@ -204,6 +212,7 @@ function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasL
     for (const e of all.filter((x) => x.lang)) {
       const id = e.name.match(LANG_FILE)[2].toLowerCase();
       if (!needsLang(state[id], e.lang)) continue;
+      if (heldLang(e.file)) continue; // "hold": true, waiting for the owner's OK (sample runs use `only`)
       if (picked.length >= limit) break;
       const v = validateLangFile(e.file, { pronounce });
       if (v.errors.length) { invalid.push({ file: rel(e.file), errors: v.errors }); continue; }

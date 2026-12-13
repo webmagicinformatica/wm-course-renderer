@@ -28,6 +28,7 @@ function checkLang(en, tr, lang) {
   if (!tr || typeof tr !== "object" || Array.isArray(tr)) return ["not a JSON object"];
   if (tr.lang !== lang) errors.push(`lang must be "${lang}"`);
   if (typeof tr.lesson_id !== "string" || tr.lesson_id.toLowerCase() !== String(en.lesson_id || "").toLowerCase()) errors.push("lesson_id does not match the English job");
+  if (tr.hold !== undefined && typeof tr.hold !== "boolean") errors.push("hold must be true or false");
   if (tr.voice !== undefined && !L.voices.includes(tr.voice)) errors.push(`voice must be one of ${L.voices.join(", ")}`);
   const enLines = (en.script && Array.isArray(en.script.lines) ? en.script.lines : []).map((l) => l && l.id);
   const lines = Array.isArray(tr.lines) ? tr.lines : null;
