@@ -1,2 +1,3 @@
 # Publishing order for the daily pipeline: one course slug per line, first line first.
 # Courses not listed here come after these, alphabetically. Folders starting with "_" are never published.
+azure-foundation
