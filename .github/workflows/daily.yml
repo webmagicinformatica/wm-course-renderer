@@ -12,6 +12,15 @@ on:
         description: "How many videos to make this run (1-100; default: VIDEOS_PER_DAY or 30)"
         required: false
         type: string
+      only:
+        description: "Render just this job file (e.g. jobs/azure-foundation/001-<id>.hi.json), whatever the state"
+        required: false
+        type: string
+      dry_run:
+        description: "Don't upload: keep the MP4 and captions as a run artifact (for samples)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -40,6 +49,7 @@ jobs:
         id: plan
         env:
           LIMIT: ${{ inputs.limit || vars.VIDEOS_PER_DAY || 30 }}
+          ONLY: ${{ inputs.only }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'unlisted' }}
           HAS_LMS: ${{ secrets.LMS_PIPELINE_TOKEN != '' }}
           # YouTube is switched off (owner, 13 Dec 2026): videos stay in the LMS's Blob storage and
@@ -65,11 +75,13 @@ jobs:
         env:
           FILE: ${{ matrix.file }}
         run: |
-          if [[ ! "$FILE" =~ ^jobs/[a-z0-9][a-z0-9-]*/[0-9]{1,4}-([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\.json$ ]]; then
+          if [[ ! "$FILE" =~ ^jobs/[a-z0-9_][a-z0-9-]*/[0-9]{1,4}-([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})(\.[a-z]{2})?\.json$ ]]; then
             echo "unexpected job path"; exit 1
           fi
           id="${BASH_REMATCH[1],,}"
           echo "lesson_id=$id" >> "$GITHUB_OUTPUT"
+          # artifact names: one per lesson and language
+          echo "key=$id${BASH_REMATCH[2]/./-}" >> "$GITHUB_OUTPUT"
           echo "lesson $id"
 
       - uses: actions/checkout@v4
@@ -111,7 +123,8 @@ jobs:
         env:
           FILE: ${{ matrix.file }}
           LMS_URL: ${{ vars.LMS_URL || 'https://api.webmagicinformatica.com' }}
-          LMS_PIPELINE_TOKEN: ${{ secrets.LMS_PIPELINE_TOKEN }}
+          # a dry run renders without the token, so nothing is uploaded and the MP4 is kept as an artifact
+          LMS_PIPELINE_TOKEN: ${{ !inputs.dry_run && secrets.LMS_PIPELINE_TOKEN || '' }}
           RENDER_PYTHON: python
           DAILY_RESULT_DIR: ${{ runner.temp }}/result
           DAILY_KEEP_DIR: ${{ runner.temp }}/dry-run
@@ -132,14 +145,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && steps.id.outputs.lesson_id != ''
         with:
-          name: result-${{ steps.id.outputs.lesson_id }}
+          name: result-${{ steps.id.outputs.key }}
           path: ${{ runner.temp }}/result/result.json
           retention-days: 7
 
       - uses: actions/upload-artifact@v4
         if: steps.video.outputs.dry_run == 'true'
         with:
-          name: dry-run-${{ steps.id.outputs.lesson_id }}
+          name: dry-run-${{ steps.id.outputs.key }}
           path: ${{ runner.temp }}/dry-run/
           retention-days: 7
 

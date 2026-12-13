@@ -214,6 +214,28 @@ retried for YouTube next day), `skipped` (409), `attached` (an owed YouTube atta
 (nothing published, retried next day), `dry_run`. If the LMS attach of a YouTube video fails, the entry
 gets `yt_attach: false` and a later run only calls attach (no render).
 
+### Hindi narration (second language)
+
+Each lesson can also have a Hindi video (owner, 13 Dec 2026). The Hindi script sits next to the English job as
+`jobs/<course>/<nnn>-<lesson_id>.hi.json` and holds only the spoken words, line by line, with the English line ids;
+the scenes come from the English job, so slides stay the same (English terms on screen). Format and rules are in
+`src/lang.js`:
+
+- `text` is the caption: Hinglish in Devanagari with English terms in English letters ("Cloud का मतलब है…").
+- `say` is what the voice reads: all Devanagari, English terms spelled out ("क्लाउड का मतलब है…"). Kokoro's
+  Hindi voice reads Latin letters with an English accent, so the check refuses Latin letters in what is spoken.
+- `kw` (optional) maps an English cue keyword to a word in `text`, so items appear on the Hindi word.
+- Voice: `kokoro:hm_psi` (owner's pick from an A/B/C/D test). Kokoro reports no word times for Hindi, so cues use
+  the word's position in the line.
+
+The planner renders English videos first, then Hindi ones for lessons whose English video is already in Blob.
+A Hindi video goes to the lesson's Hindi track: `POST …/lessons/{id}/tracks/hi/upload`, the same PUTs, then
+`POST …/lessons/{id}/tracks/hi/attach {upload_id, duration_seconds}`. The state records it as
+`state/published.json[<lesson_id>].hi`.
+
+**Samples:** run the daily workflow by hand with `only` = a job file path and `dry_run` ticked. Nothing is
+uploaded; the MP4 and captions are kept as the run's `dry-run-…` artifact.
+
 ### Setup
 
 | Where (Settings → Secrets and variables → Actions) | Name | What |

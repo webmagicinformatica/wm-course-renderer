@@ -26,7 +26,7 @@ env: RENDER_FAKE_VOICE=1  placeholder narration instead of Kokoro (pipeline test
 // Prints file paths and field names only. Exit 1 if any file has errors (or warnings, with --strict).
 function validateJobs(paths, strict) {
   const path = require("path");
-  const { validateJobFile, listJobFiles, rel } = require("./jobs");
+  const { validateJobFile, validateLangFile, isLangFile, listJobFiles, rel } = require("./jobs");
   const { loadPronounce } = require("./job");
   const pronounce = loadPronounce();
   const files = paths.length ? paths : listJobFiles({ includeUnderscore: true }).map((e) => e.file);
@@ -35,6 +35,16 @@ function validateJobs(paths, strict) {
   for (const f of files) {
     if (!f.endsWith(".json") || path.basename(f) === "package.json") continue;
     if (!fs.existsSync(f)) { console.log(`error: ${f}: file not found`); bad++; continue; } // a deleted file in a diff
+    if (isLangFile(path.basename(f))) {
+      // a second-language script: checked against its English job (src/lang.js)
+      const v = validateLangFile(f, { pronounce });
+      const fail = v.errors.length || (strict && v.warnings.length);
+      if (fail) bad++;
+      console.log(`${fail ? "fail" : "ok"}: ${rel(f)}${v.job ? `: ${v.lang}, ${v.job.lines.length} lines` : ""}`);
+      v.errors.forEach((e) => console.log(`  error: ${e}`));
+      v.warnings.forEach((w) => console.log(`  warning: ${w}`));
+      continue;
+    }
     const v = validateJobFile(f, { pronounce });
     if (v.lessonId && ids.has(v.lessonId)) v.errors.push(`lesson_id also used by ${ids.get(v.lessonId)}`);
     if (v.lessonId) ids.set(v.lessonId, rel(f));

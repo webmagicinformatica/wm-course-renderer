@@ -420,6 +420,118 @@ test("validateJobFile: YouTube rules and extra fields", () => {
   assert.ok(check((j) => (j.voice = "kokoro:af_heart")).some((e) => /voice/.test(e)));
 });
 
+// ---------- second language (Hindi) ----------
+
+const lang = require("../src/lang");
+
+// a Hindi file for the example job, written next to a copy of it in a temp jobs dir
+function hindiFixture(mutate) {
+  const dir = path.join(tmp(), "jobs", "_example");
+  fs.mkdirSync(dir, { recursive: true });
+  const en = JSON.parse(fs.readFileSync(EXAMPLE, "utf8"));
+  const enFile = path.join(dir, path.basename(EXAMPLE));
+  fs.writeFileSync(enFile, JSON.stringify(en));
+  const firstCue = en.scene_plan.scenes.flatMap((s) => s.cues || []).find((c) => c.keyword);
+  const tr = {
+    lesson_id: ID, lang: "hi", voice: "kokoro:hm_psi",
+    lines: en.script.lines.map((l) => ({ id: l.id, text: `हिंदी ${l.id} text`, say: "हिंदी टेक्स्ट", ...(firstCue && l.id === firstCue.line ? { kw: { [firstCue.keyword]: "हिंदी" } } : {}) })),
+  };
+  if (mutate) mutate(tr);
+  const hiFile = enFile.replace(/\.json$/, ".hi.json");
+  fs.writeFileSync(hiFile, JSON.stringify(tr));
+  return { en, tr, enFile, hiFile, firstCue };
+}
+
+test("localize: Hindi words replace the English, scenes kept, cue keyword mapped, voice set", () => {
+  const { en, tr, firstCue } = hindiFixture();
+  const job = lang.localize(en, tr, "hi");
+  assert.equal(job.voice, "kokoro:hm_psi");
+  assert.equal(job.script.lines.length, en.script.lines.length);
+  assert.equal(job.script.lines[0].scene, en.script.lines[0].scene);
+  assert.ok(job.script.lines.every((l) => l.text.startsWith("हिंदी") && !("cap" in l)));
+  assert.deepEqual(job.scene_plan.scenes.map((s) => s.id), en.scene_plan.scenes.map((s) => s.id));
+  if (firstCue) assert.ok(job.scene_plan.scenes.flatMap((s) => s.cues).some((c) => c.line === firstCue.line && c.keyword === "हिंदी"));
+  assert.equal(job.youtube, undefined);
+});
+
+test("checkLang: missing lines, Latin letters in the voice text, wrong lesson", () => {
+  const { en, tr } = hindiFixture();
+  assert.deepEqual(lang.checkLang(en, tr, "hi"), []);
+  assert.match(lang.checkLang(en, { ...tr, lines: tr.lines.slice(1) }, "hi").join(";"), /missing line/);
+  assert.match(lang.checkLang(en, { ...tr, lines: tr.lines.map((l, i) => (i ? l : { ...l, say: "web सर्वर" })) }, "hi").join(";"), /Latin letters/);
+  assert.match(lang.checkLang(en, { ...tr, lesson_id: "00000000-0000-4000-8000-000000000000" }, "hi").join(";"), /lesson_id/);
+  assert.match(lang.checkLang(en, { ...tr, voice: "kokoro:am_fenrir" }, "hi").join(";"), /voice/);
+});
+
+test("plan: Hindi only after the English video is in Blob, and only once", () => {
+  const { hiFile } = hindiFixture();
+  const dir = path.dirname(path.dirname(hiFile));
+  // rename the _example folder so the planner sees it
+  const course = path.join(dir, "example");
+  fs.renameSync(path.dirname(hiFile), course);
+  for (const f of fs.readdirSync(course)) {
+    const p = path.join(course, f);
+    if (!f.includes(".hi.")) fs.writeFileSync(p, JSON.stringify({ ...JSON.parse(fs.readFileSync(p, "utf8")), course_slug: "example" }));
+  }
+  const pick = (state) => jobs.plan({ dir, state, limit: 30, hasLms: true }).picked.map((p) => [p.mode, p.lang || null]);
+  assert.deepEqual(pick({}), [["full", null]]);
+  assert.deepEqual(pick({ [ID]: { blob: true, youtube_id: null } }), [["lang", "hi"]]);
+  assert.deepEqual(pick({ [ID]: { blob: true, youtube_id: null, hi: { blob: true } } }), []);
+  assert.deepEqual(jobs.plan({ dir, state: { [ID]: { blob: true } }, limit: 30, hasLms: false }).picked, []);
+  const only = jobs.plan({ dir, state: { [ID]: { blob: true, hi: { blob: true } } }, limit: 30, only: jobs.rel(path.join(course, path.basename(hiFile))) });
+  assert.deepEqual(only.picked.map((p) => p.lang), ["hi"]);
+});
+
+test("mergeResults: Hindi result goes under the lesson; an English update keeps it", () => {
+  const prev = { [ID]: { youtube_id: null, blob: true, at: "x", run: "1" } };
+  const a = jobs.mergeResults(prev, [{ lesson_id: ID, lang: "hi", status: "published", blob: true, duration_seconds: 300.4 }], { run: "2", now: "t" }).state;
+  assert.deepEqual(a[ID].hi, { blob: true, duration_seconds: 300, at: "t", run: "2" });
+  assert.equal(a[ID].blob, true);
+  const b = jobs.mergeResults(a, [{ lesson_id: ID, status: "published", blob: true }], { run: "3", now: "u" }).state;
+  assert.deepEqual(b[ID].hi, a[ID].hi);
+  // failed and dry-run Hindi results change nothing; no English entry, nothing recorded
+  assert.deepEqual(jobs.mergeResults(prev, [{ lesson_id: ID, lang: "hi", status: "failed" }, { lesson_id: ID, lang: "hi", status: "dry_run" }]).changed, []);
+  assert.deepEqual(jobs.mergeResults({}, [{ lesson_id: ID, lang: "hi", status: "published", blob: true }]).changed, []);
+});
+
+test("Hindi video: track upload, PUTs, track attach; nothing leaks", async () => {
+  const { hiFile } = hindiFixture();
+  const calls = mockFetch([
+    [is("POST", /\/lessons\/[0-9a-f-]+\/tracks\/hi\/upload$/), { body: { upload_id: "up-hi", video_put_url: `https://blob.test/h.mp4?${SAS}`, captions_put_url: `https://blob.test/h.vtt?${SAS}`, chapters_put_url: `https://blob.test/h.chapters.vtt?${SAS}` } }],
+    [is("PUT", /^https:\/\/blob\.test\//), { status: 201 }],
+    [is("POST", /\/tracks\/hi\/attach$/), { body: {} }],
+  ]);
+  const lines = [];
+  const orig = console.log;
+  console.log = (...a) => { const l = a.join(" "); if (!l.startsWith("::add-mask::")) lines.push(l); };
+  let res;
+  try {
+    res = await processJob({ file: hiFile, env: { LMS_URL: "https://lms.test", ...SECRETS }, render: fakeRender(), outDir: path.join(tmp(), "out"), state: { [ID]: { blob: true, youtube_id: null } } });
+  } finally { console.log = orig; }
+  assert.equal(res.status, "published");
+  assert.equal(res.lang, "hi");
+  assert.equal(res.blob, true);
+  const seq = calls.map((c) => `${c.method} ${c.url.replace(/\?.*/, "").replace(/^https:\/\/[^/]+/, "")}`);
+  assert.deepEqual(seq, [`POST /api/video-pipeline/lessons/${ID}/tracks/hi/upload`, "PUT /h.mp4", "PUT /h.vtt", "PUT /h.chapters.vtt", `POST /api/video-pipeline/lessons/${ID}/tracks/hi/attach`]);
+  assert.deepEqual(JSON.parse(calls[4].body), { upload_id: "up-hi", duration_seconds: 242 });
+  for (const s of [SECRETS.LMS_PIPELINE_TOKEN, SAS]) assert.ok(!lines.join("\n").includes(s) && !JSON.stringify(res).includes(s), "leaked a secret");
+});
+
+test("Hindi video: refused before the English video is in Blob; dry run keeps the files", async () => {
+  const { hiFile } = hindiFixture();
+  mockFetch([]);
+  const orig = console.log;
+  console.log = () => {};
+  try {
+    const r1 = await processJob({ file: hiFile, env: { LMS_URL: "https://lms.test", ...SECRETS }, render: fakeRender(), outDir: path.join(tmp(), "out"), state: {} });
+    assert.equal(r1.status, "failed");
+    const keep = path.join(tmp(), "keep");
+    const r2 = await processJob({ file: hiFile, env: { LMS_URL: "https://lms.test" }, render: fakeRender(), outDir: path.join(tmp(), "out"), keepDir: keep, state: {} });
+    assert.equal(r2.status, "dry_run");
+    assert.ok(fs.existsSync(path.join(keep, "lesson.hi.mp4")) && fs.existsSync(path.join(keep, "lesson.hi.vtt")));
+  } finally { console.log = orig; }
+});
+
 test("docs/script-guide.md embeds the example job file unchanged", () => {
   const guide = fs.readFileSync(path.join(__dirname, "..", "docs", "script-guide.md"), "utf8");
   assert.ok(guide.includes("```json\n" + fs.readFileSync(EXAMPLE, "utf8").trimEnd() + "\n```"), "update the example in docs/script-guide.md");
