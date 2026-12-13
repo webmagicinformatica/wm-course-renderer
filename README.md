@@ -181,12 +181,19 @@ jobs/order.txt                              course publishing order, one slug pe
 state/published.json                        lesson_id → {youtube_id, blob, at, run}, committed by the workflow
 ```
 
+Whole courses (outline, lesson scripts and notes, quizzes, labs) are written by the curriculum generator in the
+private `webmagicinformatica/wm-lms` repository (`tools/curriculum`, "Curriculum" workflow). It reads this repo's
+`docs/script-guide.md` and runs `validate-jobs --strict` from a read-only checkout; after the LMS import its
+`assign-ids` writes the job files here with `"hold": true`, through a normal pull request.
+
 ### How a run works
 
 1. **plan** (cron 01:17 UTC daily, or *Run workflow* with an optional `limit`): picks up to
    N = `limit` ‖ `VIDEOS_PER_DAY` ‖ 30 (clamped to 1–100) pending job files. Courses listed in
    `jobs/order.txt` go first, in that order, then the others alphabetically; within a course, by file name.
    Folders starting with `_` are ignored. Invalid files are skipped and listed in the run summary.
+   A file with `"hold": true` is skipped until someone removes the hold (a run with `only` still renders it,
+   for a sample). While an English job is held, its lesson's second-language files are skipped too.
    A lesson is pending when it has no state entry, or when it has `blob: true` but no `youtube_id` and
    YouTube is configured (then only the YouTube upload is done). If nothing is pending, the run stops there.
 2. **video** (a matrix, 20 at a time, 120 min each, `fail-fast: false`): renders the MP4 and WebVTT, then

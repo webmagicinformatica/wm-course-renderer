@@ -393,6 +393,17 @@ test("plan: order.txt first, then alphabetical; file names numeric; _ folders ig
   assert.equal(jobs.plan({ dir, state: {}, limit: 2 }).picked.length, 2);
 });
 
+test("plan: an English job with \"hold\": true waits for the owner; `only` still renders it; hold must be boolean", () => {
+  const { dir, ids } = fixtureJobs();
+  const file = path.join(dir, "beta", `001-${ids.b1}.json`);
+  fs.writeFileSync(file, JSON.stringify({ ...JSON.parse(fs.readFileSync(file, "utf8")), hold: true }));
+  assert.deepEqual(jobs.plan({ dir, state: {}, limit: 30 }).picked.map((p) => p.lesson_id), [ids.z1, ids.b2, ids.b10, ids.a1]);
+  assert.equal(jobs.validateJobFile(file).errors.length, 0);
+  assert.deepEqual(jobs.plan({ dir, only: jobs.rel(file) }).picked.map((p) => p.lesson_id), [ids.b1]);
+  fs.writeFileSync(file, JSON.stringify({ ...JSON.parse(fs.readFileSync(file, "utf8")), hold: "yes" }));
+  assert.match(jobs.validateJobFile(file).errors.join(), /hold must be true or false/);
+});
+
 test("plan: skips published, picks youtube-pending only when YouTube is configured", () => {
   const { dir, ids } = fixtureJobs();
   const state = { [ids.z1]: { youtube_id: "abcdefghijk", blob: true }, [ids.b1]: { youtube_id: null, blob: true }, [ids.b2]: { skipped: true, blob: false, youtube_id: null } };
@@ -461,6 +472,20 @@ test("checkLang: missing lines, Latin letters in the voice text, wrong lesson", 
   assert.match(lang.checkLang(en, { ...tr, lines: tr.lines.map((l, i) => (i ? l : { ...l, say: "web सर्वर" })) }, "hi").join(";"), /Latin letters/);
   assert.match(lang.checkLang(en, { ...tr, lesson_id: "00000000-0000-4000-8000-000000000000" }, "hi").join(";"), /lesson_id/);
   assert.match(lang.checkLang(en, { ...tr, voice: "kokoro:am_fenrir" }, "hi").join(";"), /voice/);
+});
+
+test("plan: no Hindi video for a lesson whose English job is held (even after an English sample run)", () => {
+  const { hiFile, enFile } = hindiFixture();
+  const dir = path.dirname(path.dirname(hiFile));
+  const course = path.join(dir, "example");
+  fs.renameSync(path.dirname(hiFile), course);
+  const en = path.join(course, path.basename(enFile));
+  fs.writeFileSync(en, JSON.stringify({ ...JSON.parse(fs.readFileSync(en, "utf8")), course_slug: "example", hold: true }));
+  const pick = (state) => jobs.plan({ dir, state, limit: 30, hasLms: true }).picked.map((p) => [p.mode, p.lang || null]);
+  assert.deepEqual(pick({}), []);
+  assert.deepEqual(pick({ [ID]: { blob: true, youtube_id: null } }), []); // English in Blob from an `only` sample
+  fs.writeFileSync(en, JSON.stringify({ ...JSON.parse(fs.readFileSync(en, "utf8")), hold: false }));
+  assert.deepEqual(pick({ [ID]: { blob: true, youtube_id: null } }), [["lang", "hi"]]);
 });
 
 test("plan: Hindi only after the English video is in Blob, and only once", () => {
