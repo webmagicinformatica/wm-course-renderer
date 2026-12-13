@@ -1,0 +1,194 @@
+# Daily pipeline: renders up to N pending lessons from jobs/, uploads each to Azure Blob through the LMS
+# and to YouTube, then records what was published in state/published.json.
+# Logs are public: they show file paths, lesson ids, statuses and progress only (see src/daily.js).
+name: daily
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "How many videos to make this run (1-100; default: VIDEOS_PER_DAY or 30)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      files: ${{ steps.plan.outputs.files }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Pick pending jobs
+        id: plan
+        env:
+          LIMIT: ${{ inputs.limit || vars.VIDEOS_PER_DAY || 30 }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'unlisted' }}
+          HAS_LMS: ${{ secrets.LMS_PIPELINE_TOKEN != '' }}
+          HAS_YT: ${{ secrets.YT_CLIENT_ID != '' && secrets.YT_CLIENT_SECRET != '' && secrets.YT_REFRESH_TOKEN != '' }}
+        run: node src/daily.js plan
+
+  video:
+    needs: plan
+    if: needs.plan.outputs.count != '0' && needs.plan.outputs.count != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        file: ${{ fromJSON(needs.plan.outputs.files) }}
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf-cache
+    steps:
+      - name: Lesson id
+        id: id
+        env:
+          FILE: ${{ matrix.file }}
+        run: |
+          if [[ ! "$FILE" =~ ^jobs/[a-z0-9][a-z0-9-]*/[0-9]{1,4}-([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\.json$ ]]; then
+            echo "unexpected job path"; exit 1
+          fi
+          id="${BASH_REMATCH[1],,}"
+          echo "lesson_id=$id" >> "$GITHUB_OUTPUT"
+          echo "lesson $id"
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: System packages (ffmpeg, espeak-ng)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng > /dev/null
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Python packages (Kokoro, CPU torch)
+        run: pip install -q --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Node packages and Chromium
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium > /dev/null
+
+      - name: Cache Kokoro model
+        uses: actions/cache@v4
+        with:
+          path: .hf-cache
+          key: kokoro-82m-v1
+
+      - name: Render and publish
+        id: video
+        env:
+          FILE: ${{ matrix.file }}
+          LMS_URL: ${{ vars.LMS_URL || 'https://api.webmagicinformatica.com' }}
+          LMS_PIPELINE_TOKEN: ${{ secrets.LMS_PIPELINE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'unlisted' }}
+          RENDER_PYTHON: python
+          DAILY_RESULT_DIR: ${{ runner.temp }}/result
+          DAILY_KEEP_DIR: ${{ runner.temp }}/dry-run
+        run: node src/daily.js video --file "$FILE"
+
+      # a result file even when the step above died before writing one, so finish sees every lesson
+      - name: Result file
+        if: always()
+        env:
+          LESSON_ID: ${{ steps.id.outputs.lesson_id }}
+          RESULT_DIR: ${{ runner.temp }}/result
+        run: |
+          mkdir -p "$RESULT_DIR"
+          if [ ! -f "$RESULT_DIR/result.json" ]; then
+            printf '{"lesson_id":"%s","status":"failed","youtube_id":null,"blob":false,"error":"the runner stopped before a result was written"}\n' "$LESSON_ID" > "$RESULT_DIR/result.json"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.id.outputs.lesson_id != ''
+        with:
+          name: result-${{ steps.id.outputs.lesson_id }}
+          path: ${{ runner.temp }}/result/result.json
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v4
+        if: steps.video.outputs.dry_run == 'true'
+        with:
+          name: dry-run-${{ steps.id.outputs.lesson_id }}
+          path: ${{ runner.temp }}/dry-run/
+          retention-days: 7
+
+  finish:
+    needs: [plan, video]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.count != '0' && needs.plan.outputs.count != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: ${{ runner.temp }}/results
+
+      - name: Merge results into state/published.json
+        env:
+          RESULTS: ${{ runner.temp }}/results
+        run: node src/daily.js merge --results "$RESULTS" --state state/published.json --run "$GITHUB_RUN_ID"
+
+      - name: Commit the state
+        env:
+          RESULTS: ${{ runner.temp }}/results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- state/published.json; then echo "state unchanged"; exit 0; fi
+          git add state/published.json
+          git commit -q -m "Daily pipeline: update published state (run $GITHUB_RUN_ID)"
+          for i in 1 2 3 4 5; do
+            if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then echo "state pushed"; exit 0; fi
+            echo "push rejected, rebasing (attempt $i)"
+            sleep $((i * 5))
+            if ! git pull -q --rebase origin "${GITHUB_REF_NAME}"; then
+              # someone else changed the state file: start again from theirs and merge these results on top
+              git rebase --abort || true
+              git reset -q --hard "origin/${GITHUB_REF_NAME}"
+              GITHUB_STEP_SUMMARY=/dev/null node src/daily.js merge --results "$RESULTS" --state state/published.json --run "$GITHUB_RUN_ID"
+              git add state/published.json
+              git diff --cached --quiet || git commit -q -m "Daily pipeline: update published state (run $GITHUB_RUN_ID)"
+            fi
+          done
+          echo "could not push the state after 5 attempts"; exit 1

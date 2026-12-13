@@ -3,8 +3,9 @@
 The video engine behind the WebMagic LMS **AI course studio**. It turns one lesson's narration script and
 scene plan into a narrated 1080p MP4 with WebVTT captions, on free GitHub Actions runners.
 
-This repository holds **engine code only**: no course content, no keys. Lessons are fetched from the LMS
-at run time and the results go straight to Azure Blob storage.
+This repository holds the engine and no keys. Course-studio renders fetch the lesson from the LMS at run
+time and send the results straight to Azure Blob storage. The [daily pipeline](#daily-pipeline) instead reads
+lesson job files committed to `jobs/` (public lesson content) and publishes to Blob and YouTube.
 
 ```
 LMS ──workflow_dispatch(render_id)──► render.yml (ubuntu-latest)
@@ -161,12 +162,114 @@ large type, a caption bar at the bottom, the lesson title as a small tag top-lef
 top-right (both hidden on title and outro cards), a thin progress bar. No lesson or module numbers are
 drawn anywhere. Every frame is a pure function of time (`window.seek(t)`), so chunks render in parallel.
 
+## Daily pipeline
+
+A second, LMS-independent way to make videos: lesson job files are committed to `jobs/`, and
+`.github/workflows/daily.yml` renders a batch every day, uploads each video to Azure Blob through the LMS
+and to YouTube, and records what it published in `state/published.json`. No AI runs on the LMS side.
+
+```
+jobs/<course-slug>/<nnn>-<lesson_id>.json   written by a separate Claude session (see docs/script-guide.md)
+jobs/order.txt                              course publishing order, one slug per line
+state/published.json                        lesson_id → {youtube_id, blob, at, run}, committed by the workflow
+```
+
+### How a run works
+
+1. **plan** (cron 01:17 UTC daily, or *Run workflow* with an optional `limit`): picks up to
+   N = `limit` ‖ `VIDEOS_PER_DAY` ‖ 30 (clamped to 1–100) pending job files. Courses listed in
+   `jobs/order.txt` go first, in that order, then the others alphabetically; within a course, by file name.
+   Folders starting with `_` are ignored. Invalid files are skipped and listed in the run summary.
+   A lesson is pending when it has no state entry, or when it has `blob: true` but no `youtube_id` and
+   YouTube is configured (then only the YouTube upload is done). If nothing is pending, the run stops there.
+2. **video** (a matrix, 20 at a time, 120 min each, `fail-fast: false`): renders the MP4 and WebVTT, then
+   - **Blob**, if `LMS_PIPELINE_TOKEN` is set: `POST {LMS_URL}/api/video-pipeline/lessons/{lesson_id}/upload`
+     (header `X-Pipeline-Token`) → `{upload_id, video_put_url, captions_put_url, expires_at}`; PUT the MP4
+     (`video/mp4`) and VTT (`text/vtt`) with `x-ms-blob-type: BlockBlob`; then
+     `POST …/attach {source: "blob", upload_id, duration_seconds}`. A 409 means the lesson already has a
+     video: the lesson is recorded as skipped and not sent to YouTube.
+   - **YouTube**, if `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN` are set: refresh-token
+     exchange, resumable `videos.insert` (category 27 Education, English, `selfDeclaredMadeForKids: false`,
+     embeddable, privacy from `YT_PRIVACY`), then `captions.insert` with the VTT (a caption failure is logged,
+     not fatal), then `POST …/attach {source: "youtube", youtube_id, duration_seconds}` when the LMS token is
+     set. 5xx and network errors are retried with backoff (the upload resumes where it stopped).
+     `quotaExceeded` / `uploadLimitExceeded` stop YouTube for that lesson; it is retried the next day.
+   - Each lesson writes `result.json` (lesson id, status, blob, YouTube id, a short secret-free error) as the
+     artifact `result-<lesson_id>`. With neither the LMS token nor the YouTube secrets set, the run is a
+     **dry run**: the MP4 and VTT are kept as the artifact `dry-run-<lesson_id>` for 7 days and nothing is
+     recorded.
+3. **finish** (always, after the matrix): merges the results into `state/published.json`, commits it as
+   `github-actions[bot]` (retrying with `git pull --rebase`), and writes a table of lesson ids and statuses
+   to the run summary. Only this job has `contents: write`.
+
+Statuses: `published` (every configured target done), `partial` (blob done, YouTube failed or quota:
+retried for YouTube next day), `skipped` (409), `attached` (an owed YouTube attach was made), `failed`
+(nothing published, retried next day), `dry_run`. If the LMS attach of a YouTube video fails, the entry
+gets `yt_attach: false` and a later run only calls attach (no render).
+
+### Setup
+
+| Where (Settings → Secrets and variables → Actions) | Name | What |
+|---|---|---|
+| Secret | `LMS_PIPELINE_TOKEN` | The video pipeline token from the LMS. Without it, no Blob upload or LMS attach |
+| Secret | `YT_CLIENT_ID` | Desktop OAuth client id (Google Cloud) |
+| Secret | `YT_CLIENT_SECRET` | Desktop OAuth client secret |
+| Secret | `YT_REFRESH_TOKEN` | From `node src/youtube-auth.js` (below) |
+| Variable | `VIDEOS_PER_DAY` (optional) | Videos per daily run, 1–100; default 30 |
+| Variable | `YT_PRIVACY` (optional) | `unlisted` (default), `public` or `private`; anything else stops the run |
+| Variable | `LMS_URL` (optional) | Defaults to `https://api.webmagicinformatica.com` |
+
+Google Cloud, once:
+
+1. Create (or pick) a project and enable **YouTube Data API v3** (APIs & Services → Library).
+2. **OAuth consent screen**: user type **External**; add the scopes `youtube.upload` and `youtube.force-ssl`
+   (captions need force-ssl); then **Publish app → In production**. In *Testing* mode, refresh tokens
+   expire after 7 days and the daily run starts failing with `invalid_grant`. An unverified production app
+   shows a warning screen at sign-in; as the owner you can continue past it.
+3. **Credentials → Create credentials → OAuth client ID → Desktop app**. Save its id and secret as the
+   `YT_CLIENT_ID` and `YT_CLIENT_SECRET` secrets.
+4. On your own computer (Node 20+, no install needed):
+   ```bash
+   YT_CLIENT_ID=... YT_CLIENT_SECRET=... node src/youtube-auth.js
+   ```
+   Open the printed link, sign in with the account that owns the channel and allow access. The script
+   prints the channel title and the refresh token; save the token as the `YT_REFRESH_TOKEN` secret and clear
+   your terminal. It uses a loopback redirect (`http://127.0.0.1:<random port>`) with PKCE and asks for
+   offline access.
+
+**Quota** (as of Dec 2026): `videos.insert` has its own bucket of **100 uploads a day** at 1 unit each;
+`captions.insert` costs **400 units** of the default **10,000-unit** daily pool, so captions for about 25
+videos fit in a day (the token exchange is free). At more than about 25 videos a day, caption uploads start
+failing with `quotaExceeded`; the videos still publish and the LMS keeps its own WebVTT. Ask Google for a
+quota increase before raising `VIDEOS_PER_DAY` beyond that.
+Channels that are not verified may also hit YouTube's own per-channel daily upload limit
+(`uploadLimitExceeded`); those lessons are retried the next day.
+
+### Checking job files
+
+```bash
+node src/cli.js validate-jobs                        # every file in jobs/ (including _ folders)
+node src/cli.js validate-jobs jobs/<slug>/<file>.json [--strict]   # --strict also fails on warnings
+node test/daily.test.js                              # pipeline unit tests (mocked fetch)
+HAS_LMS=true HAS_YT=true LIMIT=5 node src/daily.js plan   # what the next run would pick
+```
+
+`validate-jobs` checks `lesson_id` (UUID, matches the file name), `course_slug` (matches the folder),
+`course_url` (https), the `youtube` block (title ≤ 100 and description ≤ 4,900 characters with no `<` or `>`,
+tags as strings, ≤ 500 characters in total), that there is no `upload` key, and then the normal render-job
+validation. CI runs it on every push. The writing rules are in [`docs/script-guide.md`](docs/script-guide.md).
+
 ## Code map
 
 | File | Does |
 |---|---|
-| `src/cli.js` | Local CLI: `render`, `validate` |
+| `src/cli.js` | Local CLI: `render`, `validate`, `validate-jobs` |
 | `src/run.js` | CI runner: signed fetch, callbacks, render, uploads |
+| `src/daily.js` | Daily pipeline runner: `plan`, `video`, `merge` |
+| `src/jobs.js` | Daily job files: validation, ordering, pending logic, state merge |
+| `src/youtube.js` | YouTube Data API: token exchange, resumable upload, captions (plain `fetch`) |
+| `src/youtube-auth.js` | One-time owner sign-in that prints the YouTube refresh token |
+| `src/net.js` | Retrying fetch, `clean()` error text, `::add-mask::` |
 | `src/pipeline.js` | job → voice → timeline → frames → mix |
 | `src/job.js` | Validates and normalises the job; pronunciation map |
 | `src/voice.js`, `src/voice.py` | Kokoro narration (one 24 kHz WAV per line, durations, word times); placeholder voice |
@@ -181,11 +284,16 @@ drawn anywhere. Every frame is a pure function of time (`window.seek(t)`), so ch
 - This repository is **public**, and so are its Actions logs. The runner prints progress lines only
   (counts, percentages, sizes). It never prints the job JSON, lesson text, the SAS upload URLs or the secret;
   the URLs and secret are also registered with `::add-mask::` in case anything echoes them.
-- The only secret is `RENDER_SHARED_SECRET`, stored as an Actions secret. Nothing secret lives in code,
-  variables or files.
+- Secrets (`RENDER_SHARED_SECRET`; for the daily pipeline `LMS_PIPELINE_TOKEN`, `YT_CLIENT_ID`,
+  `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`) are Actions secrets only. Nothing secret lives in code, variables
+  or files. The daily runner also masks the YouTube access token, the upload session URL and the SAS URLs,
+  and never prints lesson text or YouTube video ids.
+- Daily job files and `state/published.json` are public. The state holds YouTube ids, so an `unlisted`
+  video's id can be read from this repository.
 - The workflow input is just a UUID. The job is fetched at run time over HTTPS with an HMAC signature
   (the LMS rejects timestamps older than 10 minutes), and uploads use write-only SAS URLs that expire.
-- The workflow token has `contents: read` only; checkout does not persist credentials.
+- The workflow token has `contents: read` only; checkout does not persist credentials. The one exception
+  is the daily `finish` job, which has `contents: write` to commit `state/published.json`.
 - Error text sent back to the LMS is shortened and has URLs and secrets removed.
 
 ## License
