@@ -108,6 +108,8 @@ Narration clips are cached in `<out>/work/voice`, so re-renders only regenerate 
 ### Outputs
 
 - `lesson.mp4`: H.264 1920×1080 (yuv420p, CRF 20), AAC 160 kb/s 48 kHz stereo, narration at −16 LUFS, `+faststart`.
+- Captions are **not** drawn into the picture (owner, 13 Dec 2026): the site's player shows `lesson.vtt` and starts with
+  captions off.
 - `lesson.vtt`: **WebVTT** captions (`WEBVTT` header, `00:00:01.000 --> 00:00:03.500` cues). This is the file
   uploaded to `captions_put_url` with `Content-Type: text/vtt`, so browsers can use it in `<track>`.
 - `lesson.chapters.vtt`: **chapters** WebVTT for the player's seek bar: one cue per scene (start = scene start,

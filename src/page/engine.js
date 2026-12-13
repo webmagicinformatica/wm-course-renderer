@@ -475,8 +475,8 @@
   const tag = document.getElementById("tag"), logo = document.getElementById("logo");
   tag.lastChild.textContent = D.lessonTitle;
   logo.innerHTML = lockup(54);
-  const cap = document.getElementById("cap"), capTx = cap.firstChild, bar = document.getElementById("bar");
-  const caps = D.lines.flatMap((l) => l.caps);
+  // No captions in the picture (owner, 13 Dec 2026): the site's player shows the .vtt captions, off by default.
+  const bar = document.getElementById("bar");
 
   window.seek = function (t) {
     const on = new Map();
@@ -503,16 +503,6 @@
     logo.style.opacity = chromeOp.toFixed(3);
     bar.style.width = ((t / D.total) * 100).toFixed(3) + "%";
     bar.style.opacity = (0.9 * chromeOp).toFixed(3);
-    // captions: the chunk being spoken; held briefly through short gaps
-    let c = null;
-    for (let i = 0; i < caps.length; i++) {
-      const x = caps[i];
-      if (x.s - 0.05 <= t && t <= x.e + 0.35 && (!caps[i + 1] || t < caps[i + 1].s - 0.05)) { c = x; break; }
-    }
-    if (c) {
-      if (capTx.textContent !== c.text) capTx.textContent = c.text;
-      cap.style.opacity = (P(t, c.s - 0.05, 0.2) * (1 - P(t, c.e + 0.15, 0.2))).toFixed(3);
-    } else cap.style.opacity = 0;
   };
 
   window.READY = document.fonts.ready

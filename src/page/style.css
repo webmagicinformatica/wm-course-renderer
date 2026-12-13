@@ -125,7 +125,4 @@ body { font-family: "Inter", sans-serif; color: var(--tx); -webkit-font-smoothin
 #tag span { overflow: hidden; text-overflow: ellipsis; }
 #logo { position: absolute; right: 64px; top: 40px; }
 #logo .nm { font-size: 27px; }
-#cap { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); width: max-content; max-width: 1560px; padding: 14px 34px 16px;
-  background: rgba(5,9,19,.80); border: 1px solid rgba(255,255,255,.07); border-radius: 18px; text-align: center; opacity: 0; }
-#cap span { font: 500 36px/1.36 "Inter"; color: #F6F8FC; letter-spacing: 0; }
 #bar { position: absolute; left: 0; bottom: 0; height: 5px; width: 0; background: var(--y); opacity: .9; }
