@@ -8,7 +8,8 @@ const PORTAL = "https://portal.azure.com/";
 
 // the screens the Microsoft sign-in flow can show, checked in this order
 const SCREENS = [
-  ["portal", async (p) => /^https:\/\/portal\.azure\.com\//.test(p.url()) && !/login\./.test(p.url())],
+  // signed in only once the portal shell (top bar with the account button) has rendered
+  ["portal", async (p) => /^https:\/\/portal\.azure\.com\//.test(p.url()) && (await p.locator('.fxs-topbar:visible, #_weave_e_5:visible, .fxs-avatarmenu:visible').count()) > 0],
   ["user", (p) => p.locator('input[name="loginfmt"]:visible').count()],
   ["password", (p) => p.locator('input[name="passwd"]:visible').count()],
   ["code", (p) => p.locator('input[name="otc"]:visible').count()],
@@ -37,7 +38,7 @@ async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } =
     if (s !== "loading" && s !== "portal" && seen.get(s) > 6) throw new Error(`sign-in stuck at: ${s}`);
     if (s === "portal") {
       // wait for the portal shell, then dismiss the first-visit tour if it shows
-      await page.waitForSelector('#_weave_e_5, [role="banner"], .fxs-topbar', { timeout: 60000 }).catch(() => {});
+      if (!seen.has("user") && !seen.has("password")) throw new Error("sign-in: portal shown without a sign-in (unexpected session)");
       await page.locator('button:has-text("Maybe later"):visible, button:has-text("Skip"):visible').first().click({ timeout: 4000 }).catch(() => {});
       return { ok: true, steps: [...seen.keys()].filter((k) => k !== "loading") };
     }
