@@ -19,7 +19,7 @@ const SCREENS = [
   ["code", (p) => p.locator('input[name="otc"]:visible:not(.moveOffScreen):not([aria-hidden="true"])').count()],
   ["pick-method", (p) => p.locator('[data-value="PhoneAppOTP"]:visible, [data-value="SoftwareTokenOTP"]:visible').count()],
   ["push", (p) => p.locator('#signInAnotherWay:visible, a:has-text("I can\'t use my Microsoft Authenticator app right now"):visible').count()],
-  ["stay-signed-in", (p) => p.locator('#KmsiCheckboxField:visible, #idBtn_Back:visible').count()],
+  ["stay-signed-in", (p) => p.locator('#KmsiCheckboxField:visible, #idBtn_Back:visible, #declineButton:visible, #acceptButton:visible, :text("Stay signed in?"):visible').count()],
   ["user", (p) => p.locator('input[name="loginfmt"]:visible:not(.moveOffScreen):not([aria-hidden="true"])').count()],
   ["blocked", (p) => p.locator('#idTD_Error:visible, #ProofUpDescription:visible, text=/sign-in was blocked|Your account has been locked|More information required|Help us protect your account/i').count()],
 ];
@@ -56,6 +56,14 @@ async function typeAndSubmit(page, selector, value, button) {
     if ((await page.locator("#usernameError:visible, #passwordError:visible, #idSpan_SAOTCC_Error_OTC:visible").count().catch(() => 0)) > 0) break;
   }
   await sleep(1000);
+}
+
+// headings and button labels of an unknown screen, emails and long numbers removed (for public logs)
+async function describe(page) {
+  const t = await page.evaluate(() => [...document.querySelectorAll('[role="heading"], h1, h2, .title, button, input[type="submit"], input[type="button"], a.btn')]
+    .filter((e) => e.offsetParent && e.getBoundingClientRect().width > 20)
+    .map((e) => (e.value || e.innerText || "").trim()).filter(Boolean).slice(0, 8).join(" | ")).catch(() => "");
+  return t.replace(/[\w.+-]+@[\w.-]+/g, "[email]").replace(/[0-9a-f-]{16,}/gi, "[id]").replace(/\d{4,}/g, "[n]").slice(0, 240) || "nothing readable";
 }
 
 async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } = {}) {
@@ -103,13 +111,13 @@ async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } =
       lastCode = code;
       await typeAndSubmit(page, 'input[name="otc"]:not(.moveOffScreen):not([aria-hidden="true"])', code, '#idSubmit_SAOTCC_Continue:visible, input[type="submit"]:visible');
     } else if (s === "stay-signed-in") {
-      await page.locator('#idBtn_Back:visible, #idSIButton9:visible').first().click();
+      await page.locator('#idBtn_Back:visible, #declineButton:visible, button:has-text("No"):visible, #acceptButton:visible, #idSIButton9:visible').first().click();
     }
     await sleep(s === "loading" ? 1000 : 2500);
   }
   let host = "?";
   try { host = new URL(page.url()).host; } catch {}
-  throw new Error(`sign-in timed out at: ${await screen(page)} (host ${host})`);
+  throw new Error(`sign-in timed out at: ${await screen(page)} (host ${host}; page shows: ${await describe(page)})`);
 }
 
 module.exports = { signIn, screen, PORTAL };
