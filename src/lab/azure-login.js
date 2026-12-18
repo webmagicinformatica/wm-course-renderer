@@ -29,6 +29,21 @@ async function screen(page) {
   return "loading";
 }
 
+// types into a sign-in box once its slide-in animation has settled, and confirms the text stuck
+// (filling too early leaves the box empty: "Please enter your password")
+async function typeInto(page, selector, value) {
+  const box = page.locator(`${selector}:visible`).first();
+  await box.waitFor({ state: "visible", timeout: 20000 });
+  for (let i = 0; i < 3; i++) {
+    await sleep(1200);
+    await box.click({ timeout: 5000 }).catch(() => {});
+    await box.fill(value);
+    await sleep(400);
+    if ((await box.inputValue().catch(() => "")) === value) return;
+  }
+  throw new Error("sign-in: could not type into the sign-in box");
+}
+
 async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } = {}) {
   if (!user || !password || !totpSecret) throw new Error("sign-in: a lab secret is missing");
   await page.goto(PORTAL, { waitUntil: "domcontentloaded", timeout: 60000 });
@@ -56,10 +71,10 @@ async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } =
     if (s === "wrong-code") throw new Error("Microsoft rejected the authenticator code (check AZ_LAB_TOTP_SECRET is the secret key from the same registration you finished)");
     if (s === "blocked") throw new Error("sign-in blocked by Microsoft (blocked, locked, or MFA setup unfinished)");
     if (s === "user") {
-      await page.fill('input[name="loginfmt"]', user);
+      await typeInto(page, 'input[name="loginfmt"]', user);
       await page.click('#idSIButton9, input[type="submit"]');
     } else if (s === "password") {
-      await page.fill('input[name="passwd"]', password);
+      await typeInto(page, 'input[name="passwd"]', password);
       await page.click('#idSIButton9, input[type="submit"]');
     } else if (s === "push") {
       await page.locator('#signInAnotherWay:visible, a:has-text("I can\'t use my Microsoft Authenticator app right now"):visible').first().click();
@@ -70,7 +85,7 @@ async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } =
       let code = totp(totpSecret);
       if (code === lastCode) { await sleep(secondsLeft() * 1000 + 500); code = totp(totpSecret); }
       lastCode = code;
-      await page.fill('input[name="otc"]', code);
+      await typeInto(page, 'input[name="otc"]', code);
       await page.click('#idSubmit_SAOTCC_Continue, input[type="submit"]');
     } else if (s === "stay-signed-in") {
       await page.locator('#idBtn_Back:visible, #idSIButton9:visible').first().click();
