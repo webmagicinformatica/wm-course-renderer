@@ -20,8 +20,9 @@ const SCREENS = [
   ["pick-method", (p) => p.locator('[data-value="PhoneAppOTP"]:visible, [data-value="SoftwareTokenOTP"]:visible').count()],
   ["push", (p) => p.locator('#signInAnotherWay:visible, a:has-text("I can\'t use my Microsoft Authenticator app right now"):visible').count()],
   ["stay-signed-in", (p) => p.locator('#KmsiCheckboxField:visible, #idBtn_Back:visible, #declineButton:visible, #acceptButton:visible, :text("Stay signed in?"):visible').count()],
+  ["secure-nudge", (p) => p.locator(':text("Let\'s keep your account secure"):visible, :text("Keep your account secure"):visible, :text("More information required"):visible').count()],
   ["user", (p) => p.locator('input[name="loginfmt"]:visible:not(.moveOffScreen):not([aria-hidden="true"])').count()],
-  ["blocked", (p) => p.locator('#idTD_Error:visible, #ProofUpDescription:visible, text=/sign-in was blocked|Your account has been locked|More information required|Help us protect your account/i').count()],
+  ["blocked", (p) => p.locator('#idTD_Error:visible, #ProofUpDescription:visible, text=/sign-in was blocked|Your account has been locked|Help us protect your account/i').count()],
 ];
 
 async function screen(page) {
@@ -95,6 +96,12 @@ async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } =
       throw new Error(`Microsoft rejected the password on ${host}: ${msg.replace(/[\w.+-]+@[\w.-]+/g, "[email]").slice(0, 160)}`);
     }
     if (s === "wrong-code") throw new Error("Microsoft rejected the authenticator code (check AZ_LAB_TOTP_SECRET is the secret key from the same registration you finished)");
+    if (s === "secure-nudge") {
+      // Microsoft's prompt to register more sign-in methods; skip it when Microsoft allows that
+      const skip = page.locator('a:has-text("Skip for now"):visible, button:has-text("Skip for now"):visible, a:has-text("Skip setup"):visible, #btnAskLater:visible').first();
+      if (await skip.count()) { await skip.click(); await sleep(2500); continue; }
+      throw new Error("Microsoft asks the lab user to set up more security info (\"Let's keep your account secure\") and offers no skip");
+    }
     if (s === "blocked") throw new Error("sign-in blocked by Microsoft (blocked, locked, or MFA setup unfinished)");
     if (s === "user") {
       await typeAndSubmit(page, 'input[name="loginfmt"]:not(.moveOffScreen):not([aria-hidden="true"])', user);
