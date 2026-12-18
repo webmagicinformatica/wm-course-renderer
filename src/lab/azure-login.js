@@ -46,7 +46,13 @@ async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } =
       return { ok: true, steps: [...seen.keys()].filter((k) => k !== "loading") };
     }
     if (s === "unknown-user") throw new Error("Microsoft does not recognise AZ_LAB_USER (check it is the full sign-in name, e.g. lab@yourtenant.onmicrosoft.com, with no spaces)");
-    if (s === "wrong-password") throw new Error("Microsoft rejected AZ_LAB_PASSWORD (or the password must be changed at first sign-in)");
+    if (s === "wrong-password") {
+      // Microsoft's own fixed error text (e.g. "incorrect" vs "locked") and the sign-in host; the caller strips secrets
+      const msg = await page.locator("#passwordError").innerText().catch(() => "");
+      let host = "?";
+      try { host = new URL(page.url()).host; } catch {}
+      throw new Error(`Microsoft rejected the password on ${host}: ${msg.replace(/[\w.+-]+@[\w.-]+/g, "[email]").slice(0, 160)}`);
+    }
     if (s === "wrong-code") throw new Error("Microsoft rejected the authenticator code (check AZ_LAB_TOTP_SECRET is the secret key from the same registration you finished)");
     if (s === "blocked") throw new Error("sign-in blocked by Microsoft (blocked, locked, or MFA setup unfinished)");
     if (s === "user") {
