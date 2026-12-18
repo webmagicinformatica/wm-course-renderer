@@ -13,12 +13,12 @@ const SCREENS = [
   ["unknown-user", (p) => p.locator('#usernameError:visible').count()],
   ["wrong-password", (p) => p.locator('#passwordError:visible').count()],
   ["wrong-code", (p) => p.locator('#idSpan_SAOTCC_Error_OTC:visible').count()],
-  ["user", (p) => p.locator('input[name="loginfmt"]:visible').count()],
   ["password", (p) => p.locator('input[name="passwd"]:visible').count()],
   ["code", (p) => p.locator('input[name="otc"]:visible').count()],
   ["pick-method", (p) => p.locator('[data-value="PhoneAppOTP"]:visible, [data-value="SoftwareTokenOTP"]:visible').count()],
   ["push", (p) => p.locator('#signInAnotherWay:visible, a:has-text("I can\'t use my Microsoft Authenticator app right now"):visible').count()],
   ["stay-signed-in", (p) => p.locator('#KmsiCheckboxField:visible, #idBtn_Back:visible').count()],
+  ["user", (p) => p.locator('input[name="loginfmt"]:visible').count()],
   ["blocked", (p) => p.locator('#idTD_Error:visible, #ProofUpDescription:visible, text=/sign-in was blocked|Your account has been locked|More information required|Help us protect your account/i').count()],
 ];
 
@@ -42,6 +42,21 @@ async function typeInto(page, selector, value) {
     if ((await box.inputValue().catch(() => "")) === value) return;
   }
   throw new Error("sign-in: could not type into the sign-in box");
+}
+
+// presses the box's own submit button (Enter), then waits for that box to slide away or an error to show,
+// so a box that is still animating out is never typed into twice
+async function submitAndWait(page, selector, button) {
+  const box = page.locator(`${selector}:visible`).first();
+  if (button) await page.locator(button).first().click({ timeout: 5000 }).catch(() => box.press("Enter"));
+  else await box.press("Enter");
+  const until = Date.now() + 20000;
+  while (Date.now() < until) {
+    await sleep(500);
+    if ((await page.locator(`${selector}:visible`).count().catch(() => 0)) === 0) break;
+    if ((await page.locator("#usernameError:visible, #passwordError:visible, #idSpan_SAOTCC_Error_OTC:visible").count().catch(() => 0)) > 0) break;
+  }
+  await sleep(1000);
 }
 
 async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } = {}) {
@@ -72,10 +87,10 @@ async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } =
     if (s === "blocked") throw new Error("sign-in blocked by Microsoft (blocked, locked, or MFA setup unfinished)");
     if (s === "user") {
       await typeInto(page, 'input[name="loginfmt"]', user);
-      await page.click('#idSIButton9, input[type="submit"]');
+      await submitAndWait(page, 'input[name="loginfmt"]');
     } else if (s === "password") {
       await typeInto(page, 'input[name="passwd"]', password);
-      await page.click('#idSIButton9, input[type="submit"]');
+      await submitAndWait(page, 'input[name="passwd"]');
     } else if (s === "push") {
       await page.locator('#signInAnotherWay:visible, a:has-text("I can\'t use my Microsoft Authenticator app right now"):visible').first().click();
     } else if (s === "pick-method") {
@@ -86,7 +101,7 @@ async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } =
       if (code === lastCode) { await sleep(secondsLeft() * 1000 + 500); code = totp(totpSecret); }
       lastCode = code;
       await typeInto(page, 'input[name="otc"]', code);
-      await page.click('#idSubmit_SAOTCC_Continue, input[type="submit"]');
+      await submitAndWait(page, 'input[name="otc"]', '#idSubmit_SAOTCC_Continue:visible, input[type="submit"]:visible');
     } else if (s === "stay-signed-in") {
       await page.locator('#idBtn_Back:visible, #idSIButton9:visible').first().click();
     }
