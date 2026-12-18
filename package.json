@@ -8,7 +8,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "render:sample": "node src/cli.js render --job examples/sample-job.json --out out/sample",
-    "check": "for f in src/*.js test/*.js; do node --check $f || exit 1; done && node src/cli.js validate --job examples/sample-job.json && node src/cli.js validate-jobs && node test/daily.test.js",
+    "check": "for f in src/*.js src/lab/*.js test/*.js; do node --check $f || exit 1; done && node src/cli.js validate --job examples/sample-job.json && node src/cli.js validate-jobs && node test/daily.test.js && node test/totp.test.js",
     "plan": "node src/daily.js plan"
   },
   "dependencies": {
