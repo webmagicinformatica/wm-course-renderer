@@ -6,12 +6,15 @@ const { clean, mask } = require("../net");
 
 (async () => {
   const user = (process.env.AZ_LAB_USER || "").trim();
-  const password = process.env.AZ_LAB_PASSWORD || "";
+  const rawPassword = process.env.AZ_LAB_PASSWORD || "";
+  // a pasted secret often carries a space or line break at either end
+  const password = rawPassword.replace(/^[\s\u200b\ufeff]+|[\s\u200b\ufeff]+$/g, "");
   const totpSecret = (process.env.AZ_LAB_TOTP_SECRET || "").trim();
-  mask(user, password, totpSecret);
+  mask(user, password, rawPassword, totpSecret);
   const set = { AZ_LAB_USER: !!user, AZ_LAB_PASSWORD: !!password, AZ_LAB_TOTP_SECRET: !!totpSecret };
   console.log("secrets set:", JSON.stringify(set));
   // shape only, never the value: helps spot a missing domain or a pasted label
+  console.log("AZ_LAB_PASSWORD had spaces or line breaks at the ends:", rawPassword !== password ? "yes (removed)" : "no");
   if (user) console.log("AZ_LAB_USER looks like:", /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(user) ? "name@domain" : "NOT name@domain");
   if (!user || !password || !totpSecret) process.exit(2);
   const browser = await chromium.launch();
