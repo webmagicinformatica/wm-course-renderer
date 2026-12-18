@@ -1,0 +1,70 @@
+// Signs in to the Azure portal as the lab user (Entra ID: user name, password, authenticator code).
+// Logs are public: nothing here prints the user, the password, codes, tenant or subscription ids,
+// or page text that could hold them. Failures report a fixed step name only.
+const { totp, secondsLeft } = require("./totp");
+const { sleep } = require("../net");
+
+const PORTAL = "https://portal.azure.com/";
+
+// the screens the Microsoft sign-in flow can show, checked in this order
+const SCREENS = [
+  ["portal", async (p) => /^https:\/\/portal\.azure\.com\//.test(p.url()) && !/login\./.test(p.url())],
+  ["user", (p) => p.locator('input[name="loginfmt"]:visible').count()],
+  ["password", (p) => p.locator('input[name="passwd"]:visible').count()],
+  ["code", (p) => p.locator('input[name="otc"]:visible').count()],
+  ["pick-method", (p) => p.locator('[data-value="PhoneAppOTP"]:visible, [data-value="SoftwareTokenOTP"]:visible').count()],
+  ["push", (p) => p.locator('#signInAnotherWay:visible, a:has-text("I can\'t use my Microsoft Authenticator app right now"):visible').count()],
+  ["stay-signed-in", (p) => p.locator('#KmsiCheckboxField:visible, #idBtn_Back:visible').count()],
+  ["blocked", (p) => p.locator('#idTD_Error:visible, #ProofUpDescription:visible, text=/sign-in was blocked|Your account has been locked|More information required|Help us protect your account/i').count()],
+];
+
+async function screen(page) {
+  for (const [name, test] of SCREENS) {
+    try { if (await test(page)) return name; } catch { /* page moved on */ }
+  }
+  return "loading";
+}
+
+async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } = {}) {
+  if (!user || !password || !totpSecret) throw new Error("sign-in: a lab secret is missing");
+  await page.goto(PORTAL, { waitUntil: "domcontentloaded", timeout: 60000 });
+  const deadline = Date.now() + timeoutMs;
+  const seen = new Map();
+  let lastCode = "";
+  while (Date.now() < deadline) {
+    const s = await screen(page);
+    seen.set(s, (seen.get(s) || 0) + 1);
+    if (s !== "loading" && s !== "portal" && seen.get(s) > 6) throw new Error(`sign-in stuck at: ${s}`);
+    if (s === "portal") {
+      // wait for the portal shell, then dismiss the first-visit tour if it shows
+      await page.waitForSelector('#_weave_e_5, [role="banner"], .fxs-topbar', { timeout: 60000 }).catch(() => {});
+      await page.locator('button:has-text("Maybe later"):visible, button:has-text("Skip"):visible').first().click({ timeout: 4000 }).catch(() => {});
+      return { ok: true, steps: [...seen.keys()].filter((k) => k !== "loading") };
+    }
+    if (s === "blocked") throw new Error("sign-in blocked by Microsoft (blocked, locked, or MFA setup unfinished)");
+    if (s === "user") {
+      await page.fill('input[name="loginfmt"]', user);
+      await page.click('#idSIButton9, input[type="submit"]');
+    } else if (s === "password") {
+      await page.fill('input[name="passwd"]', password);
+      await page.click('#idSIButton9, input[type="submit"]');
+    } else if (s === "push") {
+      await page.locator('#signInAnotherWay:visible, a:has-text("I can\'t use my Microsoft Authenticator app right now"):visible').first().click();
+    } else if (s === "pick-method") {
+      await page.locator('[data-value="PhoneAppOTP"]:visible, [data-value="SoftwareTokenOTP"]:visible').first().click();
+    } else if (s === "code") {
+      if (secondsLeft() < 6) await sleep(secondsLeft() * 1000 + 500);
+      let code = totp(totpSecret);
+      if (code === lastCode) { await sleep(secondsLeft() * 1000 + 500); code = totp(totpSecret); }
+      lastCode = code;
+      await page.fill('input[name="otc"]', code);
+      await page.click('#idSubmit_SAOTCC_Continue, input[type="submit"]');
+    } else if (s === "stay-signed-in") {
+      await page.locator('#idBtn_Back:visible, #idSIButton9:visible').first().click();
+    }
+    await sleep(s === "loading" ? 1000 : 2500);
+  }
+  throw new Error(`sign-in timed out at: ${await screen(page)}`);
+}
+
+module.exports = { signIn, screen, PORTAL };
