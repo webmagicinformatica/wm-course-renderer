@@ -44,12 +44,12 @@ async function typeInto(page, selector, value) {
   throw new Error("sign-in: could not type into the sign-in box");
 }
 
-// presses the box's own submit button (Enter), then waits for that box to slide away or an error to show,
+// presses the page's visible submit button, then waits for that box to slide away or an error to show,
 // so a box that is still animating out is never typed into twice
 async function submitAndWait(page, selector, button) {
   const box = page.locator(`${selector}:visible`).first();
-  if (button) await page.locator(button).first().click({ timeout: 5000 }).catch(() => box.press("Enter"));
-  else await box.press("Enter");
+  // click the visible button (pressing Enter behaves differently on Microsoft's user-name page)
+  await page.locator(button || '#idSIButton9:visible, input[type="submit"]:visible').first().click({ timeout: 5000 });
   const until = Date.now() + 20000;
   while (Date.now() < until) {
     await sleep(500);
@@ -75,7 +75,10 @@ async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } =
       await page.locator('button:has-text("Maybe later"):visible, button:has-text("Skip"):visible').first().click({ timeout: 4000 }).catch(() => {});
       return { ok: true, steps: [...seen.keys()].filter((k) => k !== "loading") };
     }
-    if (s === "unknown-user") throw new Error("Microsoft does not recognise AZ_LAB_USER (check it is the full sign-in name, e.g. lab@yourtenant.onmicrosoft.com, with no spaces)");
+    if (s === "unknown-user") {
+      const msg = await page.locator("#usernameError").innerText().catch(() => "");
+      throw new Error(`Microsoft refused AZ_LAB_USER: ${msg.replace(/[\w.+-]+@[\w.-]+/g, "[email]").slice(0, 160)}`);
+    }
     if (s === "wrong-password") {
       // Microsoft's own fixed error text (e.g. "incorrect" vs "locked") and the sign-in host; the caller strips secrets
       const msg = await page.locator("#passwordError").innerText().catch(() => "");
