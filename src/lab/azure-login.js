@@ -10,6 +10,9 @@ const PORTAL = "https://portal.azure.com/";
 const SCREENS = [
   // signed in only once the portal shell (top bar with the account button) has rendered
   ["portal", async (p) => /^https:\/\/portal\.azure\.com\//.test(p.url()) && (await p.locator('.fxs-topbar:visible, #_weave_e_5:visible, .fxs-avatarmenu:visible').count()) > 0],
+  ["unknown-user", (p) => p.locator('#usernameError:visible').count()],
+  ["wrong-password", (p) => p.locator('#passwordError:visible').count()],
+  ["wrong-code", (p) => p.locator('#idSpan_SAOTCC_Error_OTC:visible').count()],
   ["user", (p) => p.locator('input[name="loginfmt"]:visible').count()],
   ["password", (p) => p.locator('input[name="passwd"]:visible').count()],
   ["code", (p) => p.locator('input[name="otc"]:visible').count()],
@@ -42,6 +45,9 @@ async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } =
       await page.locator('button:has-text("Maybe later"):visible, button:has-text("Skip"):visible').first().click({ timeout: 4000 }).catch(() => {});
       return { ok: true, steps: [...seen.keys()].filter((k) => k !== "loading") };
     }
+    if (s === "unknown-user") throw new Error("Microsoft does not recognise AZ_LAB_USER (check it is the full sign-in name, e.g. lab@yourtenant.onmicrosoft.com, with no spaces)");
+    if (s === "wrong-password") throw new Error("Microsoft rejected AZ_LAB_PASSWORD (or the password must be changed at first sign-in)");
+    if (s === "wrong-code") throw new Error("Microsoft rejected the authenticator code (check AZ_LAB_TOTP_SECRET is the secret key from the same registration you finished)");
     if (s === "blocked") throw new Error("sign-in blocked by Microsoft (blocked, locked, or MFA setup unfinished)");
     if (s === "user") {
       await page.fill('input[name="loginfmt"]', user);
