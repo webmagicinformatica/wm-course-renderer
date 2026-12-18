@@ -65,7 +65,9 @@ async function signIn(page, { user, password, totpSecret, timeoutMs = 120000 } =
     }
     await sleep(s === "loading" ? 1000 : 2500);
   }
-  throw new Error(`sign-in timed out at: ${await screen(page)}`);
+  let host = "?";
+  try { host = new URL(page.url()).host; } catch {}
+  throw new Error(`sign-in timed out at: ${await screen(page)} (host ${host})`);
 }
 
 module.exports = { signIn, screen, PORTAL };
