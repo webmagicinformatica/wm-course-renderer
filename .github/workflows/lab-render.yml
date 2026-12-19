@@ -33,7 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      HF_HOME: ${{ github.workspace }}/.hf-cache
+      KOKORO_DIR: ${{ github.workspace }}/.kokoro
+      HF_HUB_OFFLINE: "1"
       WORK: ${{ github.workspace }}/.work
       LAB: ${{ inputs.lab }}
       LANGS: ${{ inputs.langs }}
@@ -75,32 +76,6 @@ jobs:
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium > /dev/null
 
-      - name: Cache Kokoro model and voices
-        uses: actions/cache@v4
-        with:
-          path: .hf-cache
-          key: kokoro-82m-labs-v1
-          restore-keys: kokoro-82m-
-
-      - name: Fetch the Kokoro model and voices (retries on rate limits)
-        run: |
-          python - <<'PY'
-          import time
-          from huggingface_hub import hf_hub_download
-          files = ["config.json", "kokoro-v1_0.pth", "voices/am_fenrir.pt", "voices/hm_psi.pt"]
-          for f in files:
-              for wait in (0, 30, 90, 180, 300):
-                  time.sleep(wait)
-                  try:
-                      hf_hub_download("hexgrad/Kokoro-82M", f)
-                      print("have", f, flush=True)
-                      break
-                  except Exception as e:
-                      print(f"retry {f}: {type(e).__name__}", flush=True)
-              else:
-                  raise SystemExit(f"could not fetch {f}")
-          PY
-
       - name: Fetch the recording
         env:
           LAB_REC_SAS: ${{ secrets.LAB_REC_SAS }}
@@ -108,6 +83,9 @@ jobs:
           files="proxy.mp4 script.json"
           for l in $LANGS; do [[ "$l" == en ]] || files="$files script.$l.json"; done
           node src/labvideo/blob.js get "$LAB" "$WORK" $files
+          # the Kokoro model and voices live in our Blob too, so Hugging Face is never called
+          node src/labvideo/blob.js get models "$RUNNER_TEMP" kokoro-82m.tar
+          mkdir -p "$KOKORO_DIR" && tar -xf "$RUNNER_TEMP/kokoro-82m.tar" -C "$KOKORO_DIR" && rm "$RUNNER_TEMP/kokoro-82m.tar"
 
       - name: Narration
         run: |
