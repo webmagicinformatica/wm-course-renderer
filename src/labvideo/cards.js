@@ -15,7 +15,7 @@ const script = JSON.parse(fs.readFileSync(path.join(WORK, "script.json"), "utf8"
 const LABEL = script.label || "AZURE FOUNDATION · LAB";
 
 const FONTS = [["outfit", "Outfit", [300, 400, 500, 600, 700, 800]], ["inter", "Inter", [400, 500, 600, 700]],
-  ["jetbrains-mono", "JetBrains Mono", [400, 600, 700]], ["fira-sans", "Fira Sans", [500]]];
+  ["jetbrains-mono", "JetBrains Mono", [400, 600, 700]]];
 const faces = FONTS.flatMap(([pkg, fam, ws]) => {
   const dir = path.join(path.dirname(require.resolve(`@fontsource/${pkg}/package.json`)), "files");
   return ws.map((w) => path.join(dir, `${pkg}-latin-${w}-normal.woff2`)).filter((f) => fs.existsSync(f))
@@ -43,9 +43,9 @@ const css = `<style>
 
 const tag = `<div id="tag"><b>${LABEL}</b><span>${script.title}</span></div>`;
 const page = (body, opt = {}) => `${head}${css}</head><body><div class="scene">${body}</div>
-<div id="chrome">${opt.noTag ? "" : tag}${opt.noLogo ? "" : '<div id="logo" style="opacity:.9"></div>'}</div>${LOGOJS}
-<script>const l=document.getElementById("logo"); if(l) l.innerHTML=LOGO("#FFFFFF",200);
-document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=LOGO("#FFFFFF",+e.dataset.logo));</script></body></html>`;
+<div id="chrome">${opt.noTag ? "" : tag}${opt.noLogo ? "" : '<div id="logo"></div>'}</div>${LOGOJS}
+<script>const l=document.getElementById("logo"); if(l) l.innerHTML=LOGO("#F3F5FA",54);
+document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=LOGO("#F3F5FA",+e.dataset.logo));</script></body></html>`;
 const show = (k, n) => (k <= n ? "" : "hide");
 const CARDS = require(MOD)({ page, show, script });
 const STEPS = script.steps;
@@ -54,8 +54,8 @@ const frame = (k) => `${head}${css}</head><body style="background:var(--bg0)">
   <div class="abs" style="left:64px;bottom:10px;height:44px;display:flex;align-items:center;gap:12px">
     <span class="chip y" style="font-size:20px;padding:6px 14px">${LABEL}</span>
     ${STEPS.map((s, i) => `<span class="chip ${i + 1 === k ? "y" : "d"}" style="font-size:20px;padding:6px 16px;${i + 1 < k ? "opacity:.55" : ""}">${i + 1} · ${s}</span>`).join("")}</div>
-  <div class="abs" style="right:60px;bottom:6px" data-logo="96"></div>${LOGOJS}
-  <script>document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=LOGO("#FFFFFF",+e.dataset.logo));</script></body></html>`;
+  <div class="abs" style="right:64px;bottom:14px" data-logo="54"></div>${LOGOJS}
+  <script>document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=LOGO("#F3F5FA",+e.dataset.logo));</script></body></html>`;
 
 (async () => {
   const states = new Set(script.lines.filter((l) => l.card).map((l) => `${l.card}-${l.show}`));
