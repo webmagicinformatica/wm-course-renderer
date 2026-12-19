@@ -14,7 +14,6 @@
     "plan": "node src/daily.js plan"
   },
   "dependencies": {
-    "@fontsource/fira-sans": "5.2.6",
     "@fontsource/inter": "5.2.6",
     "@fontsource/jetbrains-mono": "5.2.6",
     "@fontsource/outfit": "5.2.6",

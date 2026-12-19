@@ -11,7 +11,7 @@ module.exports = ({ page, show, script }) => {
       <div class="mono" style="font:600 36px 'JetBrains Mono';color:var(--y);margin-top:22px">Azure portal</div>
       <div class="big" style="font-size:100px;margin-top:10px">${script.title}</div>
       <div class="txt" style="margin-top:18px;max-width:1300px">${script.subtitle}</div></div>
-      <div class="abs" style="right:150px;bottom:130px" data-logo="320"></div>`, { noTag: true, noLogo: true }),
+      <div class="abs" style="right:150px;bottom:130px" data-logo="84"></div>`, { noTag: true, noLogo: true }),
     prereq: () => page(`<div class="abs glass box" style="left:420px;top:250px;width:1080px">
       <div class="k">What you need</div>
       <div class="list" style="margin-top:36px">
@@ -54,7 +54,7 @@ module.exports = ({ page, show, script }) => {
     next: () => page(`<div class="center" style="top:290px"><div class="k">Next lab</div>
       <div class="big" style="margin-top:26px">Set up Cloud Shell and register providers</div>
       <div class="txt" style="margin-top:24px">Keep the budget on for the whole course.</div>
-      <div style="margin:80px auto 0;width:360px" data-logo="360"></div>
+      <div style="margin-top:80px" data-logo="170"></div>
       <div style="margin-top:30px;font:500 30px Inter;color:var(--tx2)">webmagicinformatica.com</div></div>`, { noLogo: true }),
   };
   return CARDS;
