@@ -334,6 +334,11 @@ validation. CI runs it on every push. The writing rules are in [`docs/script-gui
 - The workflow token has `contents: read` only; checkout does not persist credentials. The one exception
   is the daily `finish` job, which has `contents: write` to commit `state/published.json`.
 - Error text sent back to the LMS is shortened and has URLs and secrets removed.
+- Commits must carry a real git name and email. A commit made on an Azure VM without one carries the VM's
+  internal host name, and a squash merge would copy it into `main`; the `no-internal-hosts` CI check fails
+  such a pull request. Fix: `git config user.name` / `git config user.email` on that machine, then
+  `git commit --amend --reset-author --no-edit` (or rebase the branch) and push again. Older history is
+  left as it is.
 
 ## License
 
