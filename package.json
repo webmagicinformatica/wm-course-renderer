@@ -5,13 +5,16 @@
   "description": "Renders narrated lesson videos (Kokoro voice, HTML scenes, Chromium, ffmpeg) for the WebMagic LMS course studio.",
   "license": "MIT",
   "type": "commonjs",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "render:sample": "node src/cli.js render --job examples/sample-job.json --out out/sample",
-    "check": "for f in src/*.js src/lab/*.js test/*.js; do node --check $f || exit 1; done && node src/cli.js validate --job examples/sample-job.json && node src/cli.js validate-jobs && node test/daily.test.js && node test/totp.test.js",
+    "check": "for f in src/*.js src/lab/*.js src/labvideo/*.js labs/*/*/cards.js test/*.js; do node --check $f || exit 1; done && node src/cli.js validate --job examples/sample-job.json && node src/cli.js validate-jobs && node test/daily.test.js && node test/totp.test.js",
     "plan": "node src/daily.js plan"
   },
   "dependencies": {
+    "@fontsource/fira-sans": "5.2.6",
     "@fontsource/inter": "5.2.6",
     "@fontsource/jetbrains-mono": "5.2.6",
     "@fontsource/outfit": "5.2.6",
