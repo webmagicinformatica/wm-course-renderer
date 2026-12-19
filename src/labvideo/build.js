@@ -22,6 +22,30 @@ const LOGO_BOTTOM = 18;
 const proxy = path.join(WORK, "proxy.mp4");
 if (!fs.existsSync(proxy)) throw new Error("proxy.mp4 missing");
 
+
+// Zoom (owner rule, 19 Dec: "zoom in and out wherever necessary"). A screen line may carry
+//   zoom: [{ box: [x, y, w, h], at: [a, b] }]   box in page px, a/b in seconds of the recording.
+// The view eases in to the box over EASE s from a, holds, and eases back out to full screen by b.
+// Zoom is capped at ZMAX so text stays sharp; the box is kept inside the frame.
+const ZMAX = 2.2, EASE = 0.7;
+function zoomFilter(l, spans, speed) {
+  if (!l.zoom || !l.zoom.length) return "";
+  const out = (ts) => { let acc = 0; for (const [a, b] of spans) { if (ts <= b) return (acc + Math.max(0, ts - a)) / speed; acc += b - a; } return acc / speed; };
+  const zs = l.zoom.map(({ box: [x, y, w, h], at: [a, b] }) => {
+    const Z = Math.max(1, Math.min(ZMAX, 1920 / w, 1080 / h));
+    const t0 = out(a), t1 = Math.max(out(b), t0 + 2 * EASE + 0.2);
+    // smoothstep in over [t0, t0+EASE], out over [t1-EASE, t1]
+    const pin = `clip((on/30-${t0.toFixed(3)})/${EASE},0,1)`, pout = `clip((${t1.toFixed(3)}-on/30)/${EASE},0,1)`;
+    const pr = `min(${pin},${pout})`;
+    return { Z, cx: x + w / 2, cy: y + h / 2, s: `(${pr}*${pr}*(3-2*${pr}))` };
+  });
+  const zoom = "1" + zs.map((z) => `+${(z.Z - 1).toFixed(4)}*${z.s}`).join("");
+  const sum = zs.map((z) => z.s).join("+");
+  const cx = `(${zs.map((z) => `${z.cx}*${z.s}`).join("+")})/max(${sum},0.0001)`;
+  const cy = `(${zs.map((z) => `${z.cy}*${z.s}`).join("+")})/max(${sum},0.0001)`;
+  return `,zoompan=z='${zoom}':x='clip(${cx}-iw/zoom/2,0,iw-iw/zoom)':y='clip(${cy}-ih/zoom/2,0,ih-ih/zoom)':d=1:s=1920x1080:fps=30`;
+}
+
 // 2. segments
 let t = 0, lastEnd = null;
 const timeline = [];
@@ -44,7 +68,7 @@ for (const [i, l] of script.lines.entries()) {
       ...parts.flatMap((p) => ["-i", p]), "-filter_complex",
       parts.map((_, k) => `[${k + 2}:v]`).join("") + `concat=n=${parts.length}:v=1:a=0[raw];` +
       `[raw]setpts=PTS/${speed.toFixed(4)},fps=30,tpad=stop_mode=clone:stop_duration=${hold.toFixed(3)},` +
-      `scale=1920:1080:force_original_aspect_ratio=decrease:flags=lanczos[s];` +
+      `scale=1920:1080:force_original_aspect_ratio=decrease:flags=lanczos${zoomFilter(l, spans, speed)}[s];` +
       `[0:v][s]overlay=(W-w)/2:0:shortest=0[b];[1:v]format=rgba,colorchannelmixer=aa=0.92[lg];` +
       `[b][lg]overlay=W-w-58:H-h-${LOGO_BOTTOM},trim=duration=${D}[v]`, "-map", "[v]", "-t", String(D), ...ENC, seg]);
     parts.forEach((p) => fs.unlinkSync(p));
