@@ -42,7 +42,7 @@ jobs:
       RUN: ${{ inputs.run }}
       LAB_ID: ${{ inputs.lab_id }}
       LANGS: ${{ inputs.langs }}
-      WORK: ${{ runner.temp }}/pub
+      WORK: ${{ github.workspace }}/.pub
     steps:
       - name: Check inputs
         run: |

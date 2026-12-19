@@ -2,8 +2,9 @@
 # The VM uploads only the blurred, cropped proxy and the scripts to the private Blob container
 # lab-recordings/<lab>/; this job fetches them with a container SAS (secret LAB_REC_SAS), renders
 # voices, cards, the edit and captions, and writes the results to lab-recordings/review/<lab>/<run>/
-# for approval. Nothing is published from here and nothing is kept as an artifact: this repo is
-# public. Logs print progress only.
+# and, when lab_id is given, attaches them to that lab on the LMS (owner, 19 Dec: no per-lab approval
+# wait; the recording VM frame-checks the blurred proxy before upload). Nothing is kept as an artifact:
+# this repo is public. Logs print progress only.
 name: lab-render
 
 on:
@@ -17,6 +18,11 @@ on:
         description: "Languages to render"
         required: false
         default: "en hi"
+        type: string
+      lab_id:
+        description: "The lab's id on the LMS: publish there when rendered (empty: review only)"
+        required: false
+        default: ""
         type: string
 
 run-name: lab-render ${{ inputs.lab }}
@@ -38,12 +44,14 @@ jobs:
       WORK: ${{ github.workspace }}/.work
       LAB: ${{ inputs.lab }}
       LANGS: ${{ inputs.langs }}
+      LAB_ID: ${{ inputs.lab_id }}
       RENDER_PYTHON: python
     steps:
       - name: Check inputs
         run: |
           if [[ ! "$LAB" =~ ^[a-z0-9-]+/[a-z0-9-]+$ ]]; then echo "lab must look like course/lab"; exit 1; fi
           for l in $LANGS; do [[ "$l" == en || "$l" == hi ]] || { echo "langs: en and/or hi"; exit 1; }; done
+          [[ -z "$LAB_ID" || "$LAB_ID" =~ ^[0-9a-f-]{36}$ ]] || { echo "lab_id must be a UUID"; exit 1; }
 
       - uses: actions/checkout@v4
         with:
@@ -111,3 +119,12 @@ jobs:
             node src/labvideo/blob.js put "$f" "$dest/$(basename "$f")"
           done
           echo "Outputs: lab-recordings/$dest" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish to the LMS
+        if: inputs.lab_id != ''
+        env:
+          LMS_PIPELINE_TOKEN: ${{ secrets.LMS_PIPELINE_TOKEN }}
+        run: |
+          SLUG=$(node -e 'console.log(require(process.argv[1]).slug)' "$WORK/script.json")
+          node src/labvideo/publish.js "$WORK/out" "$LAB_ID" "$SLUG" $LANGS
+          echo "Published to lab $LAB_ID" >> "$GITHUB_STEP_SUMMARY"
