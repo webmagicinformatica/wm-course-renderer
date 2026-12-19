@@ -1,0 +1,82 @@
+# Publishes an approved lab render (lab-recordings/review/<lab>/run-<n>/) to the LMS: the English video becomes
+# the lab's video and Hindi its Hindi track, through the video pipeline (secret LMS_PIPELINE_TOKEN).
+# Run it only after the owner has approved that render. This repo is public: logs print progress only.
+name: lab-publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      lab:
+        description: "Recording folder, e.g. azure-foundation/setup"
+        required: true
+        type: string
+      run:
+        description: "Approved lab-render run number (review/<lab>/run-<n>)"
+        required: true
+        type: string
+      lab_id:
+        description: "The lab's id on the LMS"
+        required: true
+        type: string
+      langs:
+        description: "Languages to publish"
+        required: false
+        default: "en hi"
+        type: string
+
+run-name: lab-publish ${{ inputs.lab }} run-${{ inputs.run }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-publish-${{ inputs.lab }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LAB: ${{ inputs.lab }}
+      RUN: ${{ inputs.run }}
+      LAB_ID: ${{ inputs.lab_id }}
+      LANGS: ${{ inputs.langs }}
+      WORK: ${{ runner.temp }}/pub
+    steps:
+      - name: Check inputs
+        run: |
+          [[ "$LAB" =~ ^[a-z0-9-]+/[a-z0-9-]+$ ]] || { echo "lab must look like course/lab"; exit 1; }
+          [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "run must be a number"; exit 1; }
+          [[ "$LAB_ID" =~ ^[0-9a-f-]{36}$ ]] || { echo "lab_id must be a UUID"; exit 1; }
+          for l in $LANGS; do [[ "$l" == en || "$l" == hi ]] || { echo "langs: en and/or hi"; exit 1; }; done
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: System packages (ffprobe)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+
+      - name: Fetch the approved render
+        env:
+          LAB_REC_SAS: ${{ secrets.LAB_REC_SAS }}
+        run: |
+          node src/labvideo/blob.js get "$LAB" "$WORK" script.json
+          SLUG=$(node -e 'console.log(require(process.argv[1]).slug)' "$WORK/script.json")
+          [[ "$SLUG" =~ ^[a-z0-9-]+$ ]] || { echo "bad slug"; exit 1; }
+          echo "SLUG=$SLUG" >> "$GITHUB_ENV"
+          names=""
+          for l in $LANGS; do s=$([[ $l == en ]] && echo "$SLUG" || echo "$SLUG-$l"); names="$names $s.mp4 $s.vtt"; done
+          node src/labvideo/blob.js get "review/$LAB/run-$RUN" "$WORK" $names
+
+      - name: Publish to the LMS
+        env:
+          LMS_PIPELINE_TOKEN: ${{ secrets.LMS_PIPELINE_TOKEN }}
+        run: node src/labvideo/publish.js "$WORK" "$LAB_ID" "$SLUG" $LANGS
