@@ -15,15 +15,26 @@ module.exports = ({ page, show, script }) => {
     prereq: () => page(`<div class="abs glass box" style="left:420px;top:250px;width:1080px">
       <div class="k">What you need</div>
       <div class="list" style="margin-top:36px">
-        <div class="row"><span class="n d">✓</span>An Azure subscription where you are Owner</div>
+        <div class="row"><span class="n d">✓</span><span>An Azure subscription where you are Owner<br><span style="font-size:.75em;opacity:.7">a free account gives you one</span></span></div>
         <div class="row"><span class="n d">✓</span>An email inbox you check</div>
         <div class="row"><span class="n d">✓</span>Nothing to install</div>
         <div class="row"><span class="n d">✓</span>About 15 minutes · costs nothing</div></div></div>`),
-    account: (n) => page(`<div class="abs glass box" style="left:150px;top:220px;width:780px;height:560px">
-      <span class="chip y">NO ACCOUNT YET?</span>
-      <div class="mono" style="font:600 40px 'JetBrains Mono';color:var(--y);margin-top:40px">azure.microsoft.com/free</div>
-      <div class="txt" style="margin-top:28px">Sign up with a Microsoft account you control.<br>Verify a phone number and add a card<br>(identity checks).<br>Then: <b style="color:var(--tx)">Go to Azure portal</b>.</div></div>
-      <div class="abs glass box ${show(2, n)}" style="left:990px;top:220px;width:780px;height:560px">
+    account: (n) => page(`<div class="abs glass box" style="left:150px;top:130px;width:780px;height:810px">
+      <span class="chip y">NO ACCOUNT YET? FREE ACCOUNT</span>
+      <div class="mono" style="font:600 40px 'JetBrains Mono';color:var(--y);margin-top:34px">azure.microsoft.com/free</div>
+      <div class="txt" style="margin-top:14px">Start free · sign in with a Microsoft account you control</div>
+      <div class="list" style="margin-top:30px">
+        ${["Your profile", "Verify your phone (text message)", "Add a credit or debit card", "Agree, then <b>Sign up</b>"]
+          .map((s, i) => `<div class="row"><span class="n">${i + 1}</span><span>${s}</span></div>`).join("")}</div>
+      <div class="txt" style="margin-top:26px">Finish <b style="color:var(--tx)">every</b> step.</div></div>
+      <div class="abs glass box ${show(2, n)}" style="left:990px;top:130px;width:780px;height:810px">
+        <span class="chip ok">THAT CREATES YOUR SUBSCRIPTION</span>
+        <div class="mid" style="margin-top:34px">Azure subscription 1</div>
+        <div class="txt" style="margin-top:6px">Offer: <b style="color:var(--tx)">Free Trial</b> · US$200 credit · 30 days</div>
+        <div class="txt" style="margin-top:22px">The card is for identity: not charged<br>(a small hold is reversed).</div>
+        <div class="txt" style="margin-top:22px"><span class="y">Skipped the card or stopped halfway?</span><br>No subscription. Finish the sign-up.</div>
+        <div class="txt ${show(3, n)}" style="margin-top:22px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px">After 30 days, upgrade to<br><b style="color:var(--tx)">pay-as-you-go</b>, or Azure<br>disables the subscription.</div></div>`),
+    mfa: () => page(`<div class="abs glass box" style="left:520px;top:300px;width:880px">
         <span class="chip ok">PROTECT IT</span>
         <div class="mid" style="margin-top:40px">Turn on multifactor authentication</div>
         <div class="txt" style="margin-top:22px">This sign-in is the <b style="color:var(--tx)">Owner</b> of the subscription.<br>That makes it a target.</div></div>`),
