@@ -16,7 +16,7 @@ const ff = (args) => execFileSync("ffmpeg", ["-loglevel", "error", "-y", ...args
 const dur = (f) => +execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString();
 const ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30", "-an"];
 const MAXSPEED = 2.5;
-const LOGO_BOTTOM = 18; // centres the 50-px logo still in the 87-px strip under a 993-px recording
+const LOGO_BOTTOM = 18;
 
 // 1. the proxy (blurred and cropped on the recording machine) is the only screen source here
 const proxy = path.join(WORK, "proxy.mp4");
@@ -38,8 +38,8 @@ for (const [i, l] of script.lines.entries()) {
     if (S0 / D > MAXSPEED) D = +(S0 / MAXSPEED).toFixed(3);
     const parts = spans.map(([a, b], k) => { const p = path.join(SEG, `_${l.id}-${k}.mp4`); ff(["-ss", String(a), "-to", String(b), "-i", proxy, ...ENC, p]); return p; });
     const speed = Math.min(MAXSPEED, Math.max(1, S0 / D)), hold = Math.max(0, D - S0 / speed);
-    // full width, top-aligned; the logo sits in the strip below a 993-px-tall recording, or over the page
-    // bottom-right when the recording is a full 1080
+    // the recording fills the frame (VM captures the page at 1920x1080); the logo sits transparently on it,
+    // bottom-right. No bars or strips (owner, 19 Dec).
     ff(["-loop", "1", "-i", path.join(DIR, "cards", "screen-bg.png"), "-loop", "1", "-i", path.join(DIR, "cards", "logo-mark.png"),
       ...parts.flatMap((p) => ["-i", p]), "-filter_complex",
       parts.map((_, k) => `[${k + 2}:v]`).join("") + `concat=n=${parts.length}:v=1:a=0[raw];` +

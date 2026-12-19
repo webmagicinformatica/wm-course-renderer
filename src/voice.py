@@ -57,7 +57,16 @@ def main(req_path):
             pass
         torch.set_num_threads(max(1, os.cpu_count() or 1))
         from kokoro import KPipeline
-        pipe = KPipeline(lang_code=voice[0] if voice[0] in "abefhijpz" else "a", repo_id="hexgrad/Kokoro-82M")
+        lang = voice[0] if voice[0] in "abefhijpz" else "a"
+        local = os.environ.get("KOKORO_DIR")
+        if local:
+            # model and voices from a local copy (lab renders fetch it from our Blob), no Hugging Face calls
+            from kokoro import KModel
+            model = KModel(repo_id="hexgrad/Kokoro-82M", config=os.path.join(local, "config.json"), model=os.path.join(local, "kokoro-v1_0.pth")).eval()
+            pipe = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M", model=model)
+            voice = os.path.join(local, "voices", f"{voice}.pt")
+        else:
+            pipe = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
         for n, (l, key, wav) in enumerate(todo, 1):
             parts, words, offset = [], [], 0.0
             for r in pipe(l["spoken"], voice=voice, speed=speed, split_pattern=r"\n+"):
