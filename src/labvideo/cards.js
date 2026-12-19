@@ -49,10 +49,11 @@ document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=LOGO("#F3F5FA",+
 const show = (k, n) => (k <= n ? "" : "hide");
 const CARDS = require(MOD)({ page, show, script });
 // screen segments: the recording fills the frame (full width, top-aligned) over a plain background,
-// with only the lesson logo bottom-right; no step bar (owner, 19 Dec)
+// with only the lesson logo bottom-right; no step bar (owner, 19 Dec). Recordings are mostly white, so the
+// mark there uses dark ink with a white halo (white ink vanished on the Azure portal).
 const screenBg = `${head}${css}</head><body><div class="scene"></div></body></html>`;
-const logoMark = `${head}${css}</head><body style="background:transparent"><div id="m" style="position:absolute;left:0;top:0;padding:6px" data-logo="54"></div>${LOGOJS}
-  <script>document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=LOGO("#F3F5FA",+e.dataset.logo));</script></body></html>`;
+const logoMark = `${head}${css}</head><body style="background:transparent"><div id="m" style="position:absolute;left:0;top:0;padding:12px" data-logo="54"></div>${LOGOJS}
+  <script>document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=LOGO("#0B1220",+e.dataset.logo,true));</script></body></html>`;
 (async () => {
   const states = new Set(script.lines.filter((l) => l.card).map((l) => `${l.card}-${l.show}`));
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--font-render-hinting=none", "--disable-lcd-text", "--allow-file-access-from-files"] });
