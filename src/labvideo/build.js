@@ -16,6 +16,7 @@ const ff = (args) => execFileSync("ffmpeg", ["-loglevel", "error", "-y", ...args
 const dur = (f) => +execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString();
 const ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30", "-an"];
 const MAXSPEED = 2.5;
+const LOGO_BOTTOM = 18; // centres the 50-px logo still in the 87-px strip under a 993-px recording
 
 // 1. the proxy (blurred and cropped on the recording machine) is the only screen source here
 const proxy = path.join(WORK, "proxy.mp4");
@@ -37,11 +38,15 @@ for (const [i, l] of script.lines.entries()) {
     if (S0 / D > MAXSPEED) D = +(S0 / MAXSPEED).toFixed(3);
     const parts = spans.map(([a, b], k) => { const p = path.join(SEG, `_${l.id}-${k}.mp4`); ff(["-ss", String(a), "-to", String(b), "-i", proxy, ...ENC, p]); return p; });
     const speed = Math.min(MAXSPEED, Math.max(1, S0 / D)), hold = Math.max(0, D - S0 / speed);
-    const join = parts.map((_, k) => `[${k + 1}:v]`).join("") + `concat=n=${parts.length}:v=1:a=0[raw]`;
-    ff(["-loop", "1", "-i", path.join(DIR, "cards", `frame-${l.step}.png`), ...parts.flatMap((p) => ["-i", p]), "-filter_complex",
-      `${join};[raw]setpts=PTS/${speed.toFixed(4)},fps=30,tpad=stop_mode=clone:stop_duration=${hold.toFixed(3)},` +
-      `scale=1808:1018:force_original_aspect_ratio=decrease:flags=lanczos,pad=1808:1018:(ow-iw)/2:(oh-ih)/2:black[s];` +
-      `[0:v][s]overlay=56:6:shortest=0,trim=duration=${D}[v]`, "-map", "[v]", "-t", String(D), ...ENC, seg]);
+    // full width, top-aligned; the logo sits in the strip below a 993-px-tall recording, or over the page
+    // bottom-right when the recording is a full 1080
+    ff(["-loop", "1", "-i", path.join(DIR, "cards", "screen-bg.png"), "-loop", "1", "-i", path.join(DIR, "cards", "logo-mark.png"),
+      ...parts.flatMap((p) => ["-i", p]), "-filter_complex",
+      parts.map((_, k) => `[${k + 2}:v]`).join("") + `concat=n=${parts.length}:v=1:a=0[raw];` +
+      `[raw]setpts=PTS/${speed.toFixed(4)},fps=30,tpad=stop_mode=clone:stop_duration=${hold.toFixed(3)},` +
+      `scale=1920:1080:force_original_aspect_ratio=decrease:flags=lanczos[s];` +
+      `[0:v][s]overlay=(W-w)/2:0:shortest=0[b];[1:v]format=rgba,colorchannelmixer=aa=0.92[lg];` +
+      `[b][lg]overlay=W-w-58:H-h-${LOGO_BOTTOM},trim=duration=${D}[v]`, "-map", "[v]", "-t", String(D), ...ENC, seg]);
     parts.forEach((p) => fs.unlinkSync(p));
   } else {
     ff(["-loop", "1", "-i", path.join(DIR, "cards", `${l.card}-${l.show}.png`), "-t", D.toFixed(3), ...ENC, seg]);

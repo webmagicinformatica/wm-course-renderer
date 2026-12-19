@@ -1,5 +1,5 @@
-// Renders a lab video's still cards (title, prereq, recap, …) and the step frames that hold the
-// screen recording, as 1920x1080 PNGs.
+// Renders a lab video's still cards (title, prereq, recap, …), the plain background and the logo still
+// that go with the screen recording, as PNGs.
 //   node src/labvideo/cards.js <work dir> <lab cards module>
 // <work dir> holds script.json; stills go to <work dir>/cards. The lab module (labs/<course>/<lab>/cards.js)
 // returns the card templates; fonts and the logo come from this repo, so nothing is fetched.
@@ -48,15 +48,11 @@ const page = (body, opt = {}) => `${head}${css}</head><body><div class="scene">$
 document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=LOGO("#F3F5FA",+e.dataset.logo));</script></body></html>`;
 const show = (k, n) => (k <= n ? "" : "hide");
 const CARDS = require(MOD)({ page, show, script });
-const STEPS = script.steps;
-const frame = (k) => `${head}${css}</head><body style="background:var(--bg0)">
-  <div class="abs" style="left:56px;top:6px;width:1808px;height:1018px;border-radius:14px;background:#000;box-shadow:0 0 0 2px var(--edge)"></div>
-  <div class="abs" style="left:64px;bottom:10px;height:44px;display:flex;align-items:center;gap:12px">
-    <span class="chip y" style="font-size:20px;padding:6px 14px">${LABEL}</span>
-    ${STEPS.map((s, i) => `<span class="chip ${i + 1 === k ? "y" : "d"}" style="font-size:20px;padding:6px 16px;${i + 1 < k ? "opacity:.55" : ""}">${i + 1} · ${s}</span>`).join("")}</div>
-  <div class="abs" style="right:64px;bottom:14px" data-logo="54"></div>${LOGOJS}
+// screen segments: the recording fills the frame (full width, top-aligned) over a plain background,
+// with only the lesson logo bottom-right; no step bar (owner, 19 Dec)
+const screenBg = `${head}${css}</head><body><div class="scene"></div></body></html>`;
+const logoMark = `${head}${css}</head><body style="background:transparent"><div id="m" style="position:absolute;left:0;top:0;padding:6px" data-logo="54"></div>${LOGOJS}
   <script>document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=LOGO("#F3F5FA",+e.dataset.logo));</script></body></html>`;
-
 (async () => {
   const states = new Set(script.lines.filter((l) => l.card).map((l) => `${l.card}-${l.show}`));
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--font-render-hinting=none", "--disable-lcd-text", "--allow-file-access-from-files"] });
@@ -68,8 +64,11 @@ const frame = (k) => `${head}${css}</head><body style="background:var(--bg0)">
     await p.screenshot({ path: path.join(OUT, name + ".png") });
   };
   for (const s of states) { const [c, n] = s.split("-"); if (!CARDS[c]) throw new Error(`no card ${c}`); await shot(CARDS[c](+n), s); }
-  for (let k = 1; k <= STEPS.length; k++) await shot(frame(k), `frame-${k}`);
+  await shot(screenBg, "screen-bg");
+  { const f = path.join(OUT, "_t.html"); fs.writeFileSync(f, logoMark.replace("<head>", "<head><style>html,body{background:transparent!important}</style>"));
+    await p.goto("file://" + f, { waitUntil: "load" }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+    await p.locator("#m").screenshot({ path: path.join(OUT, "logo-mark.png"), omitBackground: true }); }
   fs.unlinkSync(path.join(OUT, "_t.html"));
   await b.close();
-  console.log(`cards: ${states.size + STEPS.length} stills`);
+  console.log(`cards: ${states.size + 2} stills`);
 })().catch((e) => { console.error(e.message); process.exit(1); });
