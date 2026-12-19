@@ -15,6 +15,47 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # This repository is public. Commits made on an Azure VM without a git name and email
+  # carry the VM's internal host name (azureuser@<vm>.<id>.internal.cloudapp.net), and a
+  # squash merge copies it into main as "Co-authored-by". Block it before merge; fix with
+  #   git config user.name "Your Name" && git config user.email "you@example.com"
+  #   git commit --amend --reset-author --no-edit   (or rebase the branch's commits)
+  no-internal-hosts:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: No internal host names in commits or the PR text
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          pattern='internal\.cloudapp\.net|\.internal\.cloudapp\.|reddog\.microsoft\.com'
+          bad=0
+          while read -r sha; do
+            if git log -1 --format='%an <%ae>%n%cn <%ce>%n%B' "$sha" | grep -Eiq "$pattern"; then
+              echo "::error::Commit $sha has an internal VM host name in its author, committer or message."
+              bad=1
+            fi
+          done < <(git rev-list "$BASE..$HEAD")
+          if printf '%s\n%s\n' "$PR_TITLE" "$PR_BODY" | grep -Eiq "$pattern"; then
+            echo "::error::The pull request title or description has an internal VM host name."
+            bad=1
+          fi
+          if [ "$bad" = 1 ]; then
+            echo "Set a git name and email (see the comment in ci.yml), rewrite this branch's commits, and push again."
+            exit 1
+          fi
+          echo "No internal host names in $(git rev-list --count "$BASE..$HEAD") commit(s)."
+
   job-files:
     runs-on: ubuntu-latest
     timeout-minutes: 10
