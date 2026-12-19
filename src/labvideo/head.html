@@ -1,0 +1,48 @@
+<style>
+  :root {
+    --y: #F8B304; --y2: #FFD25A; --glow: rgba(248,179,4,.55);
+    --bg0: #070C18; --bg1: #101A2F; --card: rgba(22,33,58,.78); --edge: rgba(248,179,4,.38);
+    --tx: #F3F5FA; --tx2: #A9B4C8; --tx3: #6E7A92;
+    --ok: #2EDB8F; --bad: #FF5A5F; --blue: #4C8DFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg0); }
+  body { font-family: "Inter", sans-serif; color: var(--tx); -webkit-font-smoothing: antialiased; }
+  .scene { position: absolute; inset: 0; visibility: hidden; overflow: hidden;
+    background: radial-gradient(ellipse 70% 60% at 50% 42%, var(--bg1), var(--bg0) 75%); }
+  .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+  .abs { position: absolute; }
+  .h { font-family: "Outfit", sans-serif; letter-spacing: -0.02em; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .center { position: absolute; left: 0; right: 0; text-align: center; }
+  .glass { background: var(--card); border: 2px solid var(--edge); border-radius: 26px; backdrop-filter: blur(6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); }
+  .chip { display: inline-flex; align-items: center; gap: 12px; padding: 12px 24px; border-radius: 999px; font: 600 28px "Outfit"; white-space: nowrap; }
+  .chip.y { background: var(--y); color: #111A2C; }
+  .chip.d { background: rgba(14,22,40,.9); border: 2px solid var(--edge); color: var(--tx); }
+  .chip.ok { background: rgba(46,219,143,.14); border: 2px solid var(--ok); color: var(--ok); }
+  .chip.bad { background: rgba(255,90,95,.16); border: 2px solid var(--bad); color: var(--bad); }
+  .glowtx { color: var(--y); }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 3px 3px; }
+  .vign { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, rgba(0,0,0,.55)); }
+  .dust i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: rgba(248,179,4,.5); box-shadow: 0 0 8px rgba(248,179,4,.6); }
+  svg { overflow: visible; }
+  .win { transition: none; }
+  #flash { display: none; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 60; }
+  #chrome { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
+  #tag { position: absolute; left: 64px; top: 48px; display: flex; align-items: center; gap: 16px; font: 600 24px "Outfit"; color: var(--tx2); }
+  #tag b { background: var(--y); color: #111A2C; padding: 6px 14px; border-radius: 10px; }
+  #logo { position: absolute; right: 40px; bottom: 20px; }
+  
+  #bar { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--y); }
+  .browser { position: absolute; width: 560px; border-radius: 22px; overflow: hidden; background: #0E1628; border: 2px solid #2A3A5C; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .browser .bar { height: 54px; background: #172238; display: flex; align-items: center; gap: 10px; padding: 0 20px; }
+  .browser .bar span { width: 14px; height: 14px; border-radius: 50%; }
+  .opt { height: 72px; display: flex; align-items: center; padding: 0 22px; font: 400 25px "Inter"; border-bottom: 1px solid #EAEDED; color: #16191F; }
+  .opt .a { width: 330px; } .opt .b { color: #5F6B7A; }
+  .hl { border-radius: 8px; padding: 2px 8px; margin-left: -8px; }
+  .rc { position: absolute; left: 640px; width: 1150px; display: flex; gap: 34px; align-items: flex-start; }
+  .rc .n { flex: none; width: 88px; height: 88px; border-radius: 26px; background: var(--y); color: #111A2C; display: grid; place-items: center; font: 800 46px "Outfit"; }
+  .rc p { font: 500 42px/1.3 "Outfit"; padding-top: 14px; }
+</style>
