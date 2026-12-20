@@ -181,10 +181,13 @@ jobs/order.txt                              course publishing order, one slug pe
 state/published.json                        lesson_id → {youtube_id, blob, at, run}, committed by the workflow
 ```
 
-Whole courses (outline, lesson scripts and notes, quizzes, labs) are written by the curriculum generator in the
-private `webmagicinformatica/wm-lms` repository (`tools/curriculum`, "Curriculum" workflow). It reads this repo's
-`docs/script-guide.md` and runs `validate-jobs --strict` from a read-only checkout; after the LMS import its
-`assign-ids` writes the job files here with `"hold": true`, through a normal pull request.
+Lesson scripts live in a private content library, one per lesson, written against this repo's
+`docs/script-guide.md`. After lessons are loaded into the LMS, its **"Sync to renderer"** workflow writes the job
+files here, through one normal pull request from a `content-sync/` branch: `jobs/<slug>/<nnn>-<lesson_id>.json`
+and `.hi.json` for lessons that still need a video (one job per lesson id; a lesson shared by two courses keeps
+the job in the folder that already holds it), and the course slug in `jobs/order.txt`. It runs
+`validate-jobs --strict` before proposing anything, keeps any `"hold"` already in a file, and can hold new files.
+It runs this repository's code only in a job that has no secrets. Unchanged scripts mean no pull request.
 
 ### How a run works
 
