@@ -8,3 +8,4 @@ github-actions-gh-200-exam-prep
 github-copilot-gh-300-exam-prep
 devsecops-secure-the-pipeline
 github-advanced-security-gh-500-exam-prep
+linux-for-beginners
