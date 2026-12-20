@@ -41,7 +41,7 @@ module.exports = ({ page, show, script }) => {
         ${["A queue decouples producer and consumer.", "Reading hides a message for the visibility timeout.", "Delete when done, or it comes back: at-least-once.", "Data access needs a data role, even for the owner."]
           .map((s, i) => `<div class="row ${show(i + 1, n)} ${i + 1 < n ? "dim" : ""}" style="font-size:34px;align-items:flex-start"><span class="n">${i + 1}</span><span>${s}</span></div>`).join("")}</div>`),
     next: () => page(`<div class="center" style="top:290px"><div class="k">Next lab</div>
-      <div class="big" style="margin-top:26px">Route blob events<br>with Event Grid</div>
+      <div class="big" style="margin-top:26px">Fan out an order<br>with a Service Bus topic</div>
       <div style="margin-top:70px" data-logo="170"></div>
       <div style="margin-top:30px;font:500 30px Inter;color:var(--tx2)">webmagicinformatica.com</div></div>`, { noLogo: true }),
   };
