@@ -281,7 +281,13 @@
     "blob": true,
     "duration_seconds": 270,
     "at": "2026-12-20T06:51:50.248Z",
-    "run": "50591801383"
+    "run": "50591801383",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 370,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "10ed681f-f209-4cfc-9052-d910eb790603": {
     "youtube_id": null,
@@ -583,7 +589,13 @@
     "blob": true,
     "duration_seconds": 283,
     "at": "2026-12-20T03:50:13.359Z",
-    "run": "50576468591"
+    "run": "50576468591",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 376,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "2738bb25-5949-4f36-8b65-8f501bc00ade": {
     "youtube_id": null,
@@ -851,7 +863,13 @@
     "blob": true,
     "duration_seconds": 269,
     "at": "2026-12-20T06:51:50.248Z",
-    "run": "50591801383"
+    "run": "50591801383",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 360,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "3ca6989e-dae8-4fb5-9a5f-c970a3d607c3": {
     "youtube_id": null,
@@ -886,7 +904,13 @@
     "blob": true,
     "duration_seconds": 254,
     "at": "2026-12-20T03:50:13.359Z",
-    "run": "50576468591"
+    "run": "50576468591",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 322,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "3e9c5731-89eb-485d-93f2-575f44c10d08": {
     "youtube_id": null,
@@ -913,7 +937,13 @@
     "blob": true,
     "duration_seconds": 260,
     "at": "2026-12-20T06:51:50.248Z",
-    "run": "50591801383"
+    "run": "50591801383",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 340,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "4076ba52-6b9a-465e-a2b7-a835e87504e5": {
     "youtube_id": null,
@@ -1731,7 +1761,13 @@
     "blob": true,
     "duration_seconds": 258,
     "at": "2026-12-20T06:51:50.248Z",
-    "run": "50591801383"
+    "run": "50591801383",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 343,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "7d785306-4f6b-451a-98fe-206b563e5edd": {
     "youtube_id": null,
@@ -2133,7 +2169,13 @@
     "blob": true,
     "duration_seconds": 279,
     "at": "2026-12-20T06:51:50.248Z",
-    "run": "50591801383"
+    "run": "50591801383",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 365,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "93fe272b-8ecf-42fd-bd22-297ebe900f1a": {
     "youtube_id": null,
@@ -2237,7 +2279,13 @@
     "blob": true,
     "duration_seconds": 262,
     "at": "2026-12-20T03:50:13.359Z",
-    "run": "50576468591"
+    "run": "50576468591",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 356,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "97f36554-8803-43de-a091-bf10c3b06b17": {
     "youtube_id": null,
@@ -2471,7 +2519,13 @@
     "blob": true,
     "duration_seconds": 250,
     "at": "2026-12-20T06:51:50.248Z",
-    "run": "50591801383"
+    "run": "50591801383",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 329,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "a4584a1a-2234-4cf3-9c93-db347072ba48": {
     "youtube_id": null,
@@ -2485,7 +2539,13 @@
     "blob": true,
     "duration_seconds": 272,
     "at": "2026-12-20T03:50:13.359Z",
-    "run": "50576468591"
+    "run": "50576468591",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 361,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "a4a0a38c-06f3-4f83-83c7-6d37088bee73": {
     "youtube_id": null,
@@ -2533,7 +2593,13 @@
     "blob": true,
     "duration_seconds": 278,
     "at": "2026-12-20T03:50:13.359Z",
-    "run": "50576468591"
+    "run": "50576468591",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 357,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "a7aa7fe6-3080-4e5b-a67c-67faa7bb6394": {
     "youtube_id": null,
@@ -2706,7 +2772,13 @@
     "blob": true,
     "duration_seconds": 272,
     "at": "2026-12-20T03:50:13.359Z",
-    "run": "50576468591"
+    "run": "50576468591",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 362,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "b226457a-fbc3-4577-b1b2-d2202f814678": {
     "youtube_id": null,
@@ -2802,7 +2874,13 @@
     "blob": true,
     "duration_seconds": 248,
     "at": "2026-12-20T03:50:13.359Z",
-    "run": "50576468591"
+    "run": "50576468591",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 339,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "b5d9f1c7-a3c6-4017-8dd7-8c5db58f09ed": {
     "youtube_id": null,
@@ -3392,7 +3470,13 @@
     "blob": true,
     "duration_seconds": 262,
     "at": "2026-12-20T03:50:13.359Z",
-    "run": "50576468591"
+    "run": "50576468591",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 347,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "d823ff3f-f7a2-4743-ac8c-839023e55bf2": {
     "youtube_id": null,
@@ -3848,7 +3932,13 @@
     "blob": true,
     "duration_seconds": 267,
     "at": "2026-12-20T06:51:50.248Z",
-    "run": "50591801383"
+    "run": "50591801383",
+    "hi": {
+      "blob": true,
+      "duration_seconds": 363,
+      "at": "2026-12-20T07:12:50.254Z",
+      "run": "50594195799"
+    }
   },
   "fa2d7b65-3985-43ff-86c8-449d01b6dfd6": {
     "youtube_id": null,
