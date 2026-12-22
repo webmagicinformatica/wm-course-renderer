@@ -198,6 +198,7 @@ function readRerender(file = RERENDER_FILE) {
 
 function stale(e, before) {
   if (!before || !e || !e.blob || e.skipped) return false;
+  if (e.kept_at && Date.parse(e.kept_at) >= Date.parse(before)) return false; // the LMS refused it under this cutoff
   return !e.at || Date.parse(e.at) < Date.parse(before);
 }
 
@@ -267,6 +268,12 @@ function mergeResults(state, results, { run = "", now = new Date().toISOString()
       const code = r.lang.toLowerCase();
       if (!lang.LANGS[code] || !prev) continue;
       let le;
+      if (r.status === "kept") {
+        if (!prev[code]) continue;
+        next[id] = { ...prev, [code]: { ...prev[code], kept_at: now } };
+        changed.push(`${id}:${code}`);
+        continue;
+      }
       if (r.status === "skipped") le = { blob: false, skipped: true };
       else if (r.status === "published" && r.blob) le = { blob: true };
       else continue;
@@ -279,6 +286,13 @@ function mergeResults(state, results, { run = "", now = new Date().toISOString()
     }
     const ytId = typeof r.youtube_id === "string" && /^[A-Za-z0-9_-]{6,20}$/.test(r.youtube_id) ? r.youtube_id : null;
     let entry;
+    if (r.status === "kept") {
+      // re-render refused by the LMS: the old video and its record stay, marked so this cutoff skips it
+      if (!prev) continue;
+      next[id] = { ...prev, kept_at: now };
+      changed.push(id);
+      continue;
+    }
     if (r.status === "skipped") {
       entry = { youtube_id: prev?.youtube_id ?? null, blob: !!prev?.blob, skipped: true };
     } else if (["published", "partial", "attached"].includes(r.status)) {

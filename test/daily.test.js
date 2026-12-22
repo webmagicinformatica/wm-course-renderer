@@ -482,6 +482,38 @@ test("re-render cutoff in processJob: an old published lesson renders and attach
   assert.ok(calls.some((c) => c.url.endsWith(`/lessons/${ID}/attach`)));
 });
 
+test("re-render failures: refused by the LMS is \"kept\" (not picked again under this cutoff); other errors stay failed", async () => {
+  const f = path.join(tmp(), "r.json");
+  const before = "2026-12-22T18:00:00.000Z";
+  fs.writeFileSync(f, JSON.stringify({ before }));
+  const old = { youtube_id: null, blob: true, duration_seconds: 300, at: "2026-12-14T18:08:51.425Z" };
+  const env = { LMS_PIPELINE_TOKEN: SECRETS.LMS_PIPELINE_TOKEN, RERENDER_FILE: f };
+  // no live claim: 409 on upload
+  mockFetch(lmsRoutes({ uploadStatus: 409, detail: "This lesson's video was attached more than 3 days ago" }));
+  let { res } = await run(env, { state: { [ID]: old } });
+  assert.equal(res.status, "kept");
+  assert.equal(res.blob, false);
+  const merged = jobs.mergeResults({ [ID]: old }, [res], { now: "2026-12-22T19:00:00.000Z" }).state[ID];
+  assert.deepEqual({ ...merged, kept_at: undefined }, { ...old, kept_at: undefined }); // old record unchanged
+  assert.equal(jobs.needs(merged, { hasLms: true, before }), null);
+  assert.equal(jobs.needs(merged, { hasLms: true, before: "2026-12-23T00:00:00.000Z" }), "full"); // a later cutoff retries
+  // a server error or failed attach: "failed" (not "partial"), the lesson stays stale for the next run
+  mockFetch(lmsRoutes({ attach: 500 }));
+  ({ res } = await run(env, { state: { [ID]: old } }));
+  assert.equal(res.status, "failed");
+  assert.equal(res.blob, false);
+  assert.equal(jobs.mergeResults({ [ID]: old }, [res]).changed.length, 0);
+});
+
+test("re-render of a language track: refused is kept; a fresh track isn't re-rendered", () => {
+  const before = "2026-12-22T18:00:00.000Z";
+  const entry = { blob: true, at: "2026-12-14T10:00:00.000Z", hi: { blob: true, at: "2026-12-14T10:00:00.000Z" } };
+  const merged = jobs.mergeResults({ [ID]: entry }, [{ lesson_id: ID, lang: "hi", status: "kept" }], { now: "2026-12-22T19:00:00.000Z" }).state[ID];
+  assert.equal(merged.hi.blob, true);
+  assert.equal(jobs.needsLang(merged, "hi", before), null);
+  assert.equal(merged.at, entry.at);
+});
+
 test("no video draws a course name: course_title is accepted but never used", () => {
   const { normalizeJob } = require("../src/job");
   const raw = JSON.parse(fs.readFileSync(EXAMPLE, "utf8"));

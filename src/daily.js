@@ -111,8 +111,11 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
   const need = jobs.needs(entry, { ...cfg, before: jobs.readRerender(env.RERENDER_FILE || jobs.RERENDER_FILE) });
   const mode = force ? "full" : need || "full";
   if (entry && !force && !need) { result.status = "noop"; result.blob = !!entry.blob; return result; }
-  result.blob = !!entry?.blob;
-  log(`lesson ${id}: mode ${mode}`);
+  // Replacing a video the lesson already has: `blob` only turns true once the new one is attached, so a failed
+  // re-render stays "failed" (pending) instead of being recorded as done with the old video still live.
+  const redo = mode === "full" && !!entry?.blob;
+  result.blob = redo ? false : !!entry?.blob;
+  log(`lesson ${id}: mode ${mode}${redo ? " (re-render)" : ""}`);
 
   let stage = "start";
   let ytStop = false;
@@ -221,6 +224,13 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
     return result;
   } catch (e) {
     result.error = clean(`${stage}: ${e.message}`, secrets);
+    if (redo && e.status === 409 && stage === "lms upload") {
+      // The LMS won't take a replacement (no live claim, course not eligible): the old video stays. Recorded as
+      // "kept" so this cutoff doesn't pick it every run; claim it and move the cutoff later to try again.
+      result.status = "kept";
+      log(`kept the current video: ${result.error}`);
+      return result;
+    }
     result.status = result.blob || result.youtube_id ? "partial" : "failed";
     log(`failed: ${result.error}`);
     return result;
@@ -242,7 +252,8 @@ async function processLangJob({ file, env, render, outDir, keepDir, state, cfg, 
     if (result.status === "failed") result.error = "the English video isn't in Blob yet";
     return result;
   }
-  log(`lesson ${id}: ${code} video`);
+  const redo = !!(entry && entry[code] && entry[code].blob);
+  log(`lesson ${id}: ${code} video${redo ? " (re-render)" : ""}`);
   let stage = "render";
   try {
     const out = outDir || path.join(env.RUNNER_TEMP || os.tmpdir(), `daily-${id}-${code}`);
@@ -288,6 +299,11 @@ async function processLangJob({ file, env, render, outDir, keepDir, state, cfg, 
     return result;
   } catch (e) {
     result.error = clean(`${stage}: ${e.message}`, secrets);
+    if (redo && e.status === 409 && stage === "lms upload") {
+      result.status = "kept"; // the LMS won't take a replacement track: the old one stays (see processJob)
+      log(`kept the current ${code} video: ${result.error}`);
+      return result;
+    }
     log(`failed: ${result.error}`);
     return result;
   }
