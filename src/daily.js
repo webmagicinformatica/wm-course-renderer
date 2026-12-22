@@ -48,7 +48,9 @@ function cmdPlan() {
   const state = jobs.readState(env.STATE_FILE || jobs.STATE_FILE);
   const only = (env.ONLY || "").trim();
   if (only && !/^jobs\/[a-z0-9_][a-z0-9-]*\/\d{1,4}-[0-9a-f-]{36}(\.[a-z]{2})?\.json$/i.test(only)) throw new Error("ONLY must be a job file path under jobs/");
-  const { picked, invalid } = jobs.plan({ dir: env.JOBS_DIR || jobs.JOBS_DIR, state, limit, ...cfg, only });
+  const before = jobs.readRerender(env.RERENDER_FILE || jobs.RERENDER_FILE);
+  if (before) log(`re-render: videos published before ${before} are made again`);
+  const { picked, invalid } = jobs.plan({ dir: env.JOBS_DIR || jobs.JOBS_DIR, state, limit, ...cfg, only, before });
   for (const x of invalid) log(`invalid, skipped: ${x.file}: ${x.errors.join("; ")}`);
   log(`targets: blob=${cfg.hasLms ? "on" : "off"} youtube=${cfg.hasYouTube ? "on" : "off"}; limit ${limit}; ${picked.length} pending job(s) picked`);
   for (const p of picked) log(`  ${p.file} (${p.mode})`);
@@ -106,8 +108,9 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
   // RERENDER=1 (a run with `only`): render and publish again whatever the state says, so a changed job file
   // replaces the lesson's video (the LMS takes it once `rerender_video_lessons` has claimed the lesson).
   const force = env.RERENDER === "1";
-  const mode = force ? "full" : jobs.needs(entry, cfg) || "full";
-  if (entry && !force && !jobs.needs(entry, cfg)) { result.status = "noop"; result.blob = !!entry.blob; return result; }
+  const need = jobs.needs(entry, { ...cfg, before: jobs.readRerender(env.RERENDER_FILE || jobs.RERENDER_FILE) });
+  const mode = force ? "full" : need || "full";
+  if (entry && !force && !need) { result.status = "noop"; result.blob = !!entry.blob; return result; }
   result.blob = !!entry?.blob;
   log(`lesson ${id}: mode ${mode}`);
 
@@ -234,7 +237,7 @@ async function processLangJob({ file, env, render, outDir, keepDir, state, cfg, 
   const id = v.lessonId;
   const code = v.lang;
   const entry = (state || jobs.readState())[id];
-  if (cfg.hasLms && !jobs.needsLang(entry, code)) {
+  if (cfg.hasLms && !jobs.needsLang(entry, code, jobs.readRerender(env.RERENDER_FILE || jobs.RERENDER_FILE)) && env.RERENDER !== "1") {
     result.status = entry && entry[code] && entry[code].blob ? "noop" : "failed";
     if (result.status === "failed") result.error = "the English video isn't in Blob yet";
     return result;
