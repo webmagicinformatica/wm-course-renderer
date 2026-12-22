@@ -156,9 +156,10 @@ function writeState(state, file = STATE_FILE) {
 //   "youtube"   blob done, no YouTube id, YouTube configured: render, YouTube upload, attach youtube
 //   "attach"    YouTube id known but the LMS attach is still owed (yt_attach: false), LMS configured
 //   null        nothing to do
-function needs(entry, { hasYouTube = false, hasLms = false } = {}) {
+function needs(entry, { hasYouTube = false, hasLms = false, before = "" } = {}) {
   if (!entry) return "full";
   if (entry.skipped) return null;
+  if (hasLms && stale(entry, before)) return "full"; // published before the re-render cutoff (state/rerender.json)
   if (entry.youtube_id && entry.yt_attach === false && entry.blob && hasLms) return "attach";
   if (entry.blob && !entry.youtube_id && hasYouTube) return "youtube";
   return null;
@@ -173,10 +174,32 @@ function heldLang(file) {
   }
 }
 
-function needsLang(entry, code) {
+function needsLang(entry, code, before = "") {
   if (!entry || !entry.blob || entry.skipped) return null;
   const e = entry[code];
+  if (e && stale(e, before)) return "lang";
   return e && (e.blob || e.skipped) ? null : "lang";
+}
+
+// Re-render cutoff (owner, 22 Dec 2026: no video names a course). state/rerender.json {"before": "<ISO time>"}:
+// every Blob video published before that time is made again, English and other languages, by the normal daily
+// runs (the LMS takes an English replacement once `rerender_video_lessons` has claimed the lesson). Empty or
+// missing: nothing is re-rendered.
+const RERENDER_FILE = path.join(ROOT, "state", "rerender.json");
+
+function readRerender(file = RERENDER_FILE) {
+  try {
+    const before = String(JSON.parse(fs.readFileSync(file, "utf8")).before || "").trim();
+    return before && !Number.isNaN(Date.parse(before)) ? new Date(before).toISOString() : "";
+  } catch {
+    return "";
+  }
+}
+
+function stale(e, before) {
+  if (!before || !e || !e.blob || e.skipped) return false;
+  if (e.kept_at && Date.parse(e.kept_at) >= Date.parse(before)) return false; // the LMS refused it under this cutoff
+  return !e.at || Date.parse(e.at) < Date.parse(before);
 }
 
 function clampLimit(v) {
@@ -187,7 +210,7 @@ function clampLimit(v) {
 // Pending job files, in publishing order, at most `limit`. Invalid files are skipped and reported.
 // English videos first, then second-language videos (only for lessons whose English video is in Blob).
 // `only` (a repo-relative job path) picks just that file, whatever the state (a sample render).
-function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasLms = false, only = "" } = {}) {
+function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasLms = false, only = "", before = "" } = {}) {
   const pronounce = loadPronounce();
   const all = sortJobs(listJobFiles({ dir, includeUnderscore: !!only }), readOrder(dir));
   const picked = [], invalid = [], seen = new Set();
@@ -202,13 +225,13 @@ function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasL
   for (const e of all.filter((x) => !x.lang)) {
     const m = e.name.match(FILE);
     const id = m ? m[2].toLowerCase() : null;
-    if (id && !needs(state[id], { hasYouTube, hasLms })) continue; // cheap check before parsing
+    if (id && !needs(state[id], { hasYouTube, hasLms, before })) continue; // cheap check before parsing
     if (picked.length >= limit) break;
     const v = validateJobFile(e.file, { pronounce });
     if (v.errors.length || seen.has(v.lessonId)) { invalid.push({ file: rel(e.file), errors: v.errors.length ? v.errors : ["duplicate lesson_id"] }); continue; }
     if (v.raw && v.raw.hold === true) continue; // "hold": true, waiting for the owner's OK (sample runs use `only`)
     seen.add(v.lessonId);
-    picked.push({ file: rel(e.file), lesson_id: v.lessonId, mode: needs(state[v.lessonId], { hasYouTube, hasLms }) });
+    picked.push({ file: rel(e.file), lesson_id: v.lessonId, mode: needs(state[v.lessonId], { hasYouTube, hasLms, before }) });
   }
   if (hasLms) {
     // English job file per lesson: a lesson whose English job is held gets no second-language video either
@@ -220,7 +243,7 @@ function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasL
     }
     for (const e of all.filter((x) => x.lang)) {
       const id = e.name.match(LANG_FILE)[2].toLowerCase();
-      if (!needsLang(state[id], e.lang)) continue;
+      if (!needsLang(state[id], e.lang, before)) continue;
       if (heldLang(e.file)) continue; // "hold": true, waiting for the owner's OK (sample runs use `only`)
       if (english.has(id) && heldLang(english.get(id))) continue; // the English job is held
       if (picked.length >= limit) break;
@@ -245,6 +268,12 @@ function mergeResults(state, results, { run = "", now = new Date().toISOString()
       const code = r.lang.toLowerCase();
       if (!lang.LANGS[code] || !prev) continue;
       let le;
+      if (r.status === "kept") {
+        if (!prev[code]) continue;
+        next[id] = { ...prev, [code]: { ...prev[code], kept_at: now } };
+        changed.push(`${id}:${code}`);
+        continue;
+      }
       if (r.status === "skipped") le = { blob: false, skipped: true };
       else if (r.status === "published" && r.blob) le = { blob: true };
       else continue;
@@ -257,6 +286,13 @@ function mergeResults(state, results, { run = "", now = new Date().toISOString()
     }
     const ytId = typeof r.youtube_id === "string" && /^[A-Za-z0-9_-]{6,20}$/.test(r.youtube_id) ? r.youtube_id : null;
     let entry;
+    if (r.status === "kept") {
+      // re-render refused by the LMS: the old video and its record stay, marked so this cutoff skips it
+      if (!prev) continue;
+      next[id] = { ...prev, kept_at: now };
+      changed.push(id);
+      continue;
+    }
     if (r.status === "skipped") {
       entry = { youtube_id: prev?.youtube_id ?? null, blob: !!prev?.blob, skipped: true };
     } else if (["published", "partial", "attached"].includes(r.status)) {
@@ -275,4 +311,4 @@ function mergeResults(state, results, { run = "", now = new Date().toISOString()
   return { state: next, changed };
 }
 
-module.exports = { validateJobFile, validateLangFile, isLangFile, needsLang, LANG_FILE, listJobFiles, readOrder, sortJobs, readState, writeState, needs, clampLimit, plan, mergeResults, rel, UUID, ROOT, JOBS_DIR, STATE_FILE };
+module.exports = { readRerender, stale, RERENDER_FILE, validateJobFile, validateLangFile, isLangFile, needsLang, LANG_FILE, listJobFiles, readOrder, sortJobs, readState, writeState, needs, clampLimit, plan, mergeResults, rel, UUID, ROOT, JOBS_DIR, STATE_FILE };

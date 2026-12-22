@@ -195,6 +195,10 @@ It runs this repository's code only in a job that has no secrets. Unchanged scri
    N = `limit` ‖ `VIDEOS_PER_DAY` ‖ 30 (clamped to 1–100) pending job files. Courses listed in
    `jobs/order.txt` go first, in that order, then the others alphabetically; within a course, by file name.
    Folders starting with `_` are ignored. Invalid files are skipped and listed in the run summary.
+   **Re-render cutoff:** `state/rerender.json` `{"before": "<ISO time>"}` makes every Blob video (English and other
+   languages) published before that time pending again, so normal runs make them again in this same order (the LMS
+   takes English replacements once `rerender_video_lessons` has claimed the lessons). Since 22 Dec 2026 no video
+   names a course: `src/job.js` ignores `course_title`.
    A run with `only` renders that file even when its lesson is already published (`RERENDER=1`): that is how a
    changed job replaces a video, once the LMS script `rerender_video_lessons` has claimed the lesson.
    A file with `"hold": true` is skipped until someone removes the hold (a run with `only` still renders it,

@@ -18,6 +18,8 @@ const SESSION = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=
 
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
+// processJob reads state/rerender.json through env.RERENDER_FILE; point it at a file that never exists
+const NO_RERENDER = path.join(os.tmpdir(), "no-such-rerender.json");
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "daily-test-"));
 
 // fetch mock: a list of [matcher, responder]; records every call
@@ -72,7 +74,7 @@ async function run(env, opts = {}) {
   // it is only printed when GITHUB_ACTIONS is set, so it is left out of the leak check.
   console.log = (...a) => { const l = a.join(" "); if (!l.startsWith("::add-mask::")) lines.push(l); };
   try {
-    const res = await processJob({ file: EXAMPLE, env: { LMS_URL: "https://lms.test", ...env }, render: fakeRender(), outDir: path.join(tmp(), "out"), state: opts.state || {}, ytSendOpts: { baseDelayMs: 1 } });
+    const res = await processJob({ file: EXAMPLE, env: { LMS_URL: "https://lms.test", RERENDER_FILE: NO_RERENDER, ...env }, render: fakeRender(), outDir: path.join(tmp(), "out"), state: opts.state || {}, ytSendOpts: { baseDelayMs: 1 } });
     const text = lines.join("\n") + JSON.stringify(res);
     for (const s of [...Object.values(SECRETS), SAS, "SASSIGNATURE123", ACCESS, "SESSION-SECRET", "dQw4w9WgXcQ\n"]) assert.ok(!lines.join("\n").includes(s), `log leaked a secret`);
     for (const s of [SECRETS.LMS_PIPELINE_TOKEN, SECRETS.YT_REFRESH_TOKEN, ACCESS, SAS]) assert.ok(!text.includes(s), "result leaked a secret");
@@ -302,7 +304,7 @@ test("attach youtube fails: partial with yt_attach false, then an attach-only ru
   assert.equal(jobs.needs(state[ID], { hasLms: true, hasYouTube: true }), "attach");
   const calls = mockFetch(lmsRoutes());
   let rendered = false;
-  const r2 = await processJob({ file: EXAMPLE, env: { LMS_URL: "https://lms.test", ...SECRETS }, render: async () => { rendered = true; }, state });
+  const r2 = await processJob({ file: EXAMPLE, env: { LMS_URL: "https://lms.test", RERENDER_FILE: NO_RERENDER, ...SECRETS }, render: async () => { rendered = true; }, state });
   assert.equal(rendered, false);
   assert.equal(r2.status, "attached");
   assert.equal(calls.length, 1);
@@ -315,7 +317,7 @@ test("attach youtube fails: partial with yt_attach false, then an attach-only ru
 test("dry run: neither target configured, MP4 kept, state untouched", async () => {
   const calls = mockFetch([]);
   const keep = path.join(tmp(), "keep");
-  const res = await processJob({ file: EXAMPLE, env: { LMS_URL: "https://lms.test" }, render: fakeRender(), outDir: path.join(tmp(), "o"), keepDir: keep, state: {} });
+  const res = await processJob({ file: EXAMPLE, env: { LMS_URL: "https://lms.test", RERENDER_FILE: NO_RERENDER }, render: fakeRender(), outDir: path.join(tmp(), "o"), keepDir: keep, state: {} });
   assert.equal(res.status, "dry_run");
   assert.equal(calls.length, 0);
   assert.ok(fs.existsSync(path.join(keep, "lesson.mp4")) && fs.existsSync(path.join(keep, "lesson.vtt")));
@@ -430,6 +432,92 @@ test("plan: skips published, picks youtube-pending only when YouTube is configur
   assert.deepEqual(jobs.plan({ dir, state, limit: 30 }).picked.map((p) => p.lesson_id), [ids.b10, ids.a1]);
   const withYt = jobs.plan({ dir, state, limit: 30, hasYouTube: true }).picked;
   assert.deepEqual(withYt.map((p) => [p.lesson_id, p.mode]), [[ids.b1, "youtube"], [ids.b10, "full"], [ids.a1, "full"]]);
+});
+
+test("re-render cutoff: Blob videos published before it are pending again, English then Hindi", () => {
+  const { dir, ids } = fixtureJobs();
+  const before = "2026-12-22T18:00:00.000Z";
+  const old = "2026-12-14T10:00:00.000Z", fresh = "2026-12-22T19:00:00.000Z";
+  const state = {
+    [ids.z1]: { youtube_id: null, blob: true, at: old },
+    [ids.b1]: { youtube_id: null, blob: true, at: fresh },
+    [ids.b2]: { youtube_id: null, blob: false, skipped: true, at: old },
+    [ids.b10]: { youtube_id: "abcdefghijk", blob: false, at: old },
+    [ids.a1]: { youtube_id: null, blob: true },
+  };
+  // no cutoff: nothing to do but the never-recorded lessons
+  assert.deepEqual(jobs.plan({ dir, state, limit: 30, hasLms: true }).picked.map((p) => p.lesson_id), []);
+  const picked = jobs.plan({ dir, state, limit: 30, hasLms: true, before }).picked;
+  // old Blob video and one with no time are picked; fresh, skipped and YouTube-only ones are not
+  assert.deepEqual(picked.map((p) => [p.lesson_id, p.mode]), [[ids.z1, "full"], [ids.a1, "full"]]);
+  // without the LMS there is nothing to replace
+  assert.equal(jobs.plan({ dir, state, limit: 30, before }).picked.length, 0);
+  // languages: an old track is owed again, a fresh one isn't
+  assert.equal(jobs.needsLang({ blob: true, hi: { blob: true, at: old } }, "hi", before), "lang");
+  assert.equal(jobs.needsLang({ blob: true, hi: { blob: true, at: fresh } }, "hi", before), null);
+  assert.equal(jobs.needsLang({ blob: true, hi: { blob: true, at: old } }, "hi", ""), null);
+});
+
+test("readRerender: ISO time from the file; empty, missing or bad means none", () => {
+  const d = tmp();
+  const f = path.join(d, "r.json");
+  assert.equal(jobs.readRerender(f), "");
+  fs.writeFileSync(f, JSON.stringify({ before: "2026-12-22T18:00:00Z" }));
+  assert.equal(jobs.readRerender(f), "2026-12-22T18:00:00.000Z");
+  fs.writeFileSync(f, JSON.stringify({ before: "" }));
+  assert.equal(jobs.readRerender(f), "");
+  fs.writeFileSync(f, JSON.stringify({ before: "soon" }));
+  assert.equal(jobs.readRerender(f), "");
+  fs.writeFileSync(f, "not json");
+  assert.equal(jobs.readRerender(f), "");
+});
+
+test("re-render cutoff in processJob: an old published lesson renders and attaches again", async () => {
+  const f = path.join(tmp(), "r.json");
+  fs.writeFileSync(f, JSON.stringify({ before: "2026-12-22T18:00:00Z" }));
+  const state = { [ID]: { youtube_id: null, blob: true, at: "2026-12-14T18:08:51.425Z" } };
+  const calls = mockFetch([...lmsRoutes()]);
+  const { res } = await run({ LMS_PIPELINE_TOKEN: SECRETS.LMS_PIPELINE_TOKEN, RERENDER_FILE: f }, { state });
+  assert.equal(res.status, "published");
+  assert.ok(calls.some((c) => c.url.endsWith(`/lessons/${ID}/attach`)));
+});
+
+test("re-render failures: refused by the LMS is \"kept\" (not picked again under this cutoff); other errors stay failed", async () => {
+  const f = path.join(tmp(), "r.json");
+  const before = "2026-12-22T18:00:00.000Z";
+  fs.writeFileSync(f, JSON.stringify({ before }));
+  const old = { youtube_id: null, blob: true, duration_seconds: 300, at: "2026-12-14T18:08:51.425Z" };
+  const env = { LMS_PIPELINE_TOKEN: SECRETS.LMS_PIPELINE_TOKEN, RERENDER_FILE: f };
+  // no live claim: 409 on upload
+  mockFetch(lmsRoutes({ uploadStatus: 409, detail: "This lesson's video was attached more than 3 days ago" }));
+  let { res } = await run(env, { state: { [ID]: old } });
+  assert.equal(res.status, "kept");
+  assert.equal(res.blob, false);
+  const merged = jobs.mergeResults({ [ID]: old }, [res], { now: "2026-12-22T19:00:00.000Z" }).state[ID];
+  assert.deepEqual({ ...merged, kept_at: undefined }, { ...old, kept_at: undefined }); // old record unchanged
+  assert.equal(jobs.needs(merged, { hasLms: true, before }), null);
+  assert.equal(jobs.needs(merged, { hasLms: true, before: "2026-12-23T00:00:00.000Z" }), "full"); // a later cutoff retries
+  // a server error or failed attach: "failed" (not "partial"), the lesson stays stale for the next run
+  mockFetch(lmsRoutes({ attach: 500 }));
+  ({ res } = await run(env, { state: { [ID]: old } }));
+  assert.equal(res.status, "failed");
+  assert.equal(res.blob, false);
+  assert.equal(jobs.mergeResults({ [ID]: old }, [res]).changed.length, 0);
+});
+
+test("re-render of a language track: refused is kept; a fresh track isn't re-rendered", () => {
+  const before = "2026-12-22T18:00:00.000Z";
+  const entry = { blob: true, at: "2026-12-14T10:00:00.000Z", hi: { blob: true, at: "2026-12-14T10:00:00.000Z" } };
+  const merged = jobs.mergeResults({ [ID]: entry }, [{ lesson_id: ID, lang: "hi", status: "kept" }], { now: "2026-12-22T19:00:00.000Z" }).state[ID];
+  assert.equal(merged.hi.blob, true);
+  assert.equal(jobs.needsLang(merged, "hi", before), null);
+  assert.equal(merged.at, entry.at);
+});
+
+test("no video draws a course name: course_title is accepted but never used", () => {
+  const { normalizeJob } = require("../src/job");
+  const raw = JSON.parse(fs.readFileSync(EXAMPLE, "utf8"));
+  assert.equal(normalizeJob({ ...raw, course_title: "Some Course (XX-100) Exam Prep" }).courseTitle, "");
 });
 
 test("validateJobFile: YouTube rules and extra fields", () => {
@@ -559,7 +647,7 @@ test("Hindi video: track upload, PUTs, track attach; nothing leaks", async () =>
   console.log = (...a) => { const l = a.join(" "); if (!l.startsWith("::add-mask::")) lines.push(l); };
   let res;
   try {
-    res = await processJob({ file: hiFile, env: { LMS_URL: "https://lms.test", ...SECRETS }, render: fakeRender(), outDir: path.join(tmp(), "out"), state: { [ID]: { blob: true, youtube_id: null } } });
+    res = await processJob({ file: hiFile, env: { LMS_URL: "https://lms.test", RERENDER_FILE: NO_RERENDER, ...SECRETS }, render: fakeRender(), outDir: path.join(tmp(), "out"), state: { [ID]: { blob: true, youtube_id: null } } });
   } finally { console.log = orig; }
   assert.equal(res.status, "published");
   assert.equal(res.lang, "hi");
@@ -576,10 +664,10 @@ test("Hindi video: refused before the English video is in Blob; dry run keeps th
   const orig = console.log;
   console.log = () => {};
   try {
-    const r1 = await processJob({ file: hiFile, env: { LMS_URL: "https://lms.test", ...SECRETS }, render: fakeRender(), outDir: path.join(tmp(), "out"), state: {} });
+    const r1 = await processJob({ file: hiFile, env: { LMS_URL: "https://lms.test", RERENDER_FILE: NO_RERENDER, ...SECRETS }, render: fakeRender(), outDir: path.join(tmp(), "out"), state: {} });
     assert.equal(r1.status, "failed");
     const keep = path.join(tmp(), "keep");
-    const r2 = await processJob({ file: hiFile, env: { LMS_URL: "https://lms.test" }, render: fakeRender(), outDir: path.join(tmp(), "out"), keepDir: keep, state: {} });
+    const r2 = await processJob({ file: hiFile, env: { LMS_URL: "https://lms.test", RERENDER_FILE: NO_RERENDER }, render: fakeRender(), outDir: path.join(tmp(), "out"), keepDir: keep, state: {} });
     assert.equal(r2.status, "dry_run");
     assert.ok(fs.existsSync(path.join(keep, "lesson.hi.mp4")) && fs.existsSync(path.join(keep, "lesson.hi.vtt")));
   } finally { console.log = orig; }
