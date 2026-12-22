@@ -1,6 +1,7 @@
 # Publishing order for the daily pipeline: one course slug per line, first line first.
 # Courses not listed here come after these, alphabetically. Folders starting with "_" are never published.
 google-cloud-professional-agentic-architect-exam-prep
+aws-certified-ai-practitioner-exam-prep
 azure-foundation
 devops-continuous-integration-and-deployment
 git-for-beginners
@@ -10,4 +11,3 @@ github-copilot-gh-300-exam-prep
 devsecops-secure-the-pipeline
 github-advanced-security-gh-500-exam-prep
 linux-for-beginners
-aws-certified-ai-practitioner-exam-prep
