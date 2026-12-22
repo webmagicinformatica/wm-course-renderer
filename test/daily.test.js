@@ -329,6 +329,26 @@ test("errors are cleaned: SAS URL in a failure never reaches the result", async 
   assert.match(res.error, /^blob upload: video upload failed/);
 });
 
+test("published lesson: a normal run is a noop; RERENDER=1 (an `only` run) uploads and attaches again", async () => {
+  const state = { [ID]: { youtube_id: null, blob: true, at: "2026-12-14T18:08:51.425Z", hi: { blob: true } } };
+  let calls = mockFetch([...lmsRoutes()]);
+  let { res } = await run({ LMS_PIPELINE_TOKEN: SECRETS.LMS_PIPELINE_TOKEN }, { state });
+  assert.equal(res.status, "noop");
+  assert.equal(calls.length, 0);
+  calls = mockFetch([...lmsRoutes()]);
+  ({ res } = await run({ LMS_PIPELINE_TOKEN: SECRETS.LMS_PIPELINE_TOKEN, RERENDER: "1" }, { state }));
+  assert.equal(res.status, "published");
+  assert.equal(res.blob, true);
+  const seq = calls.map((c) => `${c.method} ${c.url.replace(/\?.*/, "").replace(/^https:\/\/[^/]+/, "")}`);
+  assert.deepEqual(seq.filter((x) => x.startsWith("POST")), [
+    `POST /api/video-pipeline/lessons/${ID}/upload`, `POST /api/video-pipeline/lessons/${ID}/attach`,
+  ]);
+  // The new entry keeps the lesson's other-language entry.
+  const merged = jobs.mergeResults(state, [res]).state[ID];
+  assert.equal(merged.blob, true);
+  assert.deepEqual(merged.hi, { blob: true });
+});
+
 // ---------- state and planning ----------
 
 test("mergeResults: statuses", () => {

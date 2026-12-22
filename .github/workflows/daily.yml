@@ -13,7 +13,7 @@ on:
         required: false
         type: string
       only:
-        description: "Render just this job file (e.g. jobs/azure-foundation/001-<id>.hi.json), whatever the state"
+        description: "Render just this job file (e.g. jobs/azure-foundation/001-<id>.hi.json), whatever the state; a published lesson is rendered and replaced again (claim it first with the LMS script rerender_video_lessons)"
         required: false
         type: string
       dry_run:
@@ -126,6 +126,8 @@ jobs:
           # a dry run renders without the token, so nothing is uploaded and the MP4 is kept as an artifact
           LMS_PIPELINE_TOKEN: ${{ !inputs.dry_run && secrets.LMS_PIPELINE_TOKEN || '' }}
           RENDER_PYTHON: python
+          # a run with `only` renders that file again even if it was published (a re-render after a job change)
+          RERENDER: ${{ inputs.only != '' && '1' || '' }}
           DAILY_RESULT_DIR: ${{ runner.temp }}/result
           DAILY_KEEP_DIR: ${{ runner.temp }}/dry-run
         run: node src/daily.js video --file "$FILE"

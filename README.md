@@ -195,6 +195,8 @@ It runs this repository's code only in a job that has no secrets. Unchanged scri
    N = `limit` ‖ `VIDEOS_PER_DAY` ‖ 30 (clamped to 1–100) pending job files. Courses listed in
    `jobs/order.txt` go first, in that order, then the others alphabetically; within a course, by file name.
    Folders starting with `_` are ignored. Invalid files are skipped and listed in the run summary.
+   A run with `only` renders that file even when its lesson is already published (`RERENDER=1`): that is how a
+   changed job replaces a video, once the LMS script `rerender_video_lessons` has claimed the lesson.
    A file with `"hold": true` is skipped until someone removes the hold (a run with `only` still renders it,
    for a sample). While an English job is held, its lesson's second-language files are skipped too.
    A lesson is pending when it has no state entry, or when it has `blob: true` but no `youtube_id` and

@@ -103,8 +103,11 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
   if (v.errors.length) { result.error = clean(`invalid job file: ${v.errors[0]}`, secrets); return result; }
   const id = v.lessonId;
   const entry = (state || jobs.readState())[id];
-  const mode = jobs.needs(entry, cfg) || "full";
-  if (entry && !jobs.needs(entry, cfg)) { result.status = "noop"; result.blob = !!entry.blob; return result; }
+  // RERENDER=1 (a run with `only`): render and publish again whatever the state says, so a changed job file
+  // replaces the lesson's video (the LMS takes it once `rerender_video_lessons` has claimed the lesson).
+  const force = env.RERENDER === "1";
+  const mode = force ? "full" : jobs.needs(entry, cfg) || "full";
+  if (entry && !force && !jobs.needs(entry, cfg)) { result.status = "noop"; result.blob = !!entry.blob; return result; }
   result.blob = !!entry?.blob;
   log(`lesson ${id}: mode ${mode}`);
 
