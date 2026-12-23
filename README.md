@@ -142,7 +142,7 @@ if it does not end with an `outro`, a 3.2 s brand card is added after the last l
 ### Product logos
 
 Lesson videos show the real logo of every product the screen names (owner, 22 Dec 2026: real logos only, never
-drawn). The library is `assets/logos/`: 437 official files (AWS and Azure architecture icons, Google Cloud icons,
+drawn). The library is `assets/logos/`: 430 official files (AWS and Azure architecture icons, Google Cloud icons,
 the CNCF artwork repository, Simple Icons and devicon), each listed in `assets/logos/index.json` with its display
 name, aliases, source URL and source file, and its terms in `assets/logos/LICENSES.md`. `tools/logos/spec.py` is
 the source list and `tools/logos/build.py` rebuilds the folder from the downloaded packages (files are copied
