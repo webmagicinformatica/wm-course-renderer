@@ -39,3 +39,4 @@ microsoft-certified-azure-administrator-associate
 aws-devops-engineer-professional-exam-prep
 designing-and-implementing-microsoft-devops-solutions
 cks-exam-prep
+kubernetes-for-beginners
