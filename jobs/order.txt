@@ -25,3 +25,4 @@ generative-ai-on-aws-bedrock
 working-with-customers-fde-playbook
 azure-ai-fundamentals-ai-901-exam-prep
 llmops-running-ai-in-production
+aws-generative-ai-developer-professional-exam-prep
