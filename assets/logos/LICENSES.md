@@ -1,7 +1,10 @@
 # Product logos: sources and terms
 
-Every file in this folder is an official logo or icon copied from the source named below, unmodified apart from
-scaling metadata (a missing `viewBox`) and, for Simple Icons marks, the brand's official colour as the fill.
+Every file in this folder comes from the source named below: the vendors' own icon kits (AWS, Azure, Google Cloud),
+the CNCF's official project artwork and, where no vendor kit file was found, Simple Icons (one-colour SVGs of
+brand marks taken from each brand's own assets) and devicon (community-maintained SVGs of product logos).
+Files are unmodified apart from scaling metadata (a missing `viewBox`) and, for Simple Icons marks, a fill:
+the brand colour Simple Icons records, or black for marks whose real logo has several colours.
 No logo here was drawn, traced, recoloured into a new design or AI-generated (owner, 22 Dec 2026).
 Product names and logos are trademarks of their owners; they are shown only to identify the product a lesson teaches.
 
@@ -33,23 +36,23 @@ Rebuild: download the packages below, unzip each into `<dir>/<source id>/`, run 
 - Download: https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip
 - Terms: Google Cloud publishes these icons for architecture diagrams and content about Google Cloud. Use unmodified; follow Google's brand guidelines (https://about.google/brand-resource-center/).
 
-### CNCF artwork repository (projects/<name>/icon/color) (`cncf`, 65 files)
+### CNCF artwork repository (projects/<name>/icon/color) (`cncf`, 62 files)
 
 - Page: https://github.com/cncf/artwork
 - Download: https://codeload.github.com/cncf/artwork/zip/refs/heads/main
 - Terms: Official project logos published by the CNCF for use when referring to the projects. Use unmodified; follow the Linux Foundation trademark usage guidelines (https://www.linuxfoundation.org/legal/trademark-usage).
 
-### Simple Icons 16.41.0 (npm package simple-icons) (`simple-icons`, 75 files)
+### Simple Icons 16.41.0 (npm package simple-icons) (`simple-icons`, 71 files)
 
 - Page: https://simpleicons.org/
 - Download: https://registry.npmjs.org/simple-icons/-/simple-icons-16.41.0.tgz
-- Terms: The package is CC0-1.0; each mark is the official monochrome brand mark and remains its owner's trademark (see the brand's guidelines link in the manifest). Shown unmodified in the brand's official colour as listed by Simple Icons, or black.
+- Terms: The package is CC0-1.0. Each icon is the project's one-colour SVG of the brand's mark, taken from the brand's own assets (the manifest records the brand source and, where Simple Icons lists one, its guidelines); the mark remains its owner's trademark. Shown in the brand colour Simple Icons records, or in black for marks whose real logo has several colours.
 
 ### devicon 2.18.0 (npm package devicon), "original" colour versions (`devicon`, 49 files)
 
 - Page: https://devicon.dev/
 - Download: https://registry.npmjs.org/devicon/-/devicon-2.18.0.tgz
-- Terms: The package is MIT-licensed; each logo remains its owner's trademark. Used unmodified, to refer to the product only.
+- Terms: The package is MIT-licensed. Its 'original' files are community-maintained SVG versions of each product's full-colour logo; each logo remains its owner's trademark. Used unmodified, only to refer to the product, where no vendor kit file was found.
 
 ## Files
 
@@ -332,8 +335,6 @@ Rebuild: download the packages below, unzip each into `<dir>/<source id>/`, run 
 | `cert-manager.svg` | cert-manager | cncf | `artwork-main/projects/cert-manager/icon/color/cert-manager-icon-color.svg` |
 | `crossplane.svg` | Crossplane | cncf | `artwork-main/projects/crossplane/icon/color/crossplane-icon-color.svg` |
 | `thanos.svg` | Thanos | cncf | `artwork-main/projects/thanos/icon/color/thanos-icon-color.svg` |
-| `cortex.svg` | Cortex | cncf | `artwork-main/projects/cortex/icon/color/cortex-icon-color.svg` |
-| `grpc.svg` | gRPC | cncf | `artwork-main/projects/grpc/icon/color/grpc-icon-color.svg` |
 | `cloudevents.svg` | CloudEvents | cncf | `artwork-main/projects/cloudevents/icon/color/cloudevents-icon-color.svg` |
 | `buildpacks.svg` | Cloud Native Buildpacks | cncf | `artwork-main/projects/buildpacks/icon/color/buildpacks-icon-color.svg` |
 | `backstage.svg` | Backstage | cncf | `artwork-main/projects/backstage/icon/color/backstage-icon-color.svg` |
@@ -365,18 +366,17 @@ Rebuild: download the packages below, unzip each into `<dir>/<source id>/`, run 
 | `artifact-hub.svg` | Artifact Hub | cncf | `artwork-main/projects/artifacthub/icon/color/artifacthub-icon-color.svg` |
 | `in-toto.svg` | in-toto | cncf | `artwork-main/projects/in-toto/icon/color/in-toto-icon-color.svg` |
 | `perses.svg` | Perses | cncf | `artwork-main/projects/perses/icon/color/perses-icon-color.svg` |
-| `dex.svg` | Dex | cncf | `artwork-main/projects/dex/icon/color/dex-icon-color.svg` |
 | `operator-framework.svg` | Operator Framework | cncf | `artwork-main/projects/operatorframework/icon/color/operatorframework-icon-color.svg` |
 | `tuf.svg` | The Update Framework | cncf | `artwork-main/projects/tuf/icon/color/tuf-icon-color.svg` |
 | `telepresence.svg` | Telepresence | cncf | `artwork-main/projects/telepresence/icon/color/telepresence-icon-color.svg` |
 | `cloud-custodian.svg` | Cloud Custodian | cncf | `artwork-main/projects/cloudcustodian/icon/color/cloudcustodian-icon-color.svg` |
 | `cncf.svg` | CNCF | cncf | `artwork-main/other/cncf/icon/color/cncf-icon-color.svg` |
 | `hashicorp.svg` | HashiCorp | simple-icons | `package/icons/hashicorp.svg` |
-| `terraform.svg` | Terraform | devicon | `package/icons/terraform/terraform-original.svg` |
-| `vault.svg` | Vault | devicon | `package/icons/vault/vault-original.svg` |
-| `consul.svg` | Consul | devicon | `package/icons/consul/consul-original.svg` |
-| `packer.svg` | Packer | devicon | `package/icons/packer/packer-original.svg` |
-| `nomad.svg` | Nomad | devicon | `package/icons/nomad/nomad-original.svg` |
+| `terraform.svg` | Terraform | simple-icons | `package/icons/terraform.svg` |
+| `vault.svg` | Vault | simple-icons | `package/icons/vault.svg` |
+| `consul.svg` | Consul | simple-icons | `package/icons/consul.svg` |
+| `packer.svg` | Packer | simple-icons | `package/icons/packer.svg` |
+| `nomad.svg` | Nomad | simple-icons | `package/icons/nomad.svg` |
 | `vagrant.svg` | Vagrant | devicon | `package/icons/vagrant/vagrant-original.svg` |
 | `github.svg` | GitHub | simple-icons | `package/icons/github.svg` |
 | `github-actions.svg` | GitHub Actions | simple-icons | `package/icons/githubactions.svg` |
@@ -391,7 +391,7 @@ Rebuild: download the packages below, unzip each into `<dir>/<source id>/`, run 
 | `ansible.svg` | Ansible | devicon | `package/icons/ansible/ansible-original.svg` |
 | `chef.svg` | Chef | simple-icons | `package/icons/chef.svg` |
 | `puppet.svg` | Puppet | simple-icons | `package/icons/puppet.svg` |
-| `pulumi.svg` | Pulumi | simple-icons | `package/icons/pulumi.svg` |
+| `pulumi.svg` | Pulumi | devicon | `package/icons/pulumi/pulumi-original.svg` |
 | `sonarqube.svg` | SonarQube | devicon | `package/icons/sonarqube/sonarqube-original.svg` |
 | `snyk.svg` | Snyk | simple-icons | `package/icons/snyk.svg` |
 | `trivy.svg` | Trivy | simple-icons | `package/icons/trivy.svg` |
@@ -414,19 +414,17 @@ Rebuild: download the packages below, unzip each into `<dir>/<source id>/`, run 
 | `bash.svg` | Bash | devicon | `package/icons/bash/bash-original.svg` |
 | `gnu.svg` | GNU | simple-icons | `package/icons/gnu.svg` |
 | `vim.svg` | Vim | devicon | `package/icons/vim/vim-original.svg` |
-| `neovim.svg` | Neovim | simple-icons | `package/icons/neovim.svg` |
+| `neovim.svg` | Neovim | devicon | `package/icons/neovim/neovim-original.svg` |
 | `tmux.svg` | tmux | simple-icons | `package/icons/tmux.svg` |
 | `zsh.svg` | Zsh | simple-icons | `package/icons/zsh.svg` |
-| `nginx.svg` | NGINX | devicon | `package/icons/nginx/nginx-original.svg` |
+| `nginx.svg` | NGINX | simple-icons | `package/icons/nginx.svg` |
 | `apache-httpd.svg` | Apache HTTP Server | devicon | `package/icons/apache/apache-original.svg` |
-| `openssl.svg` | OpenSSL | simple-icons | `package/icons/openssl.svg` |
 | `lets-encrypt.svg` | Let's Encrypt | simple-icons | `package/icons/letsencrypt.svg` |
 | `wireshark.svg` | Wireshark | simple-icons | `package/icons/wireshark.svg` |
 | `python.svg` | Python | devicon | `package/icons/python/python-original.svg` |
 | `javascript.svg` | JavaScript | devicon | `package/icons/javascript/javascript-original.svg` |
 | `typescript.svg` | TypeScript | devicon | `package/icons/typescript/typescript-original.svg` |
 | `nodejs.svg` | Node.js | devicon | `package/icons/nodejs/nodejs-original.svg` |
-| `go.svg` | Go | devicon | `package/icons/go/go-original.svg` |
 | `java.svg` | Java | devicon | `package/icons/java/java-original.svg` |
 | `rust.svg` | Rust | devicon | `package/icons/rust/rust-original.svg` |
 | `jupyter.svg` | Jupyter | devicon | `package/icons/jupyter/jupyter-original.svg` |
@@ -439,14 +437,13 @@ Rebuild: download the packages below, unzip each into `<dir>/<source id>/`, run 
 | `grafana.svg` | Grafana | devicon | `package/icons/grafana/grafana-original.svg` |
 | `elasticsearch.svg` | Elasticsearch | devicon | `package/icons/elasticsearch/elasticsearch-original.svg` |
 | `kibana.svg` | Kibana | devicon | `package/icons/kibana/kibana-original.svg` |
-| `logstash.svg` | Logstash | simple-icons | `package/icons/logstash.svg` |
+| `logstash.svg` | Logstash | devicon | `package/icons/logstash/logstash-original.svg` |
 | `datadog.svg` | Datadog | simple-icons | `package/icons/datadog.svg` |
-| `splunk.svg` | Splunk | simple-icons | `package/icons/splunk.svg` |
 | `graphql.svg` | GraphQL | simple-icons | `package/icons/graphql.svg` |
 | `postman.svg` | Postman | simple-icons | `package/icons/postman.svg` |
 | `swagger.svg` | Swagger | simple-icons | `package/icons/swagger.svg` |
 | `openapi.svg` | OpenAPI | simple-icons | `package/icons/openapiinitiative.svg` |
-| `pytest.svg` | pytest | simple-icons | `package/icons/pytest.svg` |
+| `pytest.svg` | pytest | devicon | `package/icons/pytest/pytest-original.svg` |
 | `selenium.svg` | Selenium | simple-icons | `package/icons/selenium.svg` |
 | `claude.svg` | Claude | simple-icons | `package/icons/claude.svg` |
 | `anthropic.svg` | Anthropic | simple-icons | `package/icons/anthropic.svg` |
@@ -456,7 +453,7 @@ Rebuild: download the packages below, unzip each into `<dir>/<source id>/`, run 
 | `replit.svg` | Replit | simple-icons | `package/icons/replit.svg` |
 | `v0.svg` | v0 | simple-icons | `package/icons/v0.svg` |
 | `ollama.svg` | Ollama | simple-icons | `package/icons/ollama.svg` |
-| `hugging-face.svg` | Hugging Face | simple-icons | `package/icons/huggingface.svg` |
+| `hugging-face.svg` | Hugging Face | devicon | `package/icons/huggingface/huggingface-original.svg` |
 | `langchain.svg` | LangChain | simple-icons | `package/icons/langchain.svg` |
 | `mistral-ai.svg` | Mistral AI | simple-icons | `package/icons/mistralai.svg` |
 | `deepseek.svg` | DeepSeek | simple-icons | `package/icons/deepseek.svg` |
@@ -465,9 +462,8 @@ Rebuild: download the packages below, unzip each into `<dir>/<source id>/`, run 
 | `vscode.svg` | Visual Studio Code | devicon | `package/icons/vscode/vscode-original.svg` |
 | `jetbrains.svg` | JetBrains | simple-icons | `package/icons/jetbrains.svg` |
 | `anaconda.svg` | Anaconda | simple-icons | `package/icons/anaconda.svg` |
-| `google-colab.svg` | Google Colab | simple-icons | `package/icons/googlecolab.svg` |
+| `google-colab.svg` | Google Colab | devicon | `package/icons/googlecolab/googlecolab-original.svg` |
 | `n8n.svg` | n8n | simple-icons | `package/icons/n8n.svg` |
-| `zapier.svg` | Zapier | simple-icons | `package/icons/zapier.svg` |
 | `make.svg` | Make | simple-icons | `package/icons/make.svg` |
 | `slack.svg` | Slack | devicon | `package/icons/slack/slack-original.svg` |
 | `gmail.svg` | Gmail | simple-icons | `package/icons/gmail.svg` |
@@ -486,7 +482,7 @@ Rebuild: download the packages below, unzip each into `<dir>/<source id>/`, run 
 | `shopify.svg` | Shopify | simple-icons | `package/icons/shopify.svg` |
 | `mailchimp.svg` | Mailchimp | simple-icons | `package/icons/mailchimp.svg` |
 | `supabase.svg` | Supabase | simple-icons | `package/icons/supabase.svg` |
-| `firebase.svg` | Firebase | simple-icons | `package/icons/firebase.svg` |
+| `firebase.svg` | Firebase | devicon | `package/icons/firebase/firebase-original.svg` |
 | `vercel.svg` | Vercel | simple-icons | `package/icons/vercel.svg` |
 | `netlify.svg` | Netlify | simple-icons | `package/icons/netlify.svg` |
 | `digitalocean.svg` | DigitalOcean | simple-icons | `package/icons/digitalocean.svg` |
@@ -495,6 +491,7 @@ Rebuild: download the packages below, unzip each into `<dir>/<source id>/`, run 
 
 ## Not included (no official file found)
 
+- Go, OpenSSL, Splunk, Zapier, gRPC, Dex, Cortex: left out on review: devicon's Go file is the Gopher mascot, not the Go logo; the others are wordmarks too small to read in a tile or names too close to ordinary words
 - OpenAI / ChatGPT / Codex: not in Simple Icons or devicon (removed at the owner's request); OpenAI's brand page has no direct file download
 - Microsoft Entra ID (the product icon itself): not in Azure Public Service Icons V25 (only Entra sub-features)
 - Kustomize: no official logo file in the CNCF artwork or kubernetes-sigs sources checked

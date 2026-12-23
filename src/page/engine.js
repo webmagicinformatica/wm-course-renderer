@@ -341,7 +341,10 @@
         // logo beside the label; stacked above it in narrow columns (4+ layers) that hold at most two boxes
         const lpx = Math.round(font * (L >= 4 ? 2.4 : 1.75));
         cols.forEach((c) => c.forEach((k) => nodes[k].classList.toggle("stack", L >= 4 && c.length <= 2)));
+        // stacked logos make boxes taller: give every box in a stacked diagram the same height so rows stay even
+        const evenUp = () => { if (!nodes.some((e) => e.classList.contains("stack") && e.querySelector(".lg"))) return; const mh = Math.max(...nodes.map((e) => e.offsetHeight)); nodes.forEach((e) => (e.style.minHeight = mh + "px")); };
         nodes.forEach((e) => { e.style.fontSize = font + "px"; e.style.maxWidth = maxW + "px"; const t = e.querySelector(".lg"); if (t) { t.style.width = t.style.height = lpx + "px"; t.style.padding = Math.round(lpx * 0.14) + "px"; } });
+        evenUp();
         const pos = [];
         cols.forEach((c, ci) => {
           // order by the mean position of predecessors to limit crossings
@@ -520,7 +523,8 @@
     bar.style.opacity = (0.9 * chromeOp).toFixed(3);
   };
 
-  const imgsReady = () => Promise.all([...document.images].map((im) => im.decode().catch(() => { im.closest(".lg")?.remove(); })));
+  // a logo that fails to load is a build bug (the files ship with the renderer): fail the render, never draw without it
+  const imgsReady = () => Promise.all([...document.images].map((im) => im.decode().catch(() => { throw new Error("a product logo failed to load"); })));
   window.READY = document.fonts.ready.then(imgsReady)
     .then(() => Promise.all(["400 20px Outfit", "500 20px Outfit", "600 20px Outfit", "700 20px Outfit", "400 20px Inter", "500 20px Inter", "600 20px Inter", "400 20px 'JetBrains Mono'"].map((f) => document.fonts.load(f))))
     .then(() => {

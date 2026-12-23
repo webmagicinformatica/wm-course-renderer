@@ -11,7 +11,7 @@ const fs = require("fs");
 const path = require("path");
 
 const DIR = path.join(__dirname, "..", "assets", "logos");
-const MARK = /\[icon:\s*([a-z0-9-]*)\s*\]/gi;
+const MARK = /\[icon:([^\]]*)\]/gi; // any [icon:…]; a key that is not in the manifest fails validate-jobs
 const CLOUDS = { aws: /\b(AWS|Amazon)\b/g, gcp: /\b(Google Cloud|GCP)\b/g, azure: /\b(Azure)\b/g };
 const SLUG_CLOUD = { aws: /(^|-)aws(-|$)|amazon/, gcp: /google-cloud|(^|-)gcp(-|$)/, azure: /azure/ };
 
@@ -30,8 +30,11 @@ function library() {
       if (a.startsWith("=")) { cs = true; a = a.slice(1); }
       const esc = a.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&").replace(/\s+/g, "\\s+");
       // "Microsoft Copilot" / "Microsoft 365 Copilot" are other products: a bare Copilot alias never matches after them
-      const guard = /^copilot\b/i.test(a) ? "(?<!Microsoft\\s)(?<!365\\s)(?<!Windows\\s)" : "";
-      aliases.push({ key: e.key, text: a, ctx, re: new RegExp(`${guard}(?<![\\w./@-])${esc}(?![\\w-]|[./]\\w)`, cs ? "g" : "gi") });
+      // a bare "Copilot" is GitHub's only when it isn't Microsoft's (Microsoft 365 / Windows / Azure / Security
+      // Copilot, Copilot Studio); a bare "Vault" is HashiCorp's, never "Key Vault"
+      const guard = /^copilot$/i.test(a) ? "(?<!(?:Microsoft|365|Windows|Azure|Security|Dynamics)\\s)" : /^vault$/i.test(a) ? "(?<!Key\\s)" : "";
+      const tail = /^copilot$/i.test(a) ? "(?!\\s+Studio)" : "";
+      aliases.push({ key: e.key, text: a, ctx, re: new RegExp(`${guard}(?<![\\w./@-])${esc}(?![\\w-]|[./]\\w)${tail}`, cs ? "g" : "gi") });
     }
   }
   aliases.sort((x, y) => y.text.length - x.text.length);
@@ -47,7 +50,7 @@ const stripMarks = (s) => String(s || "").replace(MARK, "").replace(/\s{2,}/g, "
 function marker(s) {
   MARK.lastIndex = 0;
   const m = MARK.exec(String(s || ""));
-  return m ? (m[1].toLowerCase() || "none") : null;
+  return m ? (m[1].trim().toLowerCase() || "none") : null;
 }
 
 // every product named in text, left to right, longest alias first, no overlaps
@@ -122,13 +125,14 @@ function explicitErrors(raw) {
   const errs = [];
   const bad = (k) => k && k !== "none" && !has(k);
   if (raw && raw.icon !== undefined && (typeof raw.icon !== "string" || bad(raw.icon.trim().toLowerCase()))) errs.push(`icon "${String(raw.icon).slice(0, 40)}" is not a key in assets/logos/index.json`);
+  if (typeof raw?.lesson_title === "string" && marker(raw.lesson_title)) errs.push(`lesson_title: use the job's "icon" field, not an [icon:] marker`);
   const scenes = Array.isArray(raw?.scene_plan?.scenes) ? raw.scene_plan.scenes : [];
   scenes.forEach((s, i) => {
     if (!s || typeof s !== "object") return;
     if (s.icon !== undefined && (typeof s.icon !== "string" || bad(s.icon.trim().toLowerCase()))) errs.push(`scene ${i + 1}: icon "${String(s.icon).slice(0, 40)}" is not a key in assets/logos/index.json`);
     const strs = [];
     (Array.isArray(s.items) ? s.items : []).forEach((x) => { if (typeof x === "string") strs.push(x); else if (x && typeof x === "object") strs.push(String(x.title ?? ""), ...(Array.isArray(x.points) ? x.points.map(String) : [])); });
-    for (const t of strs) { MARK.lastIndex = 0; let m; while ((m = MARK.exec(t))) { const k = (m[1] || "").toLowerCase(); if (!k) errs.push(`scene ${i + 1}: empty [icon:] marker`); else if (bad(k)) errs.push(`scene ${i + 1}: [icon:${k.slice(0, 40)}] is not a key in assets/logos/index.json`); } }
+    for (const t of strs) { MARK.lastIndex = 0; let m; while ((m = MARK.exec(t))) { const k = (m[1] || "").trim().toLowerCase(); if (!k) errs.push(`scene ${i + 1}: empty [icon:] marker`); else if (bad(k)) errs.push(`scene ${i + 1}: [icon:${k.slice(0, 40)}] is not a key in assets/logos/index.json`); } }
   });
   return [...new Set(errs)];
 }

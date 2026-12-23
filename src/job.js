@@ -51,7 +51,7 @@ function normalizeJob(raw, { pronounce } = {}) {
   const rules = pronounce ?? loadPronounce();
 
   const brandName = str(typeof raw.brand === "object" && raw.brand ? raw.brand.name : raw.brand, 60) || "WebMagic Informatica";
-  const lessonTitle = str(raw.lesson_title, 160) || str(script.title, 160) || "Lesson";
+  const lessonTitle = logos.stripMarks(str(raw.lesson_title, 160) || str(script.title, 160)) || "Lesson";
   // No video names a course (owner, 22 Dec 2026): one lesson's video plays in every course that lists it, and the
   // lesson page already shows the course. `course_title` stays accepted in job files but is never drawn, so the
   // title card has no course line and the closing line reads "See you in the next lesson".

@@ -54,7 +54,8 @@ def main(src_dir):
         head = re.search(r"<svg\b[^>]*>", svg).group(0)
         notes = []
         if "viewbox" not in head.lower():
-            w = re.search(r'\bwidth="([\d.]+)', head); h = re.search(r'\bheight="([\d.]+)', head)
+            w = re.search(r'\bwidth="([\d.]+)(px)?"', head); h = re.search(r'\bheight="([\d.]+)(px)?"', head)
+            if not (w and h): raise SystemExit(f"{key}: no viewBox and no numeric width/height")
             if w and h:
                 svg = svg.replace(head, head[:-1].rstrip("/") + f' viewBox="0 0 {w.group(1)} {h.group(1)}">' if not head.endswith("/>") else head, 1)
                 notes.append("viewBox added for scaling")
@@ -66,13 +67,16 @@ def main(src_dir):
         if sid == "simple-icons":
             slug = os.path.basename(p)[:-4]
             meta = si_data.get(slug, {})
-            hexs = meta.get("hex", "000000")
+            if not meta: raise SystemExit(f"no Simple Icons data for {slug}")
+            hexs = meta["hex"]
             if meta.get("guidelines"): entry["guidelines"] = meta["guidelines"]
             if meta.get("source"): entry["brand_source"] = meta["source"]
-            colour = hexs if lum(hexs) < 0.4 else "000000"
+            if key in spec.MONO: colour, why = "000000", "one-colour (black) version: the real logo has several colours"
+            elif lum(hexs) > 0.75: colour, why = "000000", "black: the brand colour is too light for the light tile"
+            else: colour, why = hexs, "brand colour from Simple Icons data"
             svg = re.sub(r"<svg\b", f'<svg fill="#{colour}"', svg, count=1)
             entry["colour"] = "#" + colour
-            notes.append("brand colour from Simple Icons data" if colour == hexs else "shown in black (brand colour too light for the tile)")
+            notes.append(why)
         if notes: entry["notes"] = notes
         for a in aliases:
             k = a.lstrip("=").lower()
@@ -95,8 +99,11 @@ def main(src_dir):
 
 def write_licenses(entries, misses):
     L = ["# Product logos: sources and terms", "",
-         "Every file in this folder is an official logo or icon copied from the source named below, unmodified apart from",
-         "scaling metadata (a missing `viewBox`) and, for Simple Icons marks, the brand's official colour as the fill.",
+         "Every file in this folder comes from the source named below: the vendors' own icon kits (AWS, Azure, Google Cloud),",
+         "the CNCF's official project artwork and, where no vendor kit file was found, Simple Icons (one-colour SVGs of",
+         "brand marks taken from each brand's own assets) and devicon (community-maintained SVGs of product logos).",
+         "Files are unmodified apart from scaling metadata (a missing `viewBox`) and, for Simple Icons marks, a fill:",
+         "the brand colour Simple Icons records, or black for marks whose real logo has several colours.",
          "No logo here was drawn, traced, recoloured into a new design or AI-generated (owner, 22 Dec 2026).",
          "Product names and logos are trademarks of their owners; they are shown only to identify the product a lesson teaches.", "",
          "Rebuild: download the packages below, unzip each into `<dir>/<source id>/`, run `python3 -I tools/logos/build.py <dir>`.", "",

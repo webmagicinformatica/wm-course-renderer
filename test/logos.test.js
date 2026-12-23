@@ -51,6 +51,9 @@ t("exact-case aliases: product names that are ordinary words", () => {
   assert.deepStrictEqual(keys("Cursor and Windsurf"), ["cursor", "windsurf"]);
   assert.deepStrictEqual(keys("Microsoft Copilot"), []);
   assert.deepStrictEqual(keys("Microsoft 365 Copilot"), []);
+  assert.deepStrictEqual(keys("Security Copilot and Copilot Studio"), []);
+  assert.deepStrictEqual(keys("Azure Key Vault or Key Vault", AWS), ["azure-key-vault"]);
+  assert.deepStrictEqual(keys("CIDR notation, Gatekeeper, v0 API"), []);
   assert.deepStrictEqual(keys("Copilot Chat in VS Code"), ["github-copilot", "vscode"]);
 });
 
@@ -137,9 +140,10 @@ t("validate-jobs: unknown explicit keys are errors; known ones and none pass", (
   const write = (o) => fs.writeFileSync(f, JSON.stringify(o));
   write(job([{ id: "b", template: "bullets", icon: "prometheus", items: ["[icon:docker] x", "[icon:none] y"] }], { icon: "none" }));
   assert.deepStrictEqual(validateJobFile(f).errors.filter((e) => /icon/.test(e)), []);
-  write(job([{ id: "b", template: "bullets", icon: "promethius", items: ["[icon:dockr] x"] }], { icon: "kubernets" }));
+  write(job([{ id: "b", template: "bullets", icon: "promethius", items: ["[icon:dockr] x", "[icon: Amazon S3] y", "[icon:aws_s3] z"] }], { icon: "kubernets" }));
   const errs = validateJobFile(f).errors.filter((e) => /icon/.test(e));
-  assert.strictEqual(errs.length, 3, errs.join("; "));
+  assert.strictEqual(errs.length, 5, errs.join("; "));
+  assert.strictEqual(L.stripMarks("[icon: Amazon S3] y"), "y");
   // normalizeJob stays forgiving: unknown keys become warnings and are ignored
   const j = normalizeJob(job([{ id: "b", template: "bullets", icon: "promethius", items: ["x"] }]));
   assert(j.warnings.some((w) => /unknown icon key/.test(w)));

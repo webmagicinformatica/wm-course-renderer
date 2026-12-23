@@ -40,14 +40,14 @@
    "name": "Simple Icons 16.41.0 (npm package simple-icons)",
    "url": "https://simpleicons.org/",
    "download": "https://registry.npmjs.org/simple-icons/-/simple-icons-16.41.0.tgz",
-   "terms": "The package is CC0-1.0; each mark is the official monochrome brand mark and remains its owner's trademark (see the brand's guidelines link in the manifest). Shown unmodified in the brand's official colour as listed by Simple Icons, or black.",
+   "terms": "The package is CC0-1.0. Each icon is the project's one-colour SVG of the brand's mark, taken from the brand's own assets (the manifest records the brand source and, where Simple Icons lists one, its guidelines); the mark remains its owner's trademark. Shown in the brand colour Simple Icons records, or in black for marks whose real logo has several colours.",
    "kind": "mark"
   },
   "devicon": {
    "name": "devicon 2.18.0 (npm package devicon), \"original\" colour versions",
    "url": "https://devicon.dev/",
    "download": "https://registry.npmjs.org/devicon/-/devicon-2.18.0.tgz",
-   "terms": "The package is MIT-licensed; each logo remains its owner's trademark. Used unmodified, to refer to the product only.",
+   "terms": "The package is MIT-licensed. Its 'original' files are community-maintained SVG versions of each product's full-colour logo; each logo remains its owner's trademark. Used unmodified, only to refer to the product, where no vendor kit file was found.",
    "kind": "icon"
   }
  },
@@ -3570,11 +3570,11 @@
    "source_file": "package/icons/googlegemini.svg",
    "kind": "mark",
    "brand_source": "https://gemini.google.com",
-   "colour": "#8E75B2",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "404eba6940a54e63"
+   "sha256": "d3a5b5fdbfbe08cd"
   },
   {
    "key": "kubernetes",
@@ -3697,7 +3697,6 @@
    "key": "envoy",
    "name": "Envoy",
    "aliases": [
-    "=Envoy",
     "Envoy Proxy"
    ],
    "file": "envoy.svg",
@@ -3789,7 +3788,8 @@
    "key": "harbor",
    "name": "Harbor",
    "aliases": [
-    "=Harbor"
+    "Harbor registry",
+    "Harbor container registry"
    ],
    "file": "harbor.svg",
    "source": "cncf",
@@ -3802,7 +3802,6 @@
    "key": "flux",
    "name": "Flux",
    "aliases": [
-    "=Flux",
     "Flux CD",
     "FluxCD"
    ],
@@ -3870,8 +3869,7 @@
    "name": "Open Policy Agent",
    "aliases": [
     "Open Policy Agent",
-    "OPA",
-    "Gatekeeper",
+    "=OPA",
     "OPA Gatekeeper"
    ],
    "file": "open-policy-agent.svg",
@@ -3934,32 +3932,6 @@
    "sha256": "035fafccdce875c0"
   },
   {
-   "key": "cortex",
-   "name": "Cortex",
-   "aliases": [
-    "=Cortex"
-   ],
-   "file": "cortex.svg",
-   "source": "cncf",
-   "source_url": "https://github.com/cncf/artwork",
-   "source_file": "artwork-main/projects/cortex/icon/color/cortex-icon-color.svg",
-   "kind": "icon",
-   "sha256": "50d2e99b22b9fb5a"
-  },
-  {
-   "key": "grpc",
-   "name": "gRPC",
-   "aliases": [
-    "gRPC"
-   ],
-   "file": "grpc.svg",
-   "source": "cncf",
-   "source_url": "https://github.com/cncf/artwork",
-   "source_file": "artwork-main/projects/grpc/icon/color/grpc-icon-color.svg",
-   "kind": "icon",
-   "sha256": "ff4b554dd6bf2919"
-  },
-  {
    "key": "cloudevents",
    "name": "CloudEvents",
    "aliases": [
@@ -4016,7 +3988,7 @@
    "key": "rook",
    "name": "Rook",
    "aliases": [
-    "=Rook"
+    "Rook Ceph"
    ],
    "file": "rook.svg",
    "source": "cncf",
@@ -4160,8 +4132,7 @@
    "key": "litmus",
    "name": "LitmusChaos",
    "aliases": [
-    "LitmusChaos",
-    "=Litmus"
+    "LitmusChaos"
    ],
    "file": "litmus.svg",
    "source": "cncf",
@@ -4201,7 +4172,7 @@
    "name": "Notary",
    "aliases": [
     "=Notary",
-    "Notation"
+    "Notary Project"
    ],
    "file": "notary.svg",
    "source": "cncf",
@@ -4371,19 +4342,6 @@
    "sha256": "f212d23107a433a3"
   },
   {
-   "key": "dex",
-   "name": "Dex",
-   "aliases": [
-    "=Dex"
-   ],
-   "file": "dex.svg",
-   "source": "cncf",
-   "source_url": "https://github.com/cncf/artwork",
-   "source_file": "artwork-main/projects/dex/icon/color/dex-icon-color.svg",
-   "kind": "icon",
-   "sha256": "40930bb3efc60675"
-  },
-  {
    "key": "operator-framework",
    "name": "Operator Framework",
    "aliases": [
@@ -4479,11 +4437,17 @@
     "Terraform Cloud"
    ],
    "file": "terraform.svg",
-   "source": "devicon",
-   "source_url": "https://devicon.dev/",
-   "source_file": "package/icons/terraform/terraform-original.svg",
-   "kind": "icon",
-   "sha256": "0be6427291ae47f0"
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/terraform.svg",
+   "kind": "mark",
+   "guidelines": "https://www.hashicorp.com/brand",
+   "brand_source": "https://www.hashicorp.com/brand",
+   "colour": "#844FBA",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "894a34063749ee52"
   },
   {
    "key": "vault",
@@ -4494,53 +4458,74 @@
     "HCP Vault"
    ],
    "file": "vault.svg",
-   "source": "devicon",
-   "source_url": "https://devicon.dev/",
-   "source_file": "package/icons/vault/vault-original.svg",
-   "kind": "icon",
-   "sha256": "7ba6a343ddad8558"
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/vault.svg",
+   "kind": "mark",
+   "guidelines": "https://www.hashicorp.com/brand",
+   "brand_source": "https://www.hashicorp.com/brand",
+   "colour": "#000000",
+   "notes": [
+    "black: the brand colour is too light for the light tile"
+   ],
+   "sha256": "e4770b50923b671a"
   },
   {
    "key": "consul",
    "name": "Consul",
    "aliases": [
-    "=Consul",
     "HashiCorp Consul"
    ],
    "file": "consul.svg",
-   "source": "devicon",
-   "source_url": "https://devicon.dev/",
-   "source_file": "package/icons/consul/consul-original.svg",
-   "kind": "icon",
-   "sha256": "5719703e2668ec60"
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/consul.svg",
+   "kind": "mark",
+   "guidelines": "https://www.hashicorp.com/brand",
+   "brand_source": "https://www.hashicorp.com/brand",
+   "colour": "#F24C53",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "3c008800f6c98fd8"
   },
   {
    "key": "packer",
    "name": "Packer",
    "aliases": [
-    "=Packer",
     "HashiCorp Packer"
    ],
    "file": "packer.svg",
-   "source": "devicon",
-   "source_url": "https://devicon.dev/",
-   "source_file": "package/icons/packer/packer-original.svg",
-   "kind": "icon",
-   "sha256": "d2aa34e5d5ff5162"
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/packer.svg",
+   "kind": "mark",
+   "guidelines": "https://www.hashicorp.com/brand",
+   "brand_source": "https://www.hashicorp.com/brand",
+   "colour": "#02A8EF",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "f785ec150ce60135"
   },
   {
    "key": "nomad",
    "name": "Nomad",
    "aliases": [
-    "=Nomad",
     "HashiCorp Nomad"
    ],
    "file": "nomad.svg",
-   "source": "devicon",
-   "source_url": "https://devicon.dev/",
-   "source_file": "package/icons/nomad/nomad-original.svg",
-   "kind": "icon",
-   "sha256": "10f6dcec57364b7e"
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/nomad.svg",
+   "kind": "mark",
+   "guidelines": "https://www.hashicorp.com/brand",
+   "brand_source": "https://www.hashicorp.com/brand",
+   "colour": "#00CA8E",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "88d7c57a880bd56f"
   },
   {
    "key": "vagrant",
@@ -4602,7 +4587,7 @@
    "aliases": [
     "GitHub Copilot",
     "=Copilot",
-    "Copilot Chat",
+    "GitHub Copilot Chat",
     "Copilot coding agent"
    ],
    "file": "github-copilot.svg",
@@ -4748,7 +4733,7 @@
    "brand_source": "https://www.chef.io",
    "colour": "#000000",
    "notes": [
-    "shown in black (brand colour too light for the tile)"
+    "one-colour (black) version: the real logo has several colours"
    ],
    "sha256": "a8c22a16128c0a87"
   },
@@ -4756,7 +4741,7 @@
    "key": "puppet",
    "name": "Puppet",
    "aliases": [
-    "=Puppet"
+    "Puppet Enterprise"
    ],
    "file": "puppet.svg",
    "source": "simple-icons",
@@ -4764,11 +4749,11 @@
    "source_file": "package/icons/puppet.svg",
    "kind": "mark",
    "brand_source": "https://puppet.com/company/press-room/",
-   "colour": "#000000",
+   "colour": "#FFAE1A",
    "notes": [
-    "shown in black (brand colour too light for the tile)"
+    "brand colour from Simple Icons data"
    ],
-   "sha256": "14ef152c6e0bd8b5"
+   "sha256": "b8402c2654509976"
   },
   {
    "key": "pulumi",
@@ -4777,17 +4762,11 @@
     "Pulumi"
    ],
    "file": "pulumi.svg",
-   "source": "simple-icons",
-   "source_url": "https://simpleicons.org/",
-   "source_file": "package/icons/pulumi.svg",
-   "kind": "mark",
-   "guidelines": "https://www.pulumi.com/brand/",
-   "brand_source": "https://www.pulumi.com",
-   "colour": "#8A3391",
-   "notes": [
-    "brand colour from Simple Icons data"
-   ],
-   "sha256": "8fc5e07f224c35f6"
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/pulumi/pulumi-original.svg",
+   "kind": "icon",
+   "sha256": "19f2e8918f9cec09"
   },
   {
    "key": "sonarqube",
@@ -4833,11 +4812,11 @@
    "kind": "mark",
    "guidelines": "https://www.aquasec.com/brand",
    "brand_source": "https://www.aquasec.com/brand",
-   "colour": "#1904DA",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "a3109e8c203b4b4c"
+   "sha256": "105cbec969d6871e"
   },
   {
    "key": "docker",
@@ -4846,8 +4825,7 @@
     "=Docker",
     "Docker Compose",
     "Docker Hub",
-    "Docker Desktop",
-    "Dockerfile"
+    "Docker Desktop"
    ],
    "file": "docker.svg",
    "source": "devicon",
@@ -4895,11 +4873,11 @@
    "kind": "mark",
    "guidelines": "https://www.cloudflare.com/trademark/",
    "brand_source": "https://www.cloudflare.com/logo/",
-   "colour": "#F38020",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "32876bda81542203"
+   "sha256": "1609d0c21caec800"
   },
   {
    "key": "linux",
@@ -5013,8 +4991,7 @@
    "key": "opensuse",
    "name": "openSUSE",
    "aliases": [
-    "openSUSE",
-    "SUSE"
+    "openSUSE"
    ],
    "file": "opensuse.svg",
    "source": "devicon",
@@ -5040,8 +5017,7 @@
    "key": "alpine-linux",
    "name": "Alpine Linux",
    "aliases": [
-    "Alpine Linux",
-    "=Alpine"
+    "Alpine Linux"
    ],
    "file": "alpine-linux.svg",
    "source": "simple-icons",
@@ -5126,16 +5102,11 @@
     "Neovim"
    ],
    "file": "neovim.svg",
-   "source": "simple-icons",
-   "source_url": "https://simpleicons.org/",
-   "source_file": "package/icons/neovim.svg",
-   "kind": "mark",
-   "brand_source": "https://neovim.io",
-   "colour": "#57A143",
-   "notes": [
-    "brand colour from Simple Icons data"
-   ],
-   "sha256": "01f016e1e393f67e"
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/neovim/neovim-original.svg",
+   "kind": "icon",
+   "sha256": "64ce80cdfde0a0e0"
   },
   {
    "key": "tmux",
@@ -5178,14 +5149,20 @@
    "name": "NGINX",
    "aliases": [
     "NGINX",
-    "Nginx"
+    "=Nginx"
    ],
    "file": "nginx.svg",
-   "source": "devicon",
-   "source_url": "https://devicon.dev/",
-   "source_file": "package/icons/nginx/nginx-original.svg",
-   "kind": "icon",
-   "sha256": "a28c7002fda6748b"
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/nginx.svg",
+   "kind": "mark",
+   "guidelines": "https://www.nginx.com/press/",
+   "brand_source": "https://www.nginx.com/press/",
+   "colour": "#009639",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "14e77ea88f50ee3e"
   },
   {
    "key": "apache-httpd",
@@ -5204,24 +5181,6 @@
    "sha256": "843d8cb7cf9a54eb"
   },
   {
-   "key": "openssl",
-   "name": "OpenSSL",
-   "aliases": [
-    "OpenSSL"
-   ],
-   "file": "openssl.svg",
-   "source": "simple-icons",
-   "source_url": "https://simpleicons.org/",
-   "source_file": "package/icons/openssl.svg",
-   "kind": "mark",
-   "brand_source": "https://www.openssl.org",
-   "colour": "#721412",
-   "notes": [
-    "brand colour from Simple Icons data"
-   ],
-   "sha256": "4bd5f948906dc482"
-  },
-  {
    "key": "lets-encrypt",
    "name": "Let's Encrypt",
    "aliases": [
@@ -5235,11 +5194,11 @@
    "kind": "mark",
    "guidelines": "https://letsencrypt.org/trademarks/",
    "brand_source": "https://letsencrypt.org/trademarks/",
-   "colour": "#003A70",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "3cb92caa79e5ab49"
+   "sha256": "dbd2689913deb2e7"
   },
   {
    "key": "wireshark",
@@ -5311,20 +5270,6 @@
    "source_file": "package/icons/nodejs/nodejs-original.svg",
    "kind": "icon",
    "sha256": "3218687c5ea24a4d"
-  },
-  {
-   "key": "go",
-   "name": "Go",
-   "aliases": [
-    "Golang",
-    "Go language"
-   ],
-   "file": "go.svg",
-   "source": "devicon",
-   "source_url": "https://devicon.dev/",
-   "source_file": "package/icons/go/go-original.svg",
-   "kind": "icon",
-   "sha256": "2d4558b96d3ec71d"
   },
   {
    "key": "java",
@@ -5506,17 +5451,11 @@
     "=Logstash"
    ],
    "file": "logstash.svg",
-   "source": "simple-icons",
-   "source_url": "https://simpleicons.org/",
-   "source_file": "package/icons/logstash.svg",
-   "kind": "mark",
-   "guidelines": "https://www.elastic.co/brand",
-   "brand_source": "https://www.elastic.co/brand",
-   "colour": "#005571",
-   "notes": [
-    "brand colour from Simple Icons data"
-   ],
-   "sha256": "82218857baf2dc33"
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/logstash/logstash-original.svg",
+   "kind": "icon",
+   "sha256": "01fe7b38a1a5c40c"
   },
   {
    "key": "datadog",
@@ -5536,24 +5475,6 @@
     "brand colour from Simple Icons data"
    ],
    "sha256": "92caaec8a2091cfb"
-  },
-  {
-   "key": "splunk",
-   "name": "Splunk",
-   "aliases": [
-    "=Splunk"
-   ],
-   "file": "splunk.svg",
-   "source": "simple-icons",
-   "source_url": "https://simpleicons.org/",
-   "source_file": "package/icons/splunk.svg",
-   "kind": "mark",
-   "brand_source": "https://www.splunk.com",
-   "colour": "#000000",
-   "notes": [
-    "brand colour from Simple Icons data"
-   ],
-   "sha256": "6b922bdaf69ba9ec"
   },
   {
    "key": "graphql",
@@ -5604,11 +5525,11 @@
    "source_file": "package/icons/swagger.svg",
    "kind": "mark",
    "brand_source": "https://swagger.io",
-   "colour": "#000000",
+   "colour": "#85EA2D",
    "notes": [
-    "shown in black (brand colour too light for the tile)"
+    "brand colour from Simple Icons data"
    ],
-   "sha256": "bb244376efb9e6e1"
+   "sha256": "5cf76cebebfa6cf0"
   },
   {
    "key": "openapi",
@@ -5637,16 +5558,11 @@
     "pytest"
    ],
    "file": "pytest.svg",
-   "source": "simple-icons",
-   "source_url": "https://simpleicons.org/",
-   "source_file": "package/icons/pytest.svg",
-   "kind": "mark",
-   "brand_source": "https://github.com/pytest-dev/design/blob/081f06cd2d6cd742e68f593560a2e8c1802feb7c/pytest_logo/pytest_logo.svg",
-   "colour": "#0A9EDC",
-   "notes": [
-    "brand colour from Simple Icons data"
-   ],
-   "sha256": "9673d431bd483e03"
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/pytest/pytest-original.svg",
+   "kind": "icon",
+   "sha256": "e3073e7f520866f9"
   },
   {
    "key": "selenium",
@@ -5784,7 +5700,6 @@
    "key": "v0",
    "name": "v0",
    "aliases": [
-    "v0",
     "v0.dev"
    ],
    "file": "v0.svg",
@@ -5825,17 +5740,11 @@
     "HuggingFace"
    ],
    "file": "hugging-face.svg",
-   "source": "simple-icons",
-   "source_url": "https://simpleicons.org/",
-   "source_file": "package/icons/huggingface.svg",
-   "kind": "mark",
-   "guidelines": "https://huggingface.co/brand",
-   "brand_source": "https://huggingface.co/brand",
-   "colour": "#000000",
-   "notes": [
-    "shown in black (brand colour too light for the tile)"
-   ],
-   "sha256": "0ae2dfb899f57c5f"
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/huggingface/huggingface-original.svg",
+   "kind": "icon",
+   "sha256": "3b54de1f78f35be6"
   },
   {
    "key": "langchain",
@@ -5850,11 +5759,11 @@
    "source_file": "package/icons/langchain.svg",
    "kind": "mark",
    "brand_source": "https://www.langchain.com/langchain",
-   "colour": "#000000",
+   "colour": "#7FC8FF",
    "notes": [
-    "shown in black (brand colour too light for the tile)"
+    "brand colour from Simple Icons data"
    ],
-   "sha256": "00e7842159d9fc6a"
+   "sha256": "3ab96dbbc1a0ea80"
   },
   {
    "key": "mistral-ai",
@@ -5869,11 +5778,11 @@
    "source_file": "package/icons/mistralai.svg",
    "kind": "mark",
    "brand_source": "https://chat.mistral.ai",
-   "colour": "#FA520F",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "5d6abe5c18446f79"
+   "sha256": "17beed4ebefb1ad8"
   },
   {
    "key": "deepseek",
@@ -5924,11 +5833,11 @@
    "kind": "mark",
    "guidelines": "https://qdrant.tech/brand-resources/",
    "brand_source": "https://qdrant.tech/img/brand-resources-logos/qdrant-brandmark-white.svg",
-   "colour": "#DC244C",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "50ce41c1354daec4"
+   "sha256": "602f6a24e0ee1750"
   },
   {
    "key": "vscode",
@@ -5991,16 +5900,11 @@
     "Colab"
    ],
    "file": "google-colab.svg",
-   "source": "simple-icons",
-   "source_url": "https://simpleicons.org/",
-   "source_file": "package/icons/googlecolab.svg",
-   "kind": "mark",
-   "brand_source": "https://colab.research.google.com",
-   "colour": "#000000",
-   "notes": [
-    "shown in black (brand colour too light for the tile)"
-   ],
-   "sha256": "3faafa5e16fdabcd"
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/googlecolab/googlecolab-original.svg",
+   "kind": "icon",
+   "sha256": "272a248ec138abf9"
   },
   {
    "key": "n8n",
@@ -6018,28 +5922,9 @@
    "brand_source": "https://guidelines.n8n.design/logo",
    "colour": "#000000",
    "notes": [
-    "shown in black (brand colour too light for the tile)"
+    "one-colour (black) version: the real logo has several colours"
    ],
    "sha256": "d51857cf27c40e2f"
-  },
-  {
-   "key": "zapier",
-   "name": "Zapier",
-   "aliases": [
-    "=Zapier"
-   ],
-   "file": "zapier.svg",
-   "source": "simple-icons",
-   "source_url": "https://simpleicons.org/",
-   "source_file": "package/icons/zapier.svg",
-   "kind": "mark",
-   "guidelines": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design",
-   "brand_source": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design",
-   "colour": "#FF4F00",
-   "notes": [
-    "brand colour from Simple Icons data"
-   ],
-   "sha256": "6831d26f31b07ffd"
   },
   {
    "key": "make",
@@ -6054,11 +5939,11 @@
    "kind": "mark",
    "guidelines": "https://www.make.com/en/press",
    "brand_source": "https://www.make.com/en/press",
-   "colour": "#6D00CC",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "454b57e9280a5218"
+   "sha256": "ca110e690ac2587d"
   },
   {
    "key": "slack",
@@ -6085,11 +5970,11 @@
    "source_file": "package/icons/gmail.svg",
    "kind": "mark",
    "brand_source": "https://fonts.gstatic.com/s/i/productlogos/gmail_2020q4/v8/192px.svg",
-   "colour": "#EA4335",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "21b263638deb7692"
+   "sha256": "f3413278e5952eea"
   },
   {
    "key": "google-sheets",
@@ -6103,11 +5988,11 @@
    "source_file": "package/icons/googlesheets.svg",
    "kind": "mark",
    "brand_source": "https://sheets.google.com",
-   "colour": "#34A853",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "2f15c51ea48cac50"
+   "sha256": "007f8c8ec219ff60"
   },
   {
    "key": "google-drive",
@@ -6121,11 +6006,11 @@
    "source_file": "package/icons/googledrive.svg",
    "kind": "mark",
    "brand_source": "https://developers.google.com/drive/web/branding",
-   "colour": "#4285F4",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "39d5cc5f524c7e8f"
+   "sha256": "eea3abefb1946a7e"
   },
   {
    "key": "google-docs",
@@ -6139,11 +6024,11 @@
    "source_file": "package/icons/googledocs.svg",
    "kind": "mark",
    "brand_source": "https://www.google.com/docs/about",
-   "colour": "#4285F4",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "0813258b7d837083"
+   "sha256": "8995bc0fbe7e3721"
   },
   {
    "key": "google-calendar",
@@ -6157,11 +6042,11 @@
    "source_file": "package/icons/googlecalendar.svg",
    "kind": "mark",
    "brand_source": "https://fonts.gstatic.com/s/i/productlogos/calendar_2020q4/v8/192px.svg",
-   "colour": "#4285F4",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "aaebe4378bc647bc"
+   "sha256": "432baaa8e4705aba"
   },
   {
    "key": "notion",
@@ -6195,7 +6080,7 @@
    "brand_source": "https://airtable.com/newsroom",
    "colour": "#000000",
    "notes": [
-    "shown in black (brand colour too light for the tile)"
+    "one-colour (black) version: the real logo has several colours"
    ],
    "sha256": "8efb9c36382e35a6"
   },
@@ -6249,11 +6134,11 @@
    "kind": "mark",
    "guidelines": "https://about.meta.com/brand/resources/whatsapp/whatsapp-brand",
    "brand_source": "https://about.meta.com/brand/resources/whatsapp/whatsapp-brand",
-   "colour": "#000000",
+   "colour": "#25D366",
    "notes": [
-    "shown in black (brand colour too light for the tile)"
+    "brand colour from Simple Icons data"
    ],
-   "sha256": "171d8b9301c742f0"
+   "sha256": "3e197e0e1f3e679e"
   },
   {
    "key": "trello",
@@ -6345,7 +6230,7 @@
    "brand_source": "https://mailchimp.com/about/brand-assets",
    "colour": "#000000",
    "notes": [
-    "shown in black (brand colour too light for the tile)"
+    "one-colour (black) version: the real logo has several colours"
    ],
    "sha256": "892a81502b00bec9"
   },
@@ -6363,7 +6248,7 @@
    "brand_source": "https://github.com/supabase/supabase/blob/4031a7549f5d46da7bc79c01d56be4177dc7c114/packages/common/assets/images/supabase-logo-wordmark--light.svg",
    "colour": "#000000",
    "notes": [
-    "shown in black (brand colour too light for the tile)"
+    "one-colour (black) version: the real logo has several colours"
    ],
    "sha256": "00d0d023f0ed562f"
   },
@@ -6374,17 +6259,11 @@
     "Firebase"
    ],
    "file": "firebase.svg",
-   "source": "simple-icons",
-   "source_url": "https://simpleicons.org/",
-   "source_file": "package/icons/firebase.svg",
-   "kind": "mark",
-   "guidelines": "https://firebase.google.com/brand-guidelines",
-   "brand_source": "https://firebase.google.com/brand-guidelines",
-   "colour": "#DD2C00",
-   "notes": [
-    "brand colour from Simple Icons data"
-   ],
-   "sha256": "abbf47a2efb54683"
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/firebase/firebase-original.svg",
+   "kind": "icon",
+   "sha256": "6069e97941830111"
   },
   {
    "key": "vercel",
@@ -6474,14 +6353,18 @@
    "source_file": "package/icons/pypi.svg",
    "kind": "mark",
    "brand_source": "https://pypi.org",
-   "colour": "#3775A9",
+   "colour": "#000000",
    "notes": [
-    "brand colour from Simple Icons data"
+    "one-colour (black) version: the real logo has several colours"
    ],
-   "sha256": "c88c92a1a64a362c"
+   "sha256": "3097402bb00914c1"
   }
  ],
  "misses": [
+  {
+   "product": "Go, OpenSSL, Splunk, Zapier, gRPC, Dex, Cortex",
+   "why": "left out on review: devicon's Go file is the Gopher mascot, not the Go logo; the others are wordmarks too small to read in a tile or names too close to ordinary words"
+  },
   {
    "product": "OpenAI / ChatGPT / Codex",
    "why": "not in Simple Icons or devicon (removed at the owner's request); OpenAI's brand page has no direct file download"
