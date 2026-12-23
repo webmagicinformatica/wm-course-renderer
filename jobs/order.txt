@@ -35,3 +35,4 @@ aws-certified-cloud-practitioner
 aws-solutions-architect-professional-exam-prep
 microsoft-azure-fundamentals
 microsoft-azure-architect-design
+microsoft-certified-azure-administrator-associate
