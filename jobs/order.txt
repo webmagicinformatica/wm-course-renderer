@@ -18,3 +18,4 @@ prometheus-certified-associate-pca-exam-prep
 ai-automation-with-n8n
 cloud-devops-interview-prep
 google-cloud-professional-cloud-devops-engineer-exam-prep
+lfcs-exam-prep
