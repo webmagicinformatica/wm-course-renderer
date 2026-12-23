@@ -84,6 +84,9 @@ jobs:
       - name: Daily pipeline unit tests
         run: node test/daily.test.js
 
+      - name: Product logo tests
+        run: node test/logos.test.js
+
   sample:
     if: github.event.action != 'edited'  # a description edit only needs no-internal-hosts
     runs-on: ubuntu-latest

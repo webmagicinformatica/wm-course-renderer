@@ -3,6 +3,7 @@
 // (warnings never contain lesson text, so they are safe to print in public CI logs).
 const fs = require("fs");
 const path = require("path");
+const logos = require("./logos");
 
 const TEMPLATES = ["title", "bullets", "diagram", "code", "compare", "quiz", "recap", "outro"];
 const MAX_LINES = 400;
@@ -50,7 +51,7 @@ function normalizeJob(raw, { pronounce } = {}) {
   const rules = pronounce ?? loadPronounce();
 
   const brandName = str(typeof raw.brand === "object" && raw.brand ? raw.brand.name : raw.brand, 60) || "WebMagic Informatica";
-  const lessonTitle = str(raw.lesson_title, 160) || str(script.title, 160) || "Lesson";
+  const lessonTitle = logos.stripMarks(str(raw.lesson_title, 160) || str(script.title, 160)) || "Lesson";
   // No video names a course (owner, 22 Dec 2026): one lesson's video plays in every course that lists it, and the
   // lesson page already shows the course. `course_title` stays accepted in job files but is never drawn, so the
   // title card has no course line and the closing line reads "See you in the next lesson".
@@ -112,6 +113,7 @@ function normalizeJob(raw, { pronounce } = {}) {
       language: str(s.language ?? s.lang, 30),
       answer: typeof s.answer === "number" || typeof s.answer === "string" ? s.answer : undefined,
       question: str(s.question, 400),
+      icon: iconKey(s.icon, warnings, `scene ${i + 1}`),
     });
   });
 
@@ -128,7 +130,19 @@ function normalizeJob(raw, { pronounce } = {}) {
   const lineIds = new Set(lines.map((l) => l.id));
   for (const s of scenes) for (const c of s.cues) if (c.line && !lineIds.has(c.line)) warnings.push(`a cue points at an unknown line; it fires at the scene start`);
 
-  return { lessonTitle, courseTitle, subtitle, brand: { name: brandName }, voice, lines, scenes, warnings: [...new Set(warnings)] };
+  const icon = iconKey(raw.icon, warnings, "job");
+  const cloud = [...logos.cloudContext(raw)];
+  const courseSlug = str(raw.course_slug, 100);
+  return { lessonTitle, courseTitle, subtitle, brand: { name: brandName }, voice, lines, scenes, icon, cloud, courseSlug, warnings: [...new Set(warnings)] };
+}
+
+// an explicit logo key ("icon"): a key from assets/logos/index.json, "none", or "" (automatic). Unknown keys are
+// dropped with a warning here; validate-jobs turns them into errors (src/logos.js explicitErrors).
+function iconKey(v, warnings, where) {
+  const k = str(v, 60).toLowerCase();
+  if (!k || k === "none" || logos.has(k)) return k;
+  warnings.push(`${where}: unknown icon key, ignored`);
+  return "";
 }
 
 function humanize(id) {

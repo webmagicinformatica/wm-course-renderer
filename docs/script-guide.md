@@ -125,6 +125,46 @@ shorter than about 8 seconds are folded into the previous chapter. No extra fiel
 Every word on screen must come from the lesson's own content. Screen text is a summary of the narration,
 never a transcript of it.
 
+### Product logos
+
+Videos show the **real logo** of every product the screen names (owner, 22 Dec 2026): official files only, in
+`assets/logos/` (sources and terms in `assets/logos/LICENSES.md`). Logos are never drawn: a product with no file
+gets no logo, never a placeholder. **Usually you do nothing beyond naming products exactly.**
+
+Where logos appear, automatically:
+
+| Where | Which logo |
+|---|---|
+| Opening title card (and a `title` scene) | The only product the lesson title names; if it names several, the one the course is about (its slug), else none |
+| `bullets` item | The product the item **starts with** (`"**CloudTrail**: who called which API"`), or a product that is exactly a **bold** phrase (`"Runs on **Linux** runners"`). A passing mention gets none |
+| `diagram` box | The first product its label names (`"GitHub Actions -> Amazon ECR: push"`: both boxes get logos) |
+| `compare` column heading | The first product the heading names |
+| `quiz`, `code`, `recap`, `outro` | Never (a logo could give a quiz answer away) |
+
+Matching rules (`src/logos.js`): the product's name or a listed alias (`assets/logos/index.json`), whole words,
+case-insensitive, the longest name wins ("Google Kubernetes Engine" beats "Kubernetes"), no fuzzy guesses.
+Names that are also ordinary words match only with their capital letters (`Vault`, `Cursor`, `Helm`, `Lambda`,
+`Copilot`, `Cloud Storage`…). Short or shared names count only in a lesson about that cloud: `IAM`, `KMS`,
+`EKS`, `Lambda` in AWS lessons; `Cloud Run`, `GCS`, `Pub/Sub` in Google Cloud lessons; `AKS`, `VNet`, `Key Vault`
+in Azure lessons. The cloud comes from the course slug, else the lesson title, else the cloud the narration
+names most.
+
+So write the product's **real name** in items and labels: "Amazon S3", "Cloud Run", "GitHub Actions",
+"Argo CD", "HashiCorp Vault", not "the bucket service" or "S-3".
+
+Explicit fields, when automatic matching is wrong or not enough:
+
+- `"icon": "<key>"` on a scene: the logo on that scene's title card (`title` template) or beside its heading.
+  `"icon": "none"` turns automatic logos off for the whole scene.
+- `"icon": "<key>"` at the top of the job: the logo on the opening title card (`"none"`: no logo there).
+- `[icon:<key>]` inside an item: that bullet, box or compare heading gets this logo (`"Registry [icon:gcp-artifact-registry]"`,
+  `"[icon:kubernetes] Cluster"`); `[icon:none]` stops one. The marker is never shown.
+
+Keys are the `key` values in `assets/logos/index.json` (for example `aws-s3`, `gcp-cloud-run`, `azure-key-vault`,
+`kubernetes`, `prometheus`, `argo`, `vault`, `terraform`, `github-actions`, `github-copilot`, `n8n`, `claude`).
+An unknown key fails `validate-jobs`. Products with no official file (OpenAI/ChatGPT, Entra ID, Kustomize,
+systemd and others) are listed under `misses` in the manifest: they simply get no logo.
+
 #### `title`
 
 The opening card: brand, `course_title`, the scene `title` (defaults to the lesson title), a rule and the

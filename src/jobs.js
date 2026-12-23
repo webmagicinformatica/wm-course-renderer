@@ -67,6 +67,8 @@ function validateJobFile(file, { raw, pronounce } = {}) {
     }
   }
 
+  errors.push(...require("./logos").explicitErrors(raw));
+
   let job;
   try {
     job = normalizeJob(raw, { pronounce: pronounce || loadPronounce() });
