@@ -22,3 +22,4 @@ lfcs-exam-prep
 capa-argo-exam-prep
 hashicorp-vault-associate-exam-prep
 generative-ai-on-aws-bedrock
+working-with-customers-fde-playbook
