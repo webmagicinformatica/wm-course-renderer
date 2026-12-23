@@ -36,10 +36,19 @@ jobs:
     outputs:
       files: ${{ steps.plan.outputs.files }}
       count: ${{ steps.plan.outputs.count }}
+      sha: ${{ steps.sha.outputs.sha }}
     steps:
+      # Check out the branch tip at the time this run STARTS, not the commit it was
+      # dispatched from: a run that waited in the `daily` queue must see the
+      # state/published.json the previous run pushed, or it renders the same jobs again.
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           persist-credentials: false
+
+      - name: Commit this run uses
+        id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
         with:
@@ -86,6 +95,7 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
+          ref: ${{ needs.plan.outputs.sha }}
           persist-credentials: false
 
       - name: System packages (ffmpeg, espeak-ng)
