@@ -16,3 +16,5 @@ aws-certified-security-specialty-exam-prep
 github-administration-gh-100-exam-prep
 prometheus-certified-associate-pca-exam-prep
 ai-automation-with-n8n
+cloud-devops-interview-prep
+google-cloud-professional-cloud-devops-engineer-exam-prep
