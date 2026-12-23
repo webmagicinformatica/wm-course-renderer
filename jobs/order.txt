@@ -30,3 +30,4 @@ aws-certified-developer-associate
 google-cloud-generative-ai-leader-exam-prep
 aws-certified-sysops-administrator
 azure-ai-apps-and-agents-developer-ai-103-exam-prep
+aws-certified-solutions-architect-associate
