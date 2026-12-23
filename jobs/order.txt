@@ -36,3 +36,4 @@ aws-solutions-architect-professional-exam-prep
 microsoft-azure-fundamentals
 microsoft-azure-architect-design
 microsoft-certified-azure-administrator-associate
+aws-devops-engineer-professional-exam-prep
