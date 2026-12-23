@@ -28,3 +28,4 @@ llmops-running-ai-in-production
 aws-generative-ai-developer-professional-exam-prep
 aws-certified-developer-associate
 google-cloud-generative-ai-leader-exam-prep
+aws-certified-sysops-administrator
