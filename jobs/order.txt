@@ -24,3 +24,4 @@ hashicorp-vault-associate-exam-prep
 generative-ai-on-aws-bedrock
 working-with-customers-fde-playbook
 azure-ai-fundamentals-ai-901-exam-prep
+llmops-running-ai-in-production
