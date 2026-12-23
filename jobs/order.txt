@@ -15,3 +15,4 @@ ai-coding-assistants-for-engineers
 aws-certified-security-specialty-exam-prep
 github-administration-gh-100-exam-prep
 prometheus-certified-associate-pca-exam-prep
+ai-automation-with-n8n
