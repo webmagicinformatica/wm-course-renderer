@@ -40,3 +40,4 @@ aws-devops-engineer-professional-exam-prep
 designing-and-implementing-microsoft-devops-solutions
 cks-exam-prep
 kubernetes-for-beginners
+ckad-exam-prep
