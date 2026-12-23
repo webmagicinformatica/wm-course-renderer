@@ -21,3 +21,4 @@ google-cloud-professional-cloud-devops-engineer-exam-prep
 lfcs-exam-prep
 capa-argo-exam-prep
 hashicorp-vault-associate-exam-prep
+generative-ai-on-aws-bedrock
