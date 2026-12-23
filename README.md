@@ -139,6 +139,23 @@ Unknown template → `bullets`. A `bullets` scene with no items shows its title 
 If the plan does not start with a `title` scene, a 3.2 s lesson title card is added before the first line;
 if it does not end with an `outro`, a 3.2 s brand card is added after the last line.
 
+### Product logos
+
+Lesson videos show the real logo of every product the screen names (owner, 22 Dec 2026: real logos only, never
+drawn). The library is `assets/logos/`: 437 official files (AWS and Azure architecture icons, Google Cloud icons,
+the CNCF artwork repository, Simple Icons and devicon), each listed in `assets/logos/index.json` with its display
+name, aliases, source URL and source file, and its terms in `assets/logos/LICENSES.md`. `tools/logos/spec.py` is
+the source list and `tools/logos/build.py` rebuilds the folder from the downloaded packages (files are copied
+unmodified; only a missing `viewBox` is added and Simple Icons marks get their official brand colour).
+
+Matching (`src/logos.js`): product names and aliases as whole words, case-insensitive (exact case for names
+that are ordinary words), longest first, cloud-scoped aliases (`IAM`, `Cloud Run`, `AKS`) only in that cloud's
+lessons, no fuzzy guesses. Logos appear on the title card (the lesson's product), on bullets that start with or
+bold a product, on diagram boxes and on compare headings; never on quiz, code or recap scenes. Writers can set
+`"icon": "<key>"` on a scene or the job, or `[icon:<key>]` in an item (`"none"` turns a logo off); unknown keys
+fail `validate-jobs`. Each logo sits on a light rounded tile so any vendor colours read on the dark scenes, sized
+consistently and never stretched. Full rules for writers: [`docs/script-guide.md`](docs/script-guide.md#product-logos).
+
 ### Cue rules
 
 A cue is `{ "line": "<line id>", "keyword": "<word>", "action": "show" | "highlight" | "answer", "item"?: <index> }`.

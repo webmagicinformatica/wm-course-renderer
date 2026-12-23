@@ -21,6 +21,10 @@ function preparePage(dir, data) {
     const pkg = path.dirname(require.resolve(`@fontsource/${fam}/package.json`));
     for (const w of weights) fs.copyFileSync(path.join(pkg, "files", `${fam}-latin-${w}-normal.woff2`), path.join(dir, "fonts", `${fam}-latin-${w}-normal.woff2`));
   }
+  // product logos used by this lesson (assets/logos/, official files only)
+  const logoFiles = Object.values(data.logos || {});
+  if (logoFiles.length) fs.mkdirSync(path.join(dir, "logos"), { recursive: true });
+  for (const rel of logoFiles) fs.copyFileSync(path.join(__dirname, "..", "assets", rel), path.join(dir, rel));
   fs.writeFileSync(path.join(dir, "data.js"), "window.DATA = " + JSON.stringify(data) + ";\n");
   return "file://" + path.join(dir, "index.html");
 }

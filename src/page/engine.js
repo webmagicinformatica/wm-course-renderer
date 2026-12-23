@@ -43,6 +43,10 @@
     return `<div class="lock">${cloud(w)}<span class="nm">${name}</span></div>`;
   }
 
+  // product logo: an official file from assets/logos (copied next to the page) on a light tile, never stretched
+  const LOGOS = D.logos || {};
+  const logoTile = (key, px, cls = "") => (key && LOGOS[key] ? `<span class="lg ${cls}" style="width:${px}px;height:${px}px;padding:${Math.round(px * 0.14)}px"><img src="${esc(LOGOS[key])}" alt=""></span>` : "");
+
   // focus: which unit leads at time t (reveals and highlight cues); others dim
   function focusAt(sc, t) {
     let cur = -1, prev = -1, tf = -1e9;
@@ -56,9 +60,9 @@
     return dim;
   }
 
-  function heading(root, text) {
-    const hd = h("div", "head");
-    const h1 = h("h1", "h", rich(text));
+  function heading(root, text, logoKey) {
+    const hd = h("div", "head" + (logoKey && LOGOS[logoKey] ? " withlogo" : ""));
+    const h1 = h("h1", "h", logoTile(logoKey, 92, "hl0") + `<span>${rich(text)}</span>`);
     const rule = h("div", "rule");
     hd.append(h1, rule);
     root.append(hd);
@@ -77,7 +81,9 @@
     const tt = h("div", "tt", rich(title));
     const rule = h("div", "rule");
     const subEl = h("div", "sub", rich(sub || ""));
-    card.append(lock, kick, tt, rule, subEl);
+    const lkey = isIntro ? D.introLogo : sc.logo;
+    const lg = lkey && LOGOS[lkey] ? h("div", "tlogo", logoTile(lkey, 148)) : null;
+    card.append(lock, kick, ...(lg ? [lg] : []), tt, rule, subEl);
     root.append(card);
     if (!D.courseTitle) kick.style.display = "none";
     if (!sub) subEl.style.display = "none";
@@ -86,6 +92,7 @@
       draw(t, t0) {
         st(lock, ent(t, t0 + 0.1, { dy: 14 }));
         st(kick, ent(t, t0 + 0.35));
+        if (lg) st(lg, ent(t, t0 + 0.4, { dy: 20, s0: 0.94, d: 0.8 }));
         st(tt, ent(t, t0 + 0.55, { dy: 34, d: 0.9 }));
         rule.style.transform = `scaleX(${P(t, t0 + 1.0, 0.8, E.inOut).toFixed(3)})`;
         st(subEl, ent(t, t0 + 1.25));
@@ -119,14 +126,15 @@
       root.append(box);
       return { fit() { fit(h1, 420, 44); }, draw(t, t0) { st(h1, ent(t, t0 + 0.1, { dy: 30 })); rule.style.transform = `scaleX(${P(t, t0 + 0.5, 0.8, E.inOut).toFixed(3)})`; } };
     }
-    const hd = sc.title ? heading(root, sc.title) : null;
+    const hd = sc.title ? heading(root, sc.title, sc.headLogo) : null;
     const n = sc.units.length;
     const list = h("div", "list" + (n > 6 ? " two" : ""));
     if (!hd) list.style.top = "160px";
-    const rows = sc.units.map((u) => {
-      const li = h("div", "li");
+    const rows = sc.units.map((u, i) => {
+      const lk = (sc.unitLogos || [])[i];
+      const li = h("div", "li" + (lk && LOGOS[lk] ? " haslogo" : ""));
       const fx = h("i", "fx");
-      const mk = h("i", "mk");
+      const mk = lk && LOGOS[lk] ? h("span", "lgw", logoTile(lk, n > 6 ? 56 : 66)) : h("i", "mk");
       const tx = h("div", "tx", rich(u.text));
       li.append(fx, mk, tx);
       list.append(li);
@@ -155,7 +163,7 @@
   };
 
   T.recap = (root, sc) => {
-    const hd = heading(root, sc.title || "Quick recap");
+    const hd = heading(root, sc.title || "Quick recap", sc.headLogo);
     const box = h("div", "recap");
     const rows = sc.units.slice(0, 6).map((u, i) => {
       const r = h("div", "rc", `<div class="n">${i + 1}</div><div class="tx">${rich(u.text)}</div>`);
@@ -185,12 +193,12 @@
   };
 
   T.compare = (root, sc) => {
-    const hd = sc.title ? heading(root, sc.title) : null;
+    const hd = sc.title ? heading(root, sc.title, sc.headLogo) : null;
     const wrap = h("div", "cmpw");
     root.append(wrap);
     const cols = sc.columns.map((c, side) => {
       const p = h("div", "cmp card " + (side ? "r" : "l"));
-      const ch = h("div", "ch", rich(c.title || (side ? "After" : "Before")));
+      const ch = h("div", "ch", logoTile(c.logo, 64) + `<span>${rich(c.title || (side ? "After" : "Before"))}</span>`);
       const rows = h("div", "rows");
       const rs = c.points.map((pt) => { const r = h("div", "row", `<i></i><span>${rich(pt)}</span>`); if (!pt) r.style.visibility = "hidden"; rows.append(r); return r; });
       p.append(ch, rows);
@@ -245,7 +253,7 @@
   }
 
   T.code = (root, sc) => {
-    const hd = sc.title ? heading(root, sc.title) : null;
+    const hd = sc.title ? heading(root, sc.title, sc.headLogo) : null;
     const notes = (sc.items || []).filter((x) => typeof x === "string").slice(0, 4);
     const box = h("div", "code card");
     box.style.right = notes.length ? "660px" : "140px";
@@ -299,13 +307,17 @@
   };
 
   T.diagram = (root, sc) => {
-    const hd = sc.title ? heading(root, sc.title) : null;
+    const hd = sc.title ? heading(root, sc.title, sc.headLogo) : null;
     const g = sc.graph;
     const area = h("div", "dgm");
     if (!hd) area.style.top = "170px";
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     area.append(svg);
-    const nodes = g.nodes.map((n) => { const e = h("div", "node", `<span>${rich(n.label)}</span><i class="fx"></i>`); area.append(e); return e; });
+    const nodes = g.nodes.map((n) => {
+      const withLogo = n.logo && LOGOS[n.logo];
+      const e = h("div", "node" + (withLogo ? " haslogo" : ""), (withLogo ? logoTile(n.logo, 72, "nl") : "") + `<span>${rich(n.label)}</span><i class="fx"></i>`);
+      area.append(e); return e;
+    });
     root.append(area);
     let edges = [];
     return {
@@ -326,7 +338,10 @@
         const colW = W / L;
         const font = L >= 6 ? 26 : L >= 5 ? 30 : L >= 4 ? 34 : 38;
         const maxW = Math.min(380, colW - (L > 1 ? 90 : 0));
-        nodes.forEach((e) => { e.style.fontSize = font + "px"; e.style.maxWidth = maxW + "px"; });
+        // logo beside the label; stacked above it in narrow columns (4+ layers) that hold at most two boxes
+        const lpx = Math.round(font * (L >= 4 ? 2.4 : 1.75));
+        cols.forEach((c) => c.forEach((k) => nodes[k].classList.toggle("stack", L >= 4 && c.length <= 2)));
+        nodes.forEach((e) => { e.style.fontSize = font + "px"; e.style.maxWidth = maxW + "px"; const t = e.querySelector(".lg"); if (t) { t.style.width = t.style.height = lpx + "px"; t.style.padding = Math.round(lpx * 0.14) + "px"; } });
         const pos = [];
         cols.forEach((c, ci) => {
           // order by the mean position of predecessors to limit crossings
@@ -505,7 +520,8 @@
     bar.style.opacity = (0.9 * chromeOp).toFixed(3);
   };
 
-  window.READY = document.fonts.ready
+  const imgsReady = () => Promise.all([...document.images].map((im) => im.decode().catch(() => { im.closest(".lg")?.remove(); })));
+  window.READY = document.fonts.ready.then(imgsReady)
     .then(() => Promise.all(["400 20px Outfit", "500 20px Outfit", "600 20px Outfit", "700 20px Outfit", "400 20px Inter", "500 20px Inter", "600 20px Inter", "400 20px 'JetBrains Mono'"].map((f) => document.fonts.load(f))))
     .then(() => {
       for (const b of [...built, intro, outro]) { b.root.style.visibility = "hidden"; b.api.fit?.(); }

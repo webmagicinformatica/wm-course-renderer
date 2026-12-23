@@ -1,0 +1,6514 @@
+{
+ "_about": "Real product logos for lesson videos. Built by tools/logos/build.py from official sources; never drawn. See LICENSES.md.",
+ "sources": {
+  "aws": {
+   "name": "AWS Architecture Icons (Icon-package_07312026)",
+   "url": "https://aws.amazon.com/architecture/icons/",
+   "download": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip",
+   "terms": "AWS provides these icons for customers and partners to use in architecture diagrams and technical/training content. Use unmodified (scaling only); follow the AWS Trademark Guidelines (https://aws.amazon.com/trademark-guidelines/).",
+   "kind": "icon"
+  },
+  "azure": {
+   "name": "Azure Public Service Icons V25",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "download": "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip",
+   "terms": "Microsoft permits these icons in architecture diagrams, training and documentation. Do not crop, flip, rotate, distort or change the icons (Microsoft Terms of Use and icon FAQ in the zip).",
+   "kind": "icon"
+  },
+  "gcp": {
+   "name": "Google Cloud official icons (core-products-icons.zip)",
+   "url": "https://cloud.google.com/icons",
+   "download": "https://services.google.com/fh/files/misc/core-products-icons.zip",
+   "terms": "Google Cloud publishes these icons for architecture diagrams and content about Google Cloud. Use unmodified; follow Google's brand guidelines (https://about.google/brand-resource-center/).",
+   "kind": "icon"
+  },
+  "gcp-legacy": {
+   "name": "Google Cloud official icons (google-cloud-legacy-icons.zip, product icons)",
+   "url": "https://cloud.google.com/icons",
+   "download": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+   "terms": "Google Cloud publishes these icons for architecture diagrams and content about Google Cloud. Use unmodified; follow Google's brand guidelines (https://about.google/brand-resource-center/).",
+   "kind": "icon"
+  },
+  "cncf": {
+   "name": "CNCF artwork repository (projects/<name>/icon/color)",
+   "url": "https://github.com/cncf/artwork",
+   "download": "https://codeload.github.com/cncf/artwork/zip/refs/heads/main",
+   "terms": "Official project logos published by the CNCF for use when referring to the projects. Use unmodified; follow the Linux Foundation trademark usage guidelines (https://www.linuxfoundation.org/legal/trademark-usage).",
+   "kind": "icon"
+  },
+  "simple-icons": {
+   "name": "Simple Icons 16.41.0 (npm package simple-icons)",
+   "url": "https://simpleicons.org/",
+   "download": "https://registry.npmjs.org/simple-icons/-/simple-icons-16.41.0.tgz",
+   "terms": "The package is CC0-1.0; each mark is the official monochrome brand mark and remains its owner's trademark (see the brand's guidelines link in the manifest). Shown unmodified in the brand's official colour as listed by Simple Icons, or black.",
+   "kind": "mark"
+  },
+  "devicon": {
+   "name": "devicon 2.18.0 (npm package devicon), \"original\" colour versions",
+   "url": "https://devicon.dev/",
+   "download": "https://registry.npmjs.org/devicon/-/devicon-2.18.0.tgz",
+   "terms": "The package is MIT-licensed; each logo remains its owner's trademark. Used unmodified, to refer to the product only.",
+   "kind": "icon"
+  }
+ },
+ "logos": [
+  {
+   "key": "aws",
+   "name": "AWS",
+   "aliases": [
+    "AWS",
+    "Amazon Web Services"
+   ],
+   "file": "aws.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Group-Icons_07312026/AWS-Cloud-logo_32.svg",
+   "kind": "icon",
+   "sha256": "63d73df1aac59dab"
+  },
+  {
+   "key": "aws-ec2",
+   "name": "Amazon EC2",
+   "aliases": [
+    "Amazon EC2",
+    "EC2",
+    "aws:Elastic Compute Cloud",
+    "Amazon Elastic Compute Cloud"
+   ],
+   "file": "aws-ec2.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_Amazon-EC2_64.svg",
+   "kind": "icon",
+   "sha256": "5a7a0cef7a9f44cc"
+  },
+  {
+   "key": "aws-ec2-auto-scaling",
+   "name": "Amazon EC2 Auto Scaling",
+   "aliases": [
+    "EC2 Auto Scaling",
+    "Amazon EC2 Auto Scaling"
+   ],
+   "file": "aws-ec2-auto-scaling.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_Amazon-EC2-Auto-Scaling_64.svg",
+   "kind": "icon",
+   "sha256": "5b29692d2607450f"
+  },
+  {
+   "key": "aws-s3",
+   "name": "Amazon S3",
+   "aliases": [
+    "Amazon S3",
+    "S3",
+    "aws:Simple Storage Service",
+    "Amazon Simple Storage Service"
+   ],
+   "file": "aws-s3.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service_64.svg",
+   "kind": "icon",
+   "sha256": "b92c5101cc6565dd"
+  },
+  {
+   "key": "aws-s3-glacier",
+   "name": "Amazon S3 Glacier",
+   "aliases": [
+    "S3 Glacier",
+    "Amazon S3 Glacier",
+    "aws:=Glacier"
+   ],
+   "file": "aws-s3-glacier.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service-Glacier_64.svg",
+   "kind": "icon",
+   "sha256": "a615700db9c435c8"
+  },
+  {
+   "key": "aws-lambda",
+   "name": "AWS Lambda",
+   "aliases": [
+    "AWS Lambda",
+    "Amazon Lambda",
+    "aws:=Lambda"
+   ],
+   "file": "aws-lambda.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Lambda_64.svg",
+   "kind": "icon",
+   "sha256": "5818c80cd8e7d088"
+  },
+  {
+   "key": "aws-iam",
+   "name": "AWS IAM",
+   "aliases": [
+    "AWS IAM",
+    "aws:IAM",
+    "aws:Identity and Access Management",
+    "AWS Identity and Access Management"
+   ],
+   "file": "aws-iam.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Identity-and-Access-Management_64.svg",
+   "kind": "icon",
+   "sha256": "3135793557c065d0"
+  },
+  {
+   "key": "aws-iam-identity-center",
+   "name": "AWS IAM Identity Center",
+   "aliases": [
+    "IAM Identity Center",
+    "AWS IAM Identity Center",
+    "AWS SSO"
+   ],
+   "file": "aws-iam-identity-center.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-IAM-Identity-Center_64.svg",
+   "kind": "icon",
+   "sha256": "e16287218dc717fc"
+  },
+  {
+   "key": "aws-kms",
+   "name": "AWS KMS",
+   "aliases": [
+    "AWS KMS",
+    "aws:KMS",
+    "aws:Key Management Service",
+    "AWS Key Management Service"
+   ],
+   "file": "aws-kms.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Key-Management-Service_64.svg",
+   "kind": "icon",
+   "sha256": "5b3ed298ae380707"
+  },
+  {
+   "key": "aws-cloudtrail",
+   "name": "AWS CloudTrail",
+   "aliases": [
+    "aws:CloudTrail",
+    "AWS CloudTrail"
+   ],
+   "file": "aws-cloudtrail.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-CloudTrail_64.svg",
+   "kind": "icon",
+   "sha256": "3c033073892a1a8d"
+  },
+  {
+   "key": "aws-cloudwatch",
+   "name": "Amazon CloudWatch",
+   "aliases": [
+    "aws:CloudWatch",
+    "Amazon CloudWatch",
+    "aws:CloudWatch Logs"
+   ],
+   "file": "aws-cloudwatch.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_Amazon-CloudWatch_64.svg",
+   "kind": "icon",
+   "sha256": "a84b5b88172ab391"
+  },
+  {
+   "key": "aws-config",
+   "name": "AWS Config",
+   "aliases": [
+    "AWS Config"
+   ],
+   "file": "aws-config.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Config_64.svg",
+   "kind": "icon",
+   "sha256": "6e6ee0b691d7ef2f"
+  },
+  {
+   "key": "aws-guardduty",
+   "name": "Amazon GuardDuty",
+   "aliases": [
+    "aws:GuardDuty",
+    "Amazon GuardDuty"
+   ],
+   "file": "aws-guardduty.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-GuardDuty_64.svg",
+   "kind": "icon",
+   "sha256": "f336f781d32fb90f"
+  },
+  {
+   "key": "aws-security-hub",
+   "name": "AWS Security Hub",
+   "aliases": [
+    "aws:Security Hub",
+    "AWS Security Hub"
+   ],
+   "file": "aws-security-hub.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Security-Hub_64.svg",
+   "kind": "icon",
+   "sha256": "859a10c10cbcf52e"
+  },
+  {
+   "key": "aws-macie",
+   "name": "Amazon Macie",
+   "aliases": [
+    "=Macie",
+    "Amazon Macie"
+   ],
+   "file": "aws-macie.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Macie_64.svg",
+   "kind": "icon",
+   "sha256": "b035c742e944ccf9"
+  },
+  {
+   "key": "aws-inspector",
+   "name": "Amazon Inspector",
+   "aliases": [
+    "Amazon Inspector",
+    "AWS Inspector",
+    "aws:=Inspector"
+   ],
+   "file": "aws-inspector.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Inspector_64.svg",
+   "kind": "icon",
+   "sha256": "c437d91e4883323b"
+  },
+  {
+   "key": "aws-waf",
+   "name": "AWS WAF",
+   "aliases": [
+    "AWS WAF"
+   ],
+   "file": "aws-waf.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-WAF_64.svg",
+   "kind": "icon",
+   "sha256": "3bfa7a5af38e5503"
+  },
+  {
+   "key": "aws-shield",
+   "name": "AWS Shield",
+   "aliases": [
+    "AWS Shield",
+    "aws:Shield Advanced",
+    "AWS Shield Advanced"
+   ],
+   "file": "aws-shield.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Shield_64.svg",
+   "kind": "icon",
+   "sha256": "52941bc7cf0c5ec7"
+  },
+  {
+   "key": "aws-secrets-manager",
+   "name": "AWS Secrets Manager",
+   "aliases": [
+    "aws:Secrets Manager",
+    "AWS Secrets Manager"
+   ],
+   "file": "aws-secrets-manager.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Secrets-Manager_64.svg",
+   "kind": "icon",
+   "sha256": "c3941b75fe0ad118"
+  },
+  {
+   "key": "aws-detective",
+   "name": "Amazon Detective",
+   "aliases": [
+    "Amazon Detective"
+   ],
+   "file": "aws-detective.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Detective_64.svg",
+   "kind": "icon",
+   "sha256": "a60df13afa2aee01"
+  },
+  {
+   "key": "aws-organizations",
+   "name": "AWS Organizations",
+   "aliases": [
+    "AWS Organizations"
+   ],
+   "file": "aws-organizations.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Organizations_64.svg",
+   "kind": "icon",
+   "sha256": "2a87d4edf49b8e10"
+  },
+  {
+   "key": "aws-control-tower",
+   "name": "AWS Control Tower",
+   "aliases": [
+    "aws:Control Tower",
+    "AWS Control Tower"
+   ],
+   "file": "aws-control-tower.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Control-Tower_64.svg",
+   "kind": "icon",
+   "sha256": "57d54eaea9528078"
+  },
+  {
+   "key": "aws-firewall-manager",
+   "name": "AWS Firewall Manager",
+   "aliases": [
+    "aws:Firewall Manager",
+    "AWS Firewall Manager"
+   ],
+   "file": "aws-firewall-manager.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Firewall-Manager_64.svg",
+   "kind": "icon",
+   "sha256": "1ebc1e29db63842f"
+  },
+  {
+   "key": "aws-network-firewall",
+   "name": "AWS Network Firewall",
+   "aliases": [
+    "AWS Network Firewall"
+   ],
+   "file": "aws-network-firewall.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Network-Firewall_64.svg",
+   "kind": "icon",
+   "sha256": "916574de4a2a0c20"
+  },
+  {
+   "key": "aws-cognito",
+   "name": "Amazon Cognito",
+   "aliases": [
+    "=Cognito",
+    "Amazon Cognito"
+   ],
+   "file": "aws-cognito.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Cognito_64.svg",
+   "kind": "icon",
+   "sha256": "cf9c55baa325d5d0"
+  },
+  {
+   "key": "aws-certificate-manager",
+   "name": "AWS Certificate Manager",
+   "aliases": [
+    "AWS Certificate Manager",
+    "aws:ACM"
+   ],
+   "file": "aws-certificate-manager.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Certificate-Manager_64.svg",
+   "kind": "icon",
+   "sha256": "ec7c5df9ea770152"
+  },
+  {
+   "key": "aws-private-ca",
+   "name": "AWS Private CA",
+   "aliases": [
+    "AWS Private CA",
+    "AWS Private Certificate Authority"
+   ],
+   "file": "aws-private-ca.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Private-Certificate-Authority_64.svg",
+   "kind": "icon",
+   "sha256": "87771ebd4fd81434"
+  },
+  {
+   "key": "aws-cloudhsm",
+   "name": "AWS CloudHSM",
+   "aliases": [
+    "aws:CloudHSM",
+    "AWS CloudHSM"
+   ],
+   "file": "aws-cloudhsm.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-CloudHSM_64.svg",
+   "kind": "icon",
+   "sha256": "d9ec0dc1e103fcf5"
+  },
+  {
+   "key": "aws-security-lake",
+   "name": "Amazon Security Lake",
+   "aliases": [
+    "aws:Security Lake",
+    "Amazon Security Lake"
+   ],
+   "file": "aws-security-lake.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Security-Lake_64.svg",
+   "kind": "icon",
+   "sha256": "47e1e819803df864"
+  },
+  {
+   "key": "aws-verified-permissions",
+   "name": "Amazon Verified Permissions",
+   "aliases": [
+    "aws:Verified Permissions",
+    "Amazon Verified Permissions"
+   ],
+   "file": "aws-verified-permissions.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Verified-Permissions_64.svg",
+   "kind": "icon",
+   "sha256": "c63ebebae73d46bf"
+  },
+  {
+   "key": "aws-verified-access",
+   "name": "AWS Verified Access",
+   "aliases": [
+    "AWS Verified Access",
+    "aws:Verified Access"
+   ],
+   "file": "aws-verified-access.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Verified-Access_64.svg",
+   "kind": "icon",
+   "sha256": "bc603fb41ef15f3f"
+  },
+  {
+   "key": "aws-ram",
+   "name": "AWS Resource Access Manager",
+   "aliases": [
+    "AWS RAM",
+    "aws:Resource Access Manager",
+    "AWS Resource Access Manager"
+   ],
+   "file": "aws-ram.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Resource-Access-Manager_64.svg",
+   "kind": "icon",
+   "sha256": "0f36d73566adb591"
+  },
+  {
+   "key": "aws-signer",
+   "name": "AWS Signer",
+   "aliases": [
+    "AWS Signer"
+   ],
+   "file": "aws-signer.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Signer_64.svg",
+   "kind": "icon",
+   "sha256": "03e622190efc1ec9"
+  },
+  {
+   "key": "aws-audit-manager",
+   "name": "AWS Audit Manager",
+   "aliases": [
+    "aws:Audit Manager",
+    "AWS Audit Manager"
+   ],
+   "file": "aws-audit-manager.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Audit-Manager_64.svg",
+   "kind": "icon",
+   "sha256": "35faca8acd84ae91"
+  },
+  {
+   "key": "aws-artifact",
+   "name": "AWS Artifact",
+   "aliases": [
+    "AWS Artifact"
+   ],
+   "file": "aws-artifact.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Artifact_64.svg",
+   "kind": "icon",
+   "sha256": "72c92291cf4fcd5b"
+  },
+  {
+   "key": "aws-directory-service",
+   "name": "AWS Directory Service",
+   "aliases": [
+    "AWS Directory Service",
+    "AWS Managed Microsoft AD"
+   ],
+   "file": "aws-directory-service.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Directory-Service_64.svg",
+   "kind": "icon",
+   "sha256": "d7731485d7410aab"
+  },
+  {
+   "key": "aws-trusted-advisor",
+   "name": "AWS Trusted Advisor",
+   "aliases": [
+    "aws:Trusted Advisor",
+    "AWS Trusted Advisor"
+   ],
+   "file": "aws-trusted-advisor.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Trusted-Advisor_64.svg",
+   "kind": "icon",
+   "sha256": "ebd28e05fa43fc6e"
+  },
+  {
+   "key": "aws-vpc",
+   "name": "Amazon VPC",
+   "aliases": [
+    "Amazon VPC",
+    "AWS VPC",
+    "Amazon Virtual Private Cloud"
+   ],
+   "file": "aws-vpc.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-Virtual-Private-Cloud_64.svg",
+   "kind": "icon",
+   "sha256": "4a2c292527ce28a9"
+  },
+  {
+   "key": "aws-transit-gateway",
+   "name": "AWS Transit Gateway",
+   "aliases": [
+    "aws:Transit Gateway",
+    "AWS Transit Gateway"
+   ],
+   "file": "aws-transit-gateway.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Transit-Gateway_64.svg",
+   "kind": "icon",
+   "sha256": "91cff23be6eb90b4"
+  },
+  {
+   "key": "aws-direct-connect",
+   "name": "AWS Direct Connect",
+   "aliases": [
+    "aws:Direct Connect",
+    "AWS Direct Connect"
+   ],
+   "file": "aws-direct-connect.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Direct-Connect_64.svg",
+   "kind": "icon",
+   "sha256": "70487445bcbeef89"
+  },
+  {
+   "key": "aws-privatelink",
+   "name": "AWS PrivateLink",
+   "aliases": [
+    "aws:PrivateLink",
+    "AWS PrivateLink"
+   ],
+   "file": "aws-privatelink.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-PrivateLink_64.svg",
+   "kind": "icon",
+   "sha256": "a9946f7cac68f793"
+  },
+  {
+   "key": "aws-site-to-site-vpn",
+   "name": "AWS Site-to-Site VPN",
+   "aliases": [
+    "AWS Site-to-Site VPN",
+    "aws:Site-to-Site VPN"
+   ],
+   "file": "aws-site-to-site-vpn.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Site-to-Site-VPN_64.svg",
+   "kind": "icon",
+   "sha256": "91db01d9a5b9e40c"
+  },
+  {
+   "key": "aws-client-vpn",
+   "name": "AWS Client VPN",
+   "aliases": [
+    "AWS Client VPN",
+    "aws:Client VPN"
+   ],
+   "file": "aws-client-vpn.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Client-VPN_64.svg",
+   "kind": "icon",
+   "sha256": "1e31a17ffa569052"
+  },
+  {
+   "key": "aws-route-53",
+   "name": "Amazon Route 53",
+   "aliases": [
+    "aws:Route 53",
+    "Amazon Route 53",
+    "aws:Route53"
+   ],
+   "file": "aws-route-53.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-Route-53_64.svg",
+   "kind": "icon",
+   "sha256": "24c50725731048a3"
+  },
+  {
+   "key": "aws-cloudfront",
+   "name": "Amazon CloudFront",
+   "aliases": [
+    "aws:CloudFront",
+    "Amazon CloudFront"
+   ],
+   "file": "aws-cloudfront.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-CloudFront_64.svg",
+   "kind": "icon",
+   "sha256": "664919982792a690"
+  },
+  {
+   "key": "aws-global-accelerator",
+   "name": "AWS Global Accelerator",
+   "aliases": [
+    "aws:Global Accelerator",
+    "AWS Global Accelerator"
+   ],
+   "file": "aws-global-accelerator.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Global-Accelerator_64.svg",
+   "kind": "icon",
+   "sha256": "d7fd96d854893b29"
+  },
+  {
+   "key": "aws-elb",
+   "name": "Elastic Load Balancing",
+   "aliases": [
+    "aws:Elastic Load Balancing",
+    "aws:ELB",
+    "aws:Application Load Balancer",
+    "aws:ALB",
+    "aws:Network Load Balancer",
+    "aws:NLB",
+    "aws:Gateway Load Balancer"
+   ],
+   "file": "aws-elb.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Elastic-Load-Balancing_64.svg",
+   "kind": "icon",
+   "sha256": "eaaf3465e26d6e7c"
+  },
+  {
+   "key": "aws-api-gateway",
+   "name": "Amazon API Gateway",
+   "aliases": [
+    "Amazon API Gateway",
+    "AWS API Gateway"
+   ],
+   "file": "aws-api-gateway.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-API-Gateway_64.svg",
+   "kind": "icon",
+   "sha256": "a91afd652b8d3412"
+  },
+  {
+   "key": "aws-rds",
+   "name": "Amazon RDS",
+   "aliases": [
+    "Amazon RDS",
+    "aws:RDS",
+    "aws:Relational Database Service"
+   ],
+   "file": "aws-rds.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-RDS_64.svg",
+   "kind": "icon",
+   "sha256": "1b24caf4baf274a1"
+  },
+  {
+   "key": "aws-aurora",
+   "name": "Amazon Aurora",
+   "aliases": [
+    "aws:=Aurora",
+    "Amazon Aurora"
+   ],
+   "file": "aws-aurora.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-Aurora_64.svg",
+   "kind": "icon",
+   "sha256": "0cbdccc29da3a25d"
+  },
+  {
+   "key": "aws-dynamodb",
+   "name": "Amazon DynamoDB",
+   "aliases": [
+    "=DynamoDB",
+    "Amazon DynamoDB"
+   ],
+   "file": "aws-dynamodb.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-DynamoDB_64.svg",
+   "kind": "icon",
+   "sha256": "ed169f049cc24c95"
+  },
+  {
+   "key": "aws-elasticache",
+   "name": "Amazon ElastiCache",
+   "aliases": [
+    "=ElastiCache",
+    "Amazon ElastiCache"
+   ],
+   "file": "aws-elasticache.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-ElastiCache_64.svg",
+   "kind": "icon",
+   "sha256": "d7f3d85f54a818a3"
+  },
+  {
+   "key": "aws-redshift",
+   "name": "Amazon Redshift",
+   "aliases": [
+    "=Redshift",
+    "Amazon Redshift"
+   ],
+   "file": "aws-redshift.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Redshift_64.svg",
+   "kind": "icon",
+   "sha256": "3f56419f1a7853e3"
+  },
+  {
+   "key": "aws-athena",
+   "name": "Amazon Athena",
+   "aliases": [
+    "aws:=Athena",
+    "Amazon Athena"
+   ],
+   "file": "aws-athena.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Athena_64.svg",
+   "kind": "icon",
+   "sha256": "03844d38ca3ed4fd"
+  },
+  {
+   "key": "aws-glue",
+   "name": "AWS Glue",
+   "aliases": [
+    "AWS Glue"
+   ],
+   "file": "aws-glue.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_AWS-Glue_64.svg",
+   "kind": "icon",
+   "sha256": "ca70fd98e901b5f1"
+  },
+  {
+   "key": "aws-kinesis",
+   "name": "Amazon Kinesis",
+   "aliases": [
+    "=Kinesis",
+    "Amazon Kinesis",
+    "aws:Kinesis Data Streams"
+   ],
+   "file": "aws-kinesis.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Kinesis_64.svg",
+   "kind": "icon",
+   "sha256": "c90e01cc56255a28"
+  },
+  {
+   "key": "aws-data-firehose",
+   "name": "Amazon Data Firehose",
+   "aliases": [
+    "aws:Data Firehose",
+    "aws:Kinesis Data Firehose",
+    "Amazon Data Firehose"
+   ],
+   "file": "aws-data-firehose.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Data-Firehose_64.svg",
+   "kind": "icon",
+   "sha256": "66e7f507ea47799f"
+  },
+  {
+   "key": "aws-opensearch",
+   "name": "Amazon OpenSearch Service",
+   "aliases": [
+    "Amazon OpenSearch Service",
+    "aws:OpenSearch Service"
+   ],
+   "file": "aws-opensearch.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-OpenSearch-Service_64.svg",
+   "kind": "icon",
+   "sha256": "6c5693009337a466"
+  },
+  {
+   "key": "aws-emr",
+   "name": "Amazon EMR",
+   "aliases": [
+    "Amazon EMR",
+    "aws:EMR"
+   ],
+   "file": "aws-emr.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-EMR_64.svg",
+   "kind": "icon",
+   "sha256": "8549b81ce32a02f4"
+  },
+  {
+   "key": "aws-msk",
+   "name": "Amazon MSK",
+   "aliases": [
+    "Amazon MSK",
+    "aws:MSK",
+    "aws:Managed Streaming for Apache Kafka"
+   ],
+   "file": "aws-msk.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Managed-Streaming-for-Apache-Kafka_64.svg",
+   "kind": "icon",
+   "sha256": "530f5b811c77340d"
+  },
+  {
+   "key": "aws-lake-formation",
+   "name": "AWS Lake Formation",
+   "aliases": [
+    "aws:Lake Formation",
+    "AWS Lake Formation"
+   ],
+   "file": "aws-lake-formation.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_AWS-Lake-Formation_64.svg",
+   "kind": "icon",
+   "sha256": "c91be3ace1903718"
+  },
+  {
+   "key": "aws-sqs",
+   "name": "Amazon SQS",
+   "aliases": [
+    "aws:SQS",
+    "Amazon SQS",
+    "aws:Simple Queue Service"
+   ],
+   "file": "aws-sqs.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Queue-Service_64.svg",
+   "kind": "icon",
+   "sha256": "bbab2545dccba2e1"
+  },
+  {
+   "key": "aws-sns",
+   "name": "Amazon SNS",
+   "aliases": [
+    "aws:SNS",
+    "Amazon SNS",
+    "aws:Simple Notification Service"
+   ],
+   "file": "aws-sns.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Notification-Service_64.svg",
+   "kind": "icon",
+   "sha256": "f0781cd57174dd2d"
+  },
+  {
+   "key": "aws-ses",
+   "name": "Amazon SES",
+   "aliases": [
+    "Amazon SES",
+    "aws:Simple Email Service"
+   ],
+   "file": "aws-ses.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Business-Applications/64/Arch_Amazon-Simple-Email-Service_64.svg",
+   "kind": "icon",
+   "sha256": "5c0e6fac68ba71af"
+  },
+  {
+   "key": "aws-eventbridge",
+   "name": "Amazon EventBridge",
+   "aliases": [
+    "aws:EventBridge",
+    "Amazon EventBridge"
+   ],
+   "file": "aws-eventbridge.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-EventBridge_64.svg",
+   "kind": "icon",
+   "sha256": "7e8eed6f3d27692c"
+  },
+  {
+   "key": "aws-step-functions",
+   "name": "AWS Step Functions",
+   "aliases": [
+    "aws:Step Functions",
+    "AWS Step Functions"
+   ],
+   "file": "aws-step-functions.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_AWS-Step-Functions_64.svg",
+   "kind": "icon",
+   "sha256": "19da6b2ef57df3a4"
+  },
+  {
+   "key": "aws-ecs",
+   "name": "Amazon ECS",
+   "aliases": [
+    "Amazon ECS",
+    "aws:ECS",
+    "aws:Elastic Container Service"
+   ],
+   "file": "aws-ecs.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_Amazon-Elastic-Container-Service_64.svg",
+   "kind": "icon",
+   "sha256": "768688ef725e0e02"
+  },
+  {
+   "key": "aws-eks",
+   "name": "Amazon EKS",
+   "aliases": [
+    "Amazon EKS",
+    "aws:EKS",
+    "aws:Elastic Kubernetes Service"
+   ],
+   "file": "aws-eks.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_Amazon-Elastic-Kubernetes-Service_64.svg",
+   "kind": "icon",
+   "sha256": "abda372bab3e7e0e"
+  },
+  {
+   "key": "aws-ecr",
+   "name": "Amazon ECR",
+   "aliases": [
+    "Amazon ECR",
+    "aws:ECR",
+    "aws:Elastic Container Registry"
+   ],
+   "file": "aws-ecr.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_Amazon-Elastic-Container-Registry_64.svg",
+   "kind": "icon",
+   "sha256": "bec34a867cb424de"
+  },
+  {
+   "key": "aws-fargate",
+   "name": "AWS Fargate",
+   "aliases": [
+    "=Fargate",
+    "AWS Fargate"
+   ],
+   "file": "aws-fargate.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_AWS-Fargate_64.svg",
+   "kind": "icon",
+   "sha256": "003cc5280deebfdd"
+  },
+  {
+   "key": "aws-app-runner",
+   "name": "AWS App Runner",
+   "aliases": [
+    "aws:App Runner",
+    "AWS App Runner"
+   ],
+   "file": "aws-app-runner.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-App-Runner_64.svg",
+   "kind": "icon",
+   "sha256": "99038d00214de3ab"
+  },
+  {
+   "key": "aws-batch",
+   "name": "AWS Batch",
+   "aliases": [
+    "AWS Batch"
+   ],
+   "file": "aws-batch.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Batch_64.svg",
+   "kind": "icon",
+   "sha256": "3893a9d3af60db75"
+  },
+  {
+   "key": "aws-elastic-beanstalk",
+   "name": "AWS Elastic Beanstalk",
+   "aliases": [
+    "aws:Elastic Beanstalk",
+    "AWS Elastic Beanstalk"
+   ],
+   "file": "aws-elastic-beanstalk.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Elastic-Beanstalk_64.svg",
+   "kind": "icon",
+   "sha256": "591b7339580b8671"
+  },
+  {
+   "key": "aws-lightsail",
+   "name": "Amazon Lightsail",
+   "aliases": [
+    "=Lightsail",
+    "Amazon Lightsail"
+   ],
+   "file": "aws-lightsail.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_Amazon-Lightsail_64.svg",
+   "kind": "icon",
+   "sha256": "29299e75d9dc489c"
+  },
+  {
+   "key": "aws-ebs",
+   "name": "Amazon EBS",
+   "aliases": [
+    "Amazon EBS",
+    "aws:EBS",
+    "aws:Elastic Block Store"
+   ],
+   "file": "aws-ebs.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Elastic-Block-Store_64.svg",
+   "kind": "icon",
+   "sha256": "a8ee0d51f7e2359b"
+  },
+  {
+   "key": "aws-efs",
+   "name": "Amazon EFS",
+   "aliases": [
+    "Amazon EFS",
+    "aws:EFS",
+    "aws:Elastic File System"
+   ],
+   "file": "aws-efs.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-EFS_64.svg",
+   "kind": "icon",
+   "sha256": "f34fea54855e629c"
+  },
+  {
+   "key": "aws-fsx",
+   "name": "Amazon FSx",
+   "aliases": [
+    "aws:FSx",
+    "Amazon FSx"
+   ],
+   "file": "aws-fsx.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-FSx_64.svg",
+   "kind": "icon",
+   "sha256": "f55452ceac722b34"
+  },
+  {
+   "key": "aws-backup",
+   "name": "AWS Backup",
+   "aliases": [
+    "AWS Backup"
+   ],
+   "file": "aws-backup.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_AWS-Backup_64.svg",
+   "kind": "icon",
+   "sha256": "edd0a9be3690f4a1"
+  },
+  {
+   "key": "aws-storage-gateway",
+   "name": "AWS Storage Gateway",
+   "aliases": [
+    "aws:Storage Gateway",
+    "AWS Storage Gateway"
+   ],
+   "file": "aws-storage-gateway.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_AWS-Storage-Gateway_64.svg",
+   "kind": "icon",
+   "sha256": "84349f312ea61876"
+  },
+  {
+   "key": "aws-datasync",
+   "name": "AWS DataSync",
+   "aliases": [
+    "aws:DataSync",
+    "AWS DataSync"
+   ],
+   "file": "aws-datasync.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Migration-Modernization/64/Arch_AWS-DataSync_64.svg",
+   "kind": "icon",
+   "sha256": "e533c1f96768086a"
+  },
+  {
+   "key": "aws-cloudformation",
+   "name": "AWS CloudFormation",
+   "aliases": [
+    "aws:CloudFormation",
+    "AWS CloudFormation"
+   ],
+   "file": "aws-cloudformation.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-CloudFormation_64.svg",
+   "kind": "icon",
+   "sha256": "6b49bc40b92438d1"
+  },
+  {
+   "key": "aws-cdk",
+   "name": "AWS CDK",
+   "aliases": [
+    "AWS CDK",
+    "aws:Cloud Development Kit",
+    "AWS Cloud Development Kit"
+   ],
+   "file": "aws-cdk.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-Cloud-Development-Kit_64.svg",
+   "kind": "icon",
+   "sha256": "3550bd277c5199d7"
+  },
+  {
+   "key": "aws-codepipeline",
+   "name": "AWS CodePipeline",
+   "aliases": [
+    "aws:CodePipeline",
+    "AWS CodePipeline"
+   ],
+   "file": "aws-codepipeline.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CodePipeline_64.svg",
+   "kind": "icon",
+   "sha256": "df45199990a2fe4f"
+  },
+  {
+   "key": "aws-codebuild",
+   "name": "AWS CodeBuild",
+   "aliases": [
+    "aws:CodeBuild",
+    "AWS CodeBuild"
+   ],
+   "file": "aws-codebuild.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CodeBuild_64.svg",
+   "kind": "icon",
+   "sha256": "4bf05b39b350a75b"
+  },
+  {
+   "key": "aws-codedeploy",
+   "name": "AWS CodeDeploy",
+   "aliases": [
+    "aws:CodeDeploy",
+    "AWS CodeDeploy"
+   ],
+   "file": "aws-codedeploy.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CodeDeploy_64.svg",
+   "kind": "icon",
+   "sha256": "261e23dfaba1d3de"
+  },
+  {
+   "key": "aws-codecommit",
+   "name": "AWS CodeCommit",
+   "aliases": [
+    "aws:CodeCommit",
+    "AWS CodeCommit"
+   ],
+   "file": "aws-codecommit.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CodeCommit_64.svg",
+   "kind": "icon",
+   "sha256": "04524e2880f94b63"
+  },
+  {
+   "key": "aws-codeartifact",
+   "name": "AWS CodeArtifact",
+   "aliases": [
+    "aws:CodeArtifact",
+    "AWS CodeArtifact"
+   ],
+   "file": "aws-codeartifact.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CodeArtifact_64.svg",
+   "kind": "icon",
+   "sha256": "e9b5472981dc020b"
+  },
+  {
+   "key": "aws-cli",
+   "name": "AWS CLI",
+   "aliases": [
+    "AWS CLI",
+    "AWS Command Line Interface"
+   ],
+   "file": "aws-cli.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-Command-Line-Interface_64.svg",
+   "kind": "icon",
+   "sha256": "33abded9abb0e0ed"
+  },
+  {
+   "key": "aws-cloudshell",
+   "name": "AWS CloudShell",
+   "aliases": [
+    "=CloudShell",
+    "AWS CloudShell"
+   ],
+   "file": "aws-cloudshell.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CloudShell_64.svg",
+   "kind": "icon",
+   "sha256": "1522aacc07de6eb7"
+  },
+  {
+   "key": "aws-x-ray",
+   "name": "AWS X-Ray",
+   "aliases": [
+    "aws:X-Ray",
+    "AWS X-Ray"
+   ],
+   "file": "aws-x-ray.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-X-Ray_64.svg",
+   "kind": "icon",
+   "sha256": "d7775e870d9fd963"
+  },
+  {
+   "key": "aws-systems-manager",
+   "name": "AWS Systems Manager",
+   "aliases": [
+    "aws:Systems Manager",
+    "AWS Systems Manager",
+    "aws:SSM"
+   ],
+   "file": "aws-systems-manager.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Systems-Manager_64.svg",
+   "kind": "icon",
+   "sha256": "2b8720205ebaa0ab"
+  },
+  {
+   "key": "aws-management-console",
+   "name": "AWS Management Console",
+   "aliases": [
+    "AWS Management Console",
+    "aws:AWS Console",
+    "aws:AWS console"
+   ],
+   "file": "aws-management-console.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Management-Console_64.svg",
+   "kind": "icon",
+   "sha256": "43135534db88d8a0"
+  },
+  {
+   "key": "aws-cost-explorer",
+   "name": "AWS Cost Explorer",
+   "aliases": [
+    "aws:Cost Explorer",
+    "AWS Cost Explorer"
+   ],
+   "file": "aws-cost-explorer.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Cloud-Financial-Management/64/Arch_AWS-Cost-Explorer_64.svg",
+   "kind": "icon",
+   "sha256": "b2756fddae73d6a2"
+  },
+  {
+   "key": "aws-budgets",
+   "name": "AWS Budgets",
+   "aliases": [
+    "AWS Budgets"
+   ],
+   "file": "aws-budgets.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Cloud-Financial-Management/64/Arch_AWS-Budgets_64.svg",
+   "kind": "icon",
+   "sha256": "abd7ae4294832654"
+  },
+  {
+   "key": "aws-well-architected-tool",
+   "name": "AWS Well-Architected Tool",
+   "aliases": [
+    "AWS Well-Architected Tool",
+    "Well-Architected Tool"
+   ],
+   "file": "aws-well-architected-tool.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Well-Architected-Tool_64.svg",
+   "kind": "icon",
+   "sha256": "0461512d13b28454"
+  },
+  {
+   "key": "aws-managed-prometheus",
+   "name": "Amazon Managed Service for Prometheus",
+   "aliases": [
+    "Amazon Managed Service for Prometheus",
+    "aws:AMP"
+   ],
+   "file": "aws-managed-prometheus.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_Amazon-Managed-Service-for-Prometheus_64.svg",
+   "kind": "icon",
+   "sha256": "385a1a12df9a2774"
+  },
+  {
+   "key": "aws-managed-grafana",
+   "name": "Amazon Managed Grafana",
+   "aliases": [
+    "Amazon Managed Grafana"
+   ],
+   "file": "aws-managed-grafana.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_Amazon-Managed-Grafana_64.svg",
+   "kind": "icon",
+   "sha256": "0ad7b27803b0d113"
+  },
+  {
+   "key": "aws-distro-for-opentelemetry",
+   "name": "AWS Distro for OpenTelemetry",
+   "aliases": [
+    "AWS Distro for OpenTelemetry",
+    "aws:ADOT"
+   ],
+   "file": "aws-distro-for-opentelemetry.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Distro-for-OpenTelemetry_64.svg",
+   "kind": "icon",
+   "sha256": "c737934f5489612f"
+  },
+  {
+   "key": "aws-sagemaker",
+   "name": "Amazon SageMaker",
+   "aliases": [
+    "=SageMaker",
+    "Amazon SageMaker",
+    "SageMaker AI",
+    "Amazon SageMaker AI"
+   ],
+   "file": "aws-sagemaker.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-SageMaker-AI_64.svg",
+   "kind": "icon",
+   "sha256": "0f20b8580a9caee9"
+  },
+  {
+   "key": "aws-bedrock",
+   "name": "Amazon Bedrock",
+   "aliases": [
+    "aws:=Bedrock",
+    "Amazon Bedrock"
+   ],
+   "file": "aws-bedrock.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Bedrock_64.svg",
+   "kind": "icon",
+   "sha256": "80fa4190bb55bde5"
+  },
+  {
+   "key": "aws-bedrock-agentcore",
+   "name": "Amazon Bedrock AgentCore",
+   "aliases": [
+    "Bedrock AgentCore",
+    "Amazon Bedrock AgentCore",
+    "aws:AgentCore"
+   ],
+   "file": "aws-bedrock-agentcore.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Bedrock-AgentCore_64.svg",
+   "kind": "icon",
+   "sha256": "09596bda3e7cd422"
+  },
+  {
+   "key": "aws-amazon-q",
+   "name": "Amazon Q",
+   "aliases": [
+    "Amazon Q",
+    "Amazon Q Developer",
+    "Amazon Q Business",
+    "aws:Q Developer"
+   ],
+   "file": "aws-amazon-q.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Q_64.svg",
+   "kind": "icon",
+   "sha256": "799b1ac5be0e7d93"
+  },
+  {
+   "key": "aws-nova",
+   "name": "Amazon Nova",
+   "aliases": [
+    "Amazon Nova"
+   ],
+   "file": "aws-nova.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Nova_64.svg",
+   "kind": "icon",
+   "sha256": "868d4c3e410ea71f"
+  },
+  {
+   "key": "aws-codewhisperer",
+   "name": "Amazon CodeWhisperer",
+   "aliases": [
+    "CodeWhisperer",
+    "Amazon CodeWhisperer"
+   ],
+   "file": "aws-codewhisperer.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-CodeWhisperer_64.svg",
+   "kind": "icon",
+   "sha256": "cf4a7d395c459cad"
+  },
+  {
+   "key": "aws-comprehend",
+   "name": "Amazon Comprehend",
+   "aliases": [
+    "aws:=Comprehend",
+    "Amazon Comprehend"
+   ],
+   "file": "aws-comprehend.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Comprehend_64.svg",
+   "kind": "icon",
+   "sha256": "02aff6d774b745bd"
+  },
+  {
+   "key": "aws-comprehend-medical",
+   "name": "Amazon Comprehend Medical",
+   "aliases": [
+    "aws:Comprehend Medical",
+    "Amazon Comprehend Medical"
+   ],
+   "file": "aws-comprehend-medical.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Comprehend-Medical_64.svg",
+   "kind": "icon",
+   "sha256": "84ef35b4f82f5758"
+  },
+  {
+   "key": "aws-rekognition",
+   "name": "Amazon Rekognition",
+   "aliases": [
+    "=Rekognition",
+    "Amazon Rekognition"
+   ],
+   "file": "aws-rekognition.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Rekognition_64.svg",
+   "kind": "icon",
+   "sha256": "1f60c9174f2e4bf0"
+  },
+  {
+   "key": "aws-textract",
+   "name": "Amazon Textract",
+   "aliases": [
+    "=Textract",
+    "Amazon Textract"
+   ],
+   "file": "aws-textract.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Textract_64.svg",
+   "kind": "icon",
+   "sha256": "a300b851c0db0d26"
+  },
+  {
+   "key": "aws-polly",
+   "name": "Amazon Polly",
+   "aliases": [
+    "aws:=Polly",
+    "Amazon Polly"
+   ],
+   "file": "aws-polly.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Polly_64.svg",
+   "kind": "icon",
+   "sha256": "0efa49fac923477f"
+  },
+  {
+   "key": "aws-transcribe",
+   "name": "Amazon Transcribe",
+   "aliases": [
+    "aws:=Transcribe",
+    "Amazon Transcribe"
+   ],
+   "file": "aws-transcribe.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Transcribe_64.svg",
+   "kind": "icon",
+   "sha256": "406e94584cfc1c61"
+  },
+  {
+   "key": "aws-translate",
+   "name": "Amazon Translate",
+   "aliases": [
+    "Amazon Translate"
+   ],
+   "file": "aws-translate.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Translate_64.svg",
+   "kind": "icon",
+   "sha256": "48436fefc936ede6"
+  },
+  {
+   "key": "aws-lex",
+   "name": "Amazon Lex",
+   "aliases": [
+    "Amazon Lex",
+    "aws:=Lex"
+   ],
+   "file": "aws-lex.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Lex_64.svg",
+   "kind": "icon",
+   "sha256": "5859008cc2d8ff37"
+  },
+  {
+   "key": "aws-kendra",
+   "name": "Amazon Kendra",
+   "aliases": [
+    "aws:=Kendra",
+    "Amazon Kendra"
+   ],
+   "file": "aws-kendra.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Kendra_64.svg",
+   "kind": "icon",
+   "sha256": "2614ee3266532ac9"
+  },
+  {
+   "key": "aws-personalize",
+   "name": "Amazon Personalize",
+   "aliases": [
+    "Amazon Personalize"
+   ],
+   "file": "aws-personalize.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Personalize_64.svg",
+   "kind": "icon",
+   "sha256": "7a49c99dd97e64d7"
+  },
+  {
+   "key": "aws-forecast",
+   "name": "Amazon Forecast",
+   "aliases": [
+    "Amazon Forecast"
+   ],
+   "file": "aws-forecast.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Forecast_64.svg",
+   "kind": "icon",
+   "sha256": "ab692576d0d3f9ec"
+  },
+  {
+   "key": "aws-fraud-detector",
+   "name": "Amazon Fraud Detector",
+   "aliases": [
+    "aws:Fraud Detector",
+    "Amazon Fraud Detector"
+   ],
+   "file": "aws-fraud-detector.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Fraud-Detector_64.svg",
+   "kind": "icon",
+   "sha256": "4fb6416c804deaa9"
+  },
+  {
+   "key": "aws-a2i",
+   "name": "Amazon Augmented AI",
+   "aliases": [
+    "Amazon Augmented AI",
+    "Amazon A2I",
+    "aws:A2I"
+   ],
+   "file": "aws-a2i.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Augmented-AI-A2I_64.svg",
+   "kind": "icon",
+   "sha256": "f3487721b551a748"
+  },
+  {
+   "key": "aws-sagemaker-ground-truth",
+   "name": "Amazon SageMaker Ground Truth",
+   "aliases": [
+    "SageMaker Ground Truth",
+    "aws:=Ground Truth"
+   ],
+   "file": "aws-sagemaker-ground-truth.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-SageMaker-Ground-Truth_64.svg",
+   "kind": "icon",
+   "sha256": "f0c18023a5a0689b"
+  },
+  {
+   "key": "aws-devops-guru",
+   "name": "Amazon DevOps Guru",
+   "aliases": [
+    "aws:DevOps Guru",
+    "Amazon DevOps Guru"
+   ],
+   "file": "aws-devops-guru.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-DevOps-Guru_64.svg",
+   "kind": "icon",
+   "sha256": "4d183203353ac703"
+  },
+  {
+   "key": "aws-codeguru",
+   "name": "Amazon CodeGuru",
+   "aliases": [
+    "=CodeGuru",
+    "Amazon CodeGuru"
+   ],
+   "file": "aws-codeguru.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-CodeGuru_64.svg",
+   "kind": "icon",
+   "sha256": "54dfaaee088aac25"
+  },
+  {
+   "key": "aws-health-dashboard",
+   "name": "AWS Health Dashboard",
+   "aliases": [
+    "AWS Health Dashboard",
+    "AWS Health"
+   ],
+   "file": "aws-health-dashboard.svg",
+   "source": "aws",
+   "source_url": "https://aws.amazon.com/architecture/icons/",
+   "source_file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Health-Dashboard_64.svg",
+   "kind": "icon",
+   "sha256": "5c716ce10e66a890"
+  },
+  {
+   "key": "azure",
+   "name": "Microsoft Azure",
+   "aliases": [
+    "Azure",
+    "Microsoft Azure"
+   ],
+   "file": "azure.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/azure/azure-original.svg",
+   "kind": "icon",
+   "sha256": "7923db83e3f9755b"
+  },
+  {
+   "key": "azure-vm",
+   "name": "Azure Virtual Machines",
+   "aliases": [
+    "Azure Virtual Machines",
+    "Azure Virtual Machine",
+    "Azure VM",
+    "Azure VMs"
+   ],
+   "file": "azure-vm.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/compute/10021-icon-service-Virtual-Machine.svg",
+   "kind": "icon",
+   "sha256": "092d18ffadec9ec0"
+  },
+  {
+   "key": "azure-vmss",
+   "name": "Azure Virtual Machine Scale Sets",
+   "aliases": [
+    "azure:Virtual Machine Scale Sets",
+    "azure:VM Scale Sets",
+    "azure:VMSS"
+   ],
+   "file": "azure-vmss.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/compute/10034-icon-service-VM-Scale-Sets.svg",
+   "kind": "icon",
+   "sha256": "a53772c07fe89cdb"
+  },
+  {
+   "key": "azure-aks",
+   "name": "Azure Kubernetes Service",
+   "aliases": [
+    "Azure Kubernetes Service",
+    "azure:AKS"
+   ],
+   "file": "azure-aks.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/containers/10023-icon-service-Kubernetes-Services.svg",
+   "kind": "icon",
+   "sha256": "81954a4815030574"
+  },
+  {
+   "key": "azure-container-registry",
+   "name": "Azure Container Registry",
+   "aliases": [
+    "Azure Container Registry",
+    "azure:ACR"
+   ],
+   "file": "azure-container-registry.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/containers/10105-icon-service-Container-Registries.svg",
+   "kind": "icon",
+   "sha256": "c134b0a442f203a7"
+  },
+  {
+   "key": "azure-container-instances",
+   "name": "Azure Container Instances",
+   "aliases": [
+    "Azure Container Instances",
+    "azure:ACI"
+   ],
+   "file": "azure-container-instances.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/containers/10104-icon-service-Container-Instances.svg",
+   "kind": "icon",
+   "sha256": "7d8c8ebd6a298a2c"
+  },
+  {
+   "key": "azure-app-service",
+   "name": "Azure App Service",
+   "aliases": [
+    "Azure App Service",
+    "azure:=App Service"
+   ],
+   "file": "azure-app-service.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/web/10035-icon-service-App-Services.svg",
+   "kind": "icon",
+   "sha256": "529d83fc80637a96"
+  },
+  {
+   "key": "azure-functions",
+   "name": "Azure Functions",
+   "aliases": [
+    "Azure Functions",
+    "Azure Function"
+   ],
+   "file": "azure-functions.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/compute/10029-icon-service-Function-Apps.svg",
+   "kind": "icon",
+   "sha256": "1a6c9c108d5f63f7"
+  },
+  {
+   "key": "azure-static-web-apps",
+   "name": "Azure Static Web Apps",
+   "aliases": [
+    "Azure Static Web Apps",
+    "azure:Static Web Apps"
+   ],
+   "file": "azure-static-web-apps.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/web/01007-icon-service-Static-Apps.svg",
+   "kind": "icon",
+   "sha256": "c3075406ba25213b"
+  },
+  {
+   "key": "azure-storage",
+   "name": "Azure Storage",
+   "aliases": [
+    "Azure Storage",
+    "Azure Storage account",
+    "Azure Storage accounts",
+    "azure:storage account"
+   ],
+   "file": "azure-storage.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/storage/10086-icon-service-Storage-Accounts.svg",
+   "kind": "icon",
+   "sha256": "7190d3bb14ce30ce"
+  },
+  {
+   "key": "azure-key-vault",
+   "name": "Azure Key Vault",
+   "aliases": [
+    "Azure Key Vault",
+    "azure:Key Vault"
+   ],
+   "file": "azure-key-vault.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/security/10245-icon-service-Key-Vaults.svg",
+   "kind": "icon",
+   "sha256": "712b426f54f0fc50"
+  },
+  {
+   "key": "azure-cosmos-db",
+   "name": "Azure Cosmos DB",
+   "aliases": [
+    "azure:Cosmos DB",
+    "Azure Cosmos DB"
+   ],
+   "file": "azure-cosmos-db.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/databases/10121-icon-service-Azure-Cosmos-DB.svg",
+   "kind": "icon",
+   "sha256": "b6f1f2afac15762d"
+  },
+  {
+   "key": "azure-sql-database",
+   "name": "Azure SQL Database",
+   "aliases": [
+    "Azure SQL Database",
+    "Azure SQL"
+   ],
+   "file": "azure-sql-database.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/databases/10130-icon-service-SQL-Database.svg",
+   "kind": "icon",
+   "sha256": "a26124a2b188ccf9"
+  },
+  {
+   "key": "azure-monitor",
+   "name": "Azure Monitor",
+   "aliases": [
+    "Azure Monitor"
+   ],
+   "file": "azure-monitor.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/management + governance/00001-icon-service-Monitor.svg",
+   "kind": "icon",
+   "sha256": "1396f59a7d8fd750"
+  },
+  {
+   "key": "azure-log-analytics",
+   "name": "Log Analytics",
+   "aliases": [
+    "azure:Log Analytics",
+    "azure:Log Analytics workspace"
+   ],
+   "file": "azure-log-analytics.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/management + governance/00009-icon-service-Log-Analytics-Workspaces.svg",
+   "kind": "icon",
+   "sha256": "7a244a8d7260e84b"
+  },
+  {
+   "key": "azure-application-insights",
+   "name": "Application Insights",
+   "aliases": [
+    "azure:Application Insights",
+    "azure:App Insights"
+   ],
+   "file": "azure-application-insights.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/management + governance/00012-icon-service-Application-Insights.svg",
+   "kind": "icon",
+   "sha256": "36c73dea8b1598fb"
+  },
+  {
+   "key": "azure-devops",
+   "name": "Azure DevOps",
+   "aliases": [
+    "Azure DevOps",
+    "Azure Pipelines",
+    "Azure Repos",
+    "Azure Boards"
+   ],
+   "file": "azure-devops.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/devops/10261-icon-service-Azure-DevOps.svg",
+   "kind": "icon",
+   "sha256": "15b5068ceeb28f0f"
+  },
+  {
+   "key": "azure-virtual-network",
+   "name": "Azure Virtual Network",
+   "aliases": [
+    "Azure Virtual Network",
+    "azure:VNet",
+    "Azure VNet"
+   ],
+   "file": "azure-virtual-network.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/networking/10061-icon-service-Virtual-Networks.svg",
+   "kind": "icon",
+   "sha256": "64a5e75ecef2f9f6"
+  },
+  {
+   "key": "azure-nsg",
+   "name": "Network security group",
+   "aliases": [
+    "azure:Network security group",
+    "azure:Network security groups",
+    "azure:NSG",
+    "azure:NSGs"
+   ],
+   "file": "azure-nsg.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/networking/10067-icon-service-Network-Security-Groups.svg",
+   "kind": "icon",
+   "sha256": "cf4023ddaa119619"
+  },
+  {
+   "key": "azure-load-balancer",
+   "name": "Azure Load Balancer",
+   "aliases": [
+    "Azure Load Balancer"
+   ],
+   "file": "azure-load-balancer.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/networking/10062-icon-service-Load-Balancers.svg",
+   "kind": "icon",
+   "sha256": "169edfa4edbc0cab"
+  },
+  {
+   "key": "azure-application-gateway",
+   "name": "Azure Application Gateway",
+   "aliases": [
+    "azure:=Application Gateway",
+    "Azure Application Gateway"
+   ],
+   "file": "azure-application-gateway.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/networking/10076-icon-service-Application-Gateways.svg",
+   "kind": "icon",
+   "sha256": "531e668e47cf6187"
+  },
+  {
+   "key": "azure-front-door",
+   "name": "Azure Front Door",
+   "aliases": [
+    "Azure Front Door",
+    "azure:=Front Door"
+   ],
+   "file": "azure-front-door.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/networking/10073-icon-service-Front-Door-and-CDN-Profiles.svg",
+   "kind": "icon",
+   "sha256": "b2e9c9a8b091a069"
+  },
+  {
+   "key": "azure-bastion",
+   "name": "Azure Bastion",
+   "aliases": [
+    "Azure Bastion"
+   ],
+   "file": "azure-bastion.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/networking/02422-icon-service-Bastions.svg",
+   "kind": "icon",
+   "sha256": "7d3c33e355b9e180"
+  },
+  {
+   "key": "azure-expressroute",
+   "name": "Azure ExpressRoute",
+   "aliases": [
+    "azure:ExpressRoute",
+    "Azure ExpressRoute"
+   ],
+   "file": "azure-expressroute.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/networking/10079-icon-service-ExpressRoute-Circuits.svg",
+   "kind": "icon",
+   "sha256": "0087cb8e3027b750"
+  },
+  {
+   "key": "azure-dns",
+   "name": "Azure DNS",
+   "aliases": [
+    "Azure DNS"
+   ],
+   "file": "azure-dns.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/networking/10064-icon-service-DNS-Zones.svg",
+   "kind": "icon",
+   "sha256": "e6aaa1380e974af7"
+  },
+  {
+   "key": "azure-policy",
+   "name": "Azure Policy",
+   "aliases": [
+    "Azure Policy"
+   ],
+   "file": "azure-policy.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/management + governance/10316-icon-service-Policy.svg",
+   "kind": "icon",
+   "sha256": "c3dc70003e793bf7"
+  },
+  {
+   "key": "azure-resource-groups",
+   "name": "Azure resource groups",
+   "aliases": [
+    "Azure resource group"
+   ],
+   "file": "azure-resource-groups.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/general/10007-icon-service-Resource-Groups.svg",
+   "kind": "icon",
+   "sha256": "4d2b2eacb3773584"
+  },
+  {
+   "key": "azure-management-groups",
+   "name": "Azure management groups",
+   "aliases": [
+    "azure:management group",
+    "azure:management groups"
+   ],
+   "file": "azure-management-groups.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/general/10011-icon-service-Management-Groups.svg",
+   "kind": "icon",
+   "sha256": "d8371735319fa497"
+  },
+  {
+   "key": "azure-subscriptions",
+   "name": "Azure subscriptions",
+   "aliases": [
+    "Azure subscription",
+    "Azure subscriptions"
+   ],
+   "file": "azure-subscriptions.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/general/10002-icon-service-Subscriptions.svg",
+   "kind": "icon",
+   "sha256": "d69843a70bd38eef"
+  },
+  {
+   "key": "azure-managed-identities",
+   "name": "Managed identities",
+   "aliases": [
+    "azure:managed identity",
+    "azure:managed identities"
+   ],
+   "file": "azure-managed-identities.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/identity/10227-icon-service-Managed-Identities.svg",
+   "kind": "icon",
+   "sha256": "fa2e0fb863e81d79"
+  },
+  {
+   "key": "azure-defender-for-cloud",
+   "name": "Microsoft Defender for Cloud",
+   "aliases": [
+    "azure:Defender for Cloud",
+    "Microsoft Defender for Cloud"
+   ],
+   "file": "azure-defender-for-cloud.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/security/10241-icon-service-Microsoft-Defender-for-Cloud.svg",
+   "kind": "icon",
+   "sha256": "23ab6fbba1cd0ac5"
+  },
+  {
+   "key": "azure-sentinel",
+   "name": "Microsoft Sentinel",
+   "aliases": [
+    "Microsoft Sentinel",
+    "Azure Sentinel"
+   ],
+   "file": "azure-sentinel.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/security/10248-icon-service-Azure-Sentinel.svg",
+   "kind": "icon",
+   "sha256": "754537541da48fd4"
+  },
+  {
+   "key": "azure-openai",
+   "name": "Azure OpenAI",
+   "aliases": [
+    "Azure OpenAI",
+    "Azure OpenAI Service"
+   ],
+   "file": "azure-openai.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/ai + machine learning/03438-icon-service-Azure-OpenAI.svg",
+   "kind": "icon",
+   "sha256": "4859f2c78b6b81ac"
+  },
+  {
+   "key": "azure-ai-foundry",
+   "name": "Azure AI Foundry",
+   "aliases": [
+    "Azure AI Foundry",
+    "azure:AI Foundry",
+    "azure:Microsoft Foundry"
+   ],
+   "file": "azure-ai-foundry.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/ai + machine learning/035746832-icon-service-AI-Foundry.svg",
+   "kind": "icon",
+   "sha256": "fab039a771f72780"
+  },
+  {
+   "key": "azure-machine-learning",
+   "name": "Azure Machine Learning",
+   "aliases": [
+    "Azure Machine Learning",
+    "Azure ML"
+   ],
+   "file": "azure-machine-learning.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/ai + machine learning/10167-icon-service-Machine-Learning-Studio-Workspaces.svg",
+   "kind": "icon",
+   "sha256": "482c5ff281a74ffe"
+  },
+  {
+   "key": "azure-cognitive-services",
+   "name": "Azure AI services",
+   "aliases": [
+    "Azure AI services",
+    "azure:Cognitive Services",
+    "Azure Cognitive Services"
+   ],
+   "file": "azure-cognitive-services.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/ai + machine learning/10162-icon-service-Cognitive-Services.svg",
+   "kind": "icon",
+   "sha256": "7f1d2831085f0010"
+  },
+  {
+   "key": "azure-logic-apps",
+   "name": "Azure Logic Apps",
+   "aliases": [
+    "azure:Logic Apps",
+    "Azure Logic Apps"
+   ],
+   "file": "azure-logic-apps.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/integration/02631-icon-service-Logic-Apps.svg",
+   "kind": "icon",
+   "sha256": "3390e6337469e29d"
+  },
+  {
+   "key": "azure-service-bus",
+   "name": "Azure Service Bus",
+   "aliases": [
+    "azure:Service Bus",
+    "Azure Service Bus"
+   ],
+   "file": "azure-service-bus.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/integration/10836-icon-service-Azure-Service-Bus.svg",
+   "kind": "icon",
+   "sha256": "eaf42cb87aedf608"
+  },
+  {
+   "key": "azure-event-hubs",
+   "name": "Azure Event Hubs",
+   "aliases": [
+    "azure:Event Hubs",
+    "Azure Event Hubs"
+   ],
+   "file": "azure-event-hubs.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/iot/00039-icon-service-Event-Hubs.svg",
+   "kind": "icon",
+   "sha256": "55187fecea1de7b1"
+  },
+  {
+   "key": "azure-event-grid",
+   "name": "Azure Event Grid",
+   "aliases": [
+    "azure:Event Grid",
+    "Azure Event Grid"
+   ],
+   "file": "azure-event-grid.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/integration/10206-icon-service-Event-Grid-Topics.svg",
+   "kind": "icon",
+   "sha256": "106cc8427fde7c55"
+  },
+  {
+   "key": "azure-data-factory",
+   "name": "Azure Data Factory",
+   "aliases": [
+    "azure:Data Factory",
+    "Azure Data Factory"
+   ],
+   "file": "azure-data-factory.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/integration/10126-icon-service-Data-Factories.svg",
+   "kind": "icon",
+   "sha256": "a16a9c345c72e934"
+  },
+  {
+   "key": "azure-databricks",
+   "name": "Azure Databricks",
+   "aliases": [
+    "Azure Databricks"
+   ],
+   "file": "azure-databricks.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/analytics/10787-icon-service-Azure-Databricks.svg",
+   "kind": "icon",
+   "sha256": "ea499005b9f8ed81"
+  },
+  {
+   "key": "azure-synapse",
+   "name": "Azure Synapse Analytics",
+   "aliases": [
+    "Azure Synapse",
+    "Azure Synapse Analytics",
+    "azure:Synapse Analytics"
+   ],
+   "file": "azure-synapse.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/analytics/00606-icon-service-Azure-Synapse-Analytics.svg",
+   "kind": "icon",
+   "sha256": "7eacb3ab0ffd5b76"
+  },
+  {
+   "key": "azure-cost-management",
+   "name": "Microsoft Cost Management",
+   "aliases": [
+    "Azure Cost Management"
+   ],
+   "file": "azure-cost-management.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/management + governance/00004-icon-service-Cost-Management-and-Billing.svg",
+   "kind": "icon",
+   "sha256": "b44611f260bf8561"
+  },
+  {
+   "key": "azure-advisor",
+   "name": "Azure Advisor",
+   "aliases": [
+    "Azure Advisor"
+   ],
+   "file": "azure-advisor.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/management + governance/00003-icon-service-Advisor.svg",
+   "kind": "icon",
+   "sha256": "f2a97cf6149f5025"
+  },
+  {
+   "key": "azure-arc",
+   "name": "Azure Arc",
+   "aliases": [
+    "Azure Arc"
+   ],
+   "file": "azure-arc.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/management + governance/00756-icon-service-Azure-Arc.svg",
+   "kind": "icon",
+   "sha256": "00f4a57d6e0391be"
+  },
+  {
+   "key": "azure-automation",
+   "name": "Azure Automation",
+   "aliases": [
+    "Azure Automation"
+   ],
+   "file": "azure-automation.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/management + governance/00022-icon-service-Automation-Accounts.svg",
+   "kind": "icon",
+   "sha256": "4ad2825c024842fa"
+  },
+  {
+   "key": "azure-backup",
+   "name": "Azure Backup",
+   "aliases": [
+    "Azure Backup",
+    "azure:Recovery Services vault"
+   ],
+   "file": "azure-backup.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/management + governance/00017-icon-service-Recovery-Services-Vaults.svg",
+   "kind": "icon",
+   "sha256": "f086695b1a1afd7e"
+  },
+  {
+   "key": "azure-cloud-shell",
+   "name": "Azure Cloud Shell",
+   "aliases": [
+    "Azure Cloud Shell"
+   ],
+   "file": "azure-cloud-shell.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/other/00559-icon-service-Azure-Cloud-Shell.svg",
+   "kind": "icon",
+   "sha256": "88fab60bd377a95e"
+  },
+  {
+   "key": "azure-api-management",
+   "name": "Azure API Management",
+   "aliases": [
+    "Azure API Management",
+    "azure:=API Management"
+   ],
+   "file": "azure-api-management.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/integration/10042-icon-service-API-Management-Services.svg",
+   "kind": "icon",
+   "sha256": "cf794288575f2f7b"
+  },
+  {
+   "key": "azure-mfa",
+   "name": "Microsoft Entra multifactor authentication",
+   "aliases": [
+    "Entra MFA",
+    "Azure MFA"
+   ],
+   "file": "azure-mfa.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/identity/03256-icon-service-Multi-Factor-Authentication.svg",
+   "kind": "icon",
+   "sha256": "b7ee3e3b80f9b987"
+  },
+  {
+   "key": "azure-entra-pim",
+   "name": "Microsoft Entra Privileged Identity Management",
+   "aliases": [
+    "azure:Privileged Identity Management",
+    "Entra PIM"
+   ],
+   "file": "azure-entra-pim.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/identity/02251-icon-service-Entra-Privleged-Identity-Management.svg",
+   "kind": "icon",
+   "sha256": "dc24256babf9e22a"
+  },
+  {
+   "key": "azure-entra-id-protection",
+   "name": "Microsoft Entra ID Protection",
+   "aliases": [
+    "azure:Entra ID Protection"
+   ],
+   "file": "azure-entra-id-protection.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/identity/10231-icon-service-Entra-ID-Protection.svg",
+   "kind": "icon",
+   "sha256": "e623ef595ae24cbf"
+  },
+  {
+   "key": "azure-entra-domain-services",
+   "name": "Microsoft Entra Domain Services",
+   "aliases": [
+    "Entra Domain Services"
+   ],
+   "file": "azure-entra-domain-services.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/identity/10222-icon-service-Entra-Domain-Services.svg",
+   "kind": "icon",
+   "sha256": "8b606d30fecf67a1"
+  },
+  {
+   "key": "azure-ad-b2c",
+   "name": "Azure AD B2C",
+   "aliases": [
+    "Azure AD B2C"
+   ],
+   "file": "azure-ad-b2c.svg",
+   "source": "azure",
+   "source_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+   "source_file": "Azure_Public_Service_Icons/Icons/identity/10228-icon-service-Azure-AD-B2C.svg",
+   "kind": "icon",
+   "sha256": "17491b4723031654"
+  },
+  {
+   "key": "gcp",
+   "name": "Google Cloud",
+   "aliases": [
+    "Google Cloud",
+    "GCP",
+    "Google Cloud Platform"
+   ],
+   "file": "gcp.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/googlecloud/googlecloud-original.svg",
+   "kind": "icon",
+   "sha256": "1615b3e53228faa1"
+  },
+  {
+   "key": "gcp-compute-engine",
+   "name": "Compute Engine",
+   "aliases": [
+    "gcp:Compute Engine",
+    "Google Compute Engine",
+    "gcp:GCE"
+   ],
+   "file": "gcp-compute-engine.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Compute Engine/SVG/ComputeEngine-512-color-rgb.svg",
+   "kind": "icon",
+   "sha256": "5cf9e57e4f99e125"
+  },
+  {
+   "key": "gcp-gke",
+   "name": "Google Kubernetes Engine",
+   "aliases": [
+    "GKE",
+    "Google Kubernetes Engine",
+    "gcp:GKE Autopilot"
+   ],
+   "file": "gcp-gke.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/GKE/SVG/GKE-512-color.svg",
+   "kind": "icon",
+   "sha256": "6a33654c499bc4c3"
+  },
+  {
+   "key": "gcp-cloud-run",
+   "name": "Cloud Run",
+   "aliases": [
+    "gcp:Cloud Run",
+    "Google Cloud Run",
+    "gcp:Cloud Run functions"
+   ],
+   "file": "gcp-cloud-run.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Cloud Run/SVG/CloudRun-512-color-rgb.svg",
+   "kind": "icon",
+   "sha256": "42a910e5d9f5a868"
+  },
+  {
+   "key": "gcp-cloud-storage",
+   "name": "Cloud Storage",
+   "aliases": [
+    "gcp:=Cloud Storage",
+    "Google Cloud Storage",
+    "gcp:GCS"
+   ],
+   "file": "gcp-cloud-storage.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Cloud Storage/SVG/Cloud_Storage-512-color.svg",
+   "kind": "icon",
+   "sha256": "df42fc4b652cb133"
+  },
+  {
+   "key": "gcp-bigquery",
+   "name": "BigQuery",
+   "aliases": [
+    "BigQuery",
+    "Google BigQuery"
+   ],
+   "file": "gcp-bigquery.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/BigQuery/SVG/BigQuery-512-color.svg",
+   "kind": "icon",
+   "sha256": "6c088a2a7afbfcab"
+  },
+  {
+   "key": "gcp-cloud-sql",
+   "name": "Cloud SQL",
+   "aliases": [
+    "gcp:Cloud SQL"
+   ],
+   "file": "gcp-cloud-sql.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Cloud SQL/SVG/CloudSQL-512-color.svg",
+   "kind": "icon",
+   "sha256": "4e0d3d2049a67f64"
+  },
+  {
+   "key": "gcp-spanner",
+   "name": "Spanner",
+   "aliases": [
+    "gcp:Cloud Spanner",
+    "gcp:=Spanner"
+   ],
+   "file": "gcp-spanner.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Cloud Spanner/SVG/CloudSpanner-512-color.svg",
+   "kind": "icon",
+   "sha256": "8e6e5bd76d4f41af"
+  },
+  {
+   "key": "gcp-alloydb",
+   "name": "AlloyDB",
+   "aliases": [
+    "AlloyDB",
+    "AlloyDB for PostgreSQL"
+   ],
+   "file": "gcp-alloydb.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/AlloyDB/SVG/AlloyDB-512-color.svg",
+   "kind": "icon",
+   "sha256": "6bbb783296fb9d74"
+  },
+  {
+   "key": "gcp-vertex-ai",
+   "name": "Vertex AI",
+   "aliases": [
+    "Vertex AI",
+    "Vertex AI Agent Engine",
+    "Vertex AI Search",
+    "Vertex AI Pipelines",
+    "gcp:Agent Engine"
+   ],
+   "file": "gcp-vertex-ai.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Vertex AI/SVG/VertexAI-512-color.svg",
+   "kind": "icon",
+   "sha256": "17922247f3110026"
+  },
+  {
+   "key": "gcp-looker",
+   "name": "Looker",
+   "aliases": [
+    "=Looker",
+    "Looker Studio"
+   ],
+   "file": "gcp-looker.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Looker/SVG/Looker-512-color.svg",
+   "kind": "icon",
+   "sha256": "e35fa3f9751713cd"
+  },
+  {
+   "key": "gcp-apigee",
+   "name": "Apigee",
+   "aliases": [
+    "=Apigee"
+   ],
+   "file": "gcp-apigee.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Apigee/SVG/Apigee-512-color-rgb.svg",
+   "kind": "icon",
+   "sha256": "153705e55cad80f0"
+  },
+  {
+   "key": "gcp-anthos",
+   "name": "Anthos",
+   "aliases": [
+    "=Anthos"
+   ],
+   "file": "gcp-anthos.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Anthos/SVG/Anthos-512-color.svg",
+   "kind": "icon",
+   "sha256": "ebfa6bb2ae93b666"
+  },
+  {
+   "key": "gcp-security-command-center",
+   "name": "Security Command Center",
+   "aliases": [
+    "gcp:Security Command Center",
+    "gcp:SCC"
+   ],
+   "file": "gcp-security-command-center.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Security Command Center/SVG/SecurityCommandCenter-512-color.svg",
+   "kind": "icon",
+   "sha256": "d7cadf3c5bd7d4fe"
+  },
+  {
+   "key": "gcp-security-operations",
+   "name": "Google Security Operations",
+   "aliases": [
+    "Google Security Operations",
+    "Google SecOps",
+    "=Chronicle"
+   ],
+   "file": "gcp-security-operations.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Security Operations/SVG/SecOps-512-color-rgb.svg",
+   "kind": "icon",
+   "sha256": "cbc591c716adb6b9"
+  },
+  {
+   "key": "gcp-mandiant",
+   "name": "Mandiant",
+   "aliases": [
+    "=Mandiant"
+   ],
+   "file": "gcp-mandiant.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Mandiant/SVG/Mandiant-512-color.svg",
+   "kind": "icon",
+   "sha256": "3884408b49a5b961"
+  },
+  {
+   "key": "gcp-hyperdisk",
+   "name": "Hyperdisk",
+   "aliases": [
+    "gcp:=Hyperdisk"
+   ],
+   "file": "gcp-hyperdisk.svg",
+   "source": "gcp",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "Unique Icons/Hyperdisk/SVG/Hyperdisk-512-color.svg",
+   "kind": "icon",
+   "sha256": "d60f9bd5f6025a24"
+  },
+  {
+   "key": "gcp-cloud-build",
+   "name": "Cloud Build",
+   "aliases": [
+    "gcp:=Cloud Build",
+    "Google Cloud Build"
+   ],
+   "file": "gcp-cloud-build.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_build/cloud_build.svg",
+   "kind": "icon",
+   "sha256": "2fbd6afc341de33d"
+  },
+  {
+   "key": "gcp-artifact-registry",
+   "name": "Artifact Registry",
+   "aliases": [
+    "Artifact Registry"
+   ],
+   "file": "gcp-artifact-registry.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "artifact_registry/artifact_registry.svg",
+   "kind": "icon",
+   "sha256": "f12916d3a2b3fcab"
+  },
+  {
+   "key": "gcp-cloud-deploy",
+   "name": "Cloud Deploy",
+   "aliases": [
+    "Cloud Deploy",
+    "Google Cloud Deploy"
+   ],
+   "file": "gcp-cloud-deploy.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_deploy/cloud_deploy.svg",
+   "kind": "icon",
+   "sha256": "6bb1066ea1363b69"
+  },
+  {
+   "key": "gcp-cloud-functions",
+   "name": "Cloud Functions",
+   "aliases": [
+    "gcp:Cloud Functions",
+    "Google Cloud Functions"
+   ],
+   "file": "gcp-cloud-functions.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_functions/cloud_functions.svg",
+   "kind": "icon",
+   "sha256": "4083203f7fc949ec"
+  },
+  {
+   "key": "gcp-app-engine",
+   "name": "App Engine",
+   "aliases": [
+    "gcp:App Engine",
+    "Google App Engine"
+   ],
+   "file": "gcp-app-engine.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "app_engine/app_engine.svg",
+   "kind": "icon",
+   "sha256": "df6ddd07fef65c4a"
+  },
+  {
+   "key": "gcp-pubsub",
+   "name": "Pub/Sub",
+   "aliases": [
+    "gcp:Pub/Sub",
+    "gcp:Cloud Pub/Sub",
+    "Google Cloud Pub/Sub",
+    "gcp:Pub Sub"
+   ],
+   "file": "gcp-pubsub.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "pubsub/pubsub.svg",
+   "kind": "icon",
+   "sha256": "bd71cb16b24c5a36"
+  },
+  {
+   "key": "gcp-cloud-monitoring",
+   "name": "Cloud Monitoring",
+   "aliases": [
+    "gcp:=Cloud Monitoring",
+    "Google Cloud Monitoring"
+   ],
+   "file": "gcp-cloud-monitoring.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_monitoring/cloud_monitoring.svg",
+   "kind": "icon",
+   "sha256": "804f66b773fcc5cd"
+  },
+  {
+   "key": "gcp-cloud-logging",
+   "name": "Cloud Logging",
+   "aliases": [
+    "gcp:=Cloud Logging",
+    "Google Cloud Logging",
+    "gcp:Logs Explorer"
+   ],
+   "file": "gcp-cloud-logging.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_logging/cloud_logging.svg",
+   "kind": "icon",
+   "sha256": "f7fdd93a1847fdeb"
+  },
+  {
+   "key": "gcp-cloud-trace",
+   "name": "Cloud Trace",
+   "aliases": [
+    "gcp:Cloud Trace"
+   ],
+   "file": "gcp-cloud-trace.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "trace/trace.svg",
+   "kind": "icon",
+   "sha256": "c8434efa76a4d0d1"
+  },
+  {
+   "key": "gcp-cloud-profiler",
+   "name": "Cloud Profiler",
+   "aliases": [
+    "gcp:Cloud Profiler"
+   ],
+   "file": "gcp-cloud-profiler.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "profiler/profiler.svg",
+   "kind": "icon",
+   "sha256": "77691c3534913922"
+  },
+  {
+   "key": "gcp-error-reporting",
+   "name": "Error Reporting",
+   "aliases": [
+    "gcp:=Error Reporting"
+   ],
+   "file": "gcp-error-reporting.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "error_reporting/error_reporting.svg",
+   "kind": "icon",
+   "sha256": "5e4712c2de808451"
+  },
+  {
+   "key": "gcp-cloud-audit-logs",
+   "name": "Cloud Audit Logs",
+   "aliases": [
+    "gcp:Cloud Audit Logs"
+   ],
+   "file": "gcp-cloud-audit-logs.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_audit_logs/cloud_audit_logs.svg",
+   "kind": "icon",
+   "sha256": "276a529fbe4eb430"
+  },
+  {
+   "key": "gcp-cloud-armor",
+   "name": "Cloud Armor",
+   "aliases": [
+    "gcp:Cloud Armor",
+    "Google Cloud Armor"
+   ],
+   "file": "gcp-cloud-armor.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_armor/cloud_armor.svg",
+   "kind": "icon",
+   "sha256": "69f0e9c8d64b48cd"
+  },
+  {
+   "key": "gcp-cloud-cdn",
+   "name": "Cloud CDN",
+   "aliases": [
+    "gcp:Cloud CDN"
+   ],
+   "file": "gcp-cloud-cdn.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_cdn/cloud_cdn.svg",
+   "kind": "icon",
+   "sha256": "9138a21222f0eb31"
+  },
+  {
+   "key": "gcp-cloud-dns",
+   "name": "Cloud DNS",
+   "aliases": [
+    "gcp:Cloud DNS"
+   ],
+   "file": "gcp-cloud-dns.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_dns/cloud_dns.svg",
+   "kind": "icon",
+   "sha256": "c7908fbe9f86108c"
+  },
+  {
+   "key": "gcp-cloud-load-balancing",
+   "name": "Cloud Load Balancing",
+   "aliases": [
+    "gcp:Cloud Load Balancing"
+   ],
+   "file": "gcp-cloud-load-balancing.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_load_balancing/cloud_load_balancing.svg",
+   "kind": "icon",
+   "sha256": "ea8974dc8766309a"
+  },
+  {
+   "key": "gcp-cloud-nat",
+   "name": "Cloud NAT",
+   "aliases": [
+    "gcp:Cloud NAT"
+   ],
+   "file": "gcp-cloud-nat.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_nat/cloud_nat.svg",
+   "kind": "icon",
+   "sha256": "88428f716fe11510"
+  },
+  {
+   "key": "gcp-cloud-vpn",
+   "name": "Cloud VPN",
+   "aliases": [
+    "gcp:Cloud VPN"
+   ],
+   "file": "gcp-cloud-vpn.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_vpn/cloud_vpn.svg",
+   "kind": "icon",
+   "sha256": "868f5c9e0f72db83"
+  },
+  {
+   "key": "gcp-cloud-interconnect",
+   "name": "Cloud Interconnect",
+   "aliases": [
+    "gcp:Cloud Interconnect"
+   ],
+   "file": "gcp-cloud-interconnect.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_interconnect/cloud_interconnect.svg",
+   "kind": "icon",
+   "sha256": "c8f10842213b314b"
+  },
+  {
+   "key": "gcp-cloud-router",
+   "name": "Cloud Router",
+   "aliases": [
+    "gcp:Cloud Router"
+   ],
+   "file": "gcp-cloud-router.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_router/cloud_router.svg",
+   "kind": "icon",
+   "sha256": "50a348b337bb2716"
+  },
+  {
+   "key": "gcp-vpc",
+   "name": "Virtual Private Cloud (Google Cloud)",
+   "aliases": [
+    "Google Cloud VPC"
+   ],
+   "file": "gcp-vpc.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "virtual_private_cloud/virtual_private_cloud.svg",
+   "kind": "icon",
+   "sha256": "68ea0f50027d41b4"
+  },
+  {
+   "key": "gcp-iam",
+   "name": "Cloud IAM",
+   "aliases": [
+    "gcp:Cloud IAM",
+    "Google Cloud IAM"
+   ],
+   "file": "gcp-iam.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "identity_and_access_management/identity_and_access_management.svg",
+   "kind": "icon",
+   "sha256": "16642a394d5eb28b"
+  },
+  {
+   "key": "gcp-identity-aware-proxy",
+   "name": "Identity-Aware Proxy",
+   "aliases": [
+    "gcp:Identity-Aware Proxy",
+    "gcp:IAP"
+   ],
+   "file": "gcp-identity-aware-proxy.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "identity-aware_proxy/identity-aware_proxy.svg",
+   "kind": "icon",
+   "sha256": "69bb9cf492b5d924"
+  },
+  {
+   "key": "gcp-identity-platform",
+   "name": "Identity Platform",
+   "aliases": [
+    "gcp:=Identity Platform"
+   ],
+   "file": "gcp-identity-platform.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "identity_platform/identity_platform.svg",
+   "kind": "icon",
+   "sha256": "17d2d94e7e75dc96"
+  },
+  {
+   "key": "gcp-secret-manager",
+   "name": "Secret Manager",
+   "aliases": [
+    "gcp:Secret Manager",
+    "Google Secret Manager"
+   ],
+   "file": "gcp-secret-manager.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "secret_manager/secret_manager.svg",
+   "kind": "icon",
+   "sha256": "194b0f81870b2650"
+  },
+  {
+   "key": "gcp-cloud-kms",
+   "name": "Cloud KMS",
+   "aliases": [
+    "gcp:Cloud KMS",
+    "gcp:Cloud Key Management Service"
+   ],
+   "file": "gcp-cloud-kms.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "key_management_service/key_management_service.svg",
+   "kind": "icon",
+   "sha256": "036eeb3ddef1f08b"
+  },
+  {
+   "key": "gcp-cloud-hsm",
+   "name": "Cloud HSM",
+   "aliases": [
+    "gcp:Cloud HSM"
+   ],
+   "file": "gcp-cloud-hsm.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_hsm/cloud_hsm.svg",
+   "kind": "icon",
+   "sha256": "036344b9907d258b"
+  },
+  {
+   "key": "gcp-binary-authorization",
+   "name": "Binary Authorization",
+   "aliases": [
+    "gcp:=Binary Authorization"
+   ],
+   "file": "gcp-binary-authorization.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "binary_authorization/binary_authorization.svg",
+   "kind": "icon",
+   "sha256": "db216c1a0c09ecaf"
+  },
+  {
+   "key": "gcp-sensitive-data-protection",
+   "name": "Sensitive Data Protection",
+   "aliases": [
+    "gcp:Sensitive Data Protection",
+    "gcp:Cloud DLP"
+   ],
+   "file": "gcp-sensitive-data-protection.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "data_loss_prevention_api/data_loss_prevention_api.svg",
+   "kind": "icon",
+   "sha256": "3b167444bc71bfe2"
+  },
+  {
+   "key": "gcp-certificate-manager",
+   "name": "Certificate Manager",
+   "aliases": [
+    "gcp:=Certificate Manager"
+   ],
+   "file": "gcp-certificate-manager.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "certificate_manager/certificate_manager.svg",
+   "kind": "icon",
+   "sha256": "559ccd229f0a6a00"
+  },
+  {
+   "key": "gcp-dataflow",
+   "name": "Dataflow",
+   "aliases": [
+    "gcp:=Dataflow",
+    "Google Cloud Dataflow"
+   ],
+   "file": "gcp-dataflow.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "dataflow/dataflow.svg",
+   "kind": "icon",
+   "sha256": "936ae0c8f4eaf551"
+  },
+  {
+   "key": "gcp-dataproc",
+   "name": "Dataproc",
+   "aliases": [
+    "gcp:Dataproc"
+   ],
+   "file": "gcp-dataproc.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "dataproc/dataproc.svg",
+   "kind": "icon",
+   "sha256": "44e3b84f3312ddce"
+  },
+  {
+   "key": "gcp-bigtable",
+   "name": "Bigtable",
+   "aliases": [
+    "gcp:=Bigtable",
+    "Cloud Bigtable"
+   ],
+   "file": "gcp-bigtable.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "bigtable/bigtable.svg",
+   "kind": "icon",
+   "sha256": "88120688828ab2f3"
+  },
+  {
+   "key": "gcp-firestore",
+   "name": "Firestore",
+   "aliases": [
+    "gcp:=Firestore",
+    "Cloud Firestore"
+   ],
+   "file": "gcp-firestore.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "firestore/firestore.svg",
+   "kind": "icon",
+   "sha256": "2452104b804806ec"
+  },
+  {
+   "key": "gcp-memorystore",
+   "name": "Memorystore",
+   "aliases": [
+    "gcp:=Memorystore"
+   ],
+   "file": "gcp-memorystore.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "memorystore/memorystore.svg",
+   "kind": "icon",
+   "sha256": "e1e14c0fa7a2a155"
+  },
+  {
+   "key": "gcp-filestore",
+   "name": "Filestore",
+   "aliases": [
+    "gcp:=Filestore"
+   ],
+   "file": "gcp-filestore.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "filestore/filestore.svg",
+   "kind": "icon",
+   "sha256": "cf0dddecd33f3c2a"
+  },
+  {
+   "key": "gcp-cloud-scheduler",
+   "name": "Cloud Scheduler",
+   "aliases": [
+    "gcp:Cloud Scheduler"
+   ],
+   "file": "gcp-cloud-scheduler.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_scheduler/cloud_scheduler.svg",
+   "kind": "icon",
+   "sha256": "f1880ba2be9c1f29"
+  },
+  {
+   "key": "gcp-cloud-tasks",
+   "name": "Cloud Tasks",
+   "aliases": [
+    "gcp:Cloud Tasks"
+   ],
+   "file": "gcp-cloud-tasks.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_tasks/cloud_tasks.svg",
+   "kind": "icon",
+   "sha256": "7e74840375dd1002"
+  },
+  {
+   "key": "gcp-workflows",
+   "name": "Workflows (Google Cloud)",
+   "aliases": [
+    "Cloud Workflows",
+    "Google Cloud Workflows"
+   ],
+   "file": "gcp-workflows.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "workflows/workflows.svg",
+   "kind": "icon",
+   "sha256": "8ec518111280257e"
+  },
+  {
+   "key": "gcp-eventarc",
+   "name": "Eventarc",
+   "aliases": [
+    "gcp:=Eventarc"
+   ],
+   "file": "gcp-eventarc.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "eventarc/eventarc.svg",
+   "kind": "icon",
+   "sha256": "6c79e4660b5196c0"
+  },
+  {
+   "key": "gcp-cloud-composer",
+   "name": "Cloud Composer",
+   "aliases": [
+    "gcp:Cloud Composer"
+   ],
+   "file": "gcp-cloud-composer.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_composer/cloud_composer.svg",
+   "kind": "icon",
+   "sha256": "3066a9dadb30f601"
+  },
+  {
+   "key": "gcp-cloud-shell",
+   "name": "Cloud Shell (Google Cloud)",
+   "aliases": [
+    "Google Cloud Shell"
+   ],
+   "file": "gcp-cloud-shell.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_shell/cloud_shell.svg",
+   "kind": "icon",
+   "sha256": "d616f79ead995482"
+  },
+  {
+   "key": "gcp-cloud-code",
+   "name": "Cloud Code",
+   "aliases": [
+    "gcp:Cloud Code"
+   ],
+   "file": "gcp-cloud-code.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_code/cloud_code.svg",
+   "kind": "icon",
+   "sha256": "6feff41dcc06d955"
+  },
+  {
+   "key": "gcp-dialogflow",
+   "name": "Dialogflow",
+   "aliases": [
+    "=Dialogflow",
+    "Dialogflow CX"
+   ],
+   "file": "gcp-dialogflow.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "dialogflow/dialogflow.svg",
+   "kind": "icon",
+   "sha256": "abe7d410df23d6d2"
+  },
+  {
+   "key": "gcp-document-ai",
+   "name": "Document AI",
+   "aliases": [
+    "gcp:Document AI"
+   ],
+   "file": "gcp-document-ai.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "document_ai/document_ai.svg",
+   "kind": "icon",
+   "sha256": "e923224022c7aab2"
+  },
+  {
+   "key": "gcp-container-registry",
+   "name": "Container Registry",
+   "aliases": [
+    "gcp:=Container Registry",
+    "Google Container Registry",
+    "gcp:GCR"
+   ],
+   "file": "gcp-container-registry.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "container_registry/container_registry.svg",
+   "kind": "icon",
+   "sha256": "aee6fbede1dc486a"
+  },
+  {
+   "key": "gcp-cloud-tpu",
+   "name": "Cloud TPU",
+   "aliases": [
+    "gcp:Cloud TPU",
+    "gcp:TPU",
+    "gcp:TPUs"
+   ],
+   "file": "gcp-cloud-tpu.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_tpu/cloud_tpu.svg",
+   "kind": "icon",
+   "sha256": "5d61d9bc819d32ec"
+  },
+  {
+   "key": "gcp-cloud-gpu",
+   "name": "Cloud GPUs",
+   "aliases": [
+    "gcp:Cloud GPU",
+    "gcp:Cloud GPUs"
+   ],
+   "file": "gcp-cloud-gpu.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_gpu/cloud_gpu.svg",
+   "kind": "icon",
+   "sha256": "e64814d1c5ce5395"
+  },
+  {
+   "key": "gcp-network-intelligence-center",
+   "name": "Network Intelligence Center",
+   "aliases": [
+    "gcp:Network Intelligence Center"
+   ],
+   "file": "gcp-network-intelligence-center.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "network_intelligence_center/network_intelligence_center.svg",
+   "kind": "icon",
+   "sha256": "42db43d042449bc8"
+  },
+  {
+   "key": "gcp-private-service-connect",
+   "name": "Private Service Connect",
+   "aliases": [
+    "gcp:Private Service Connect",
+    "gcp:PSC"
+   ],
+   "file": "gcp-private-service-connect.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "private_service_connect/private_service_connect.svg",
+   "kind": "icon",
+   "sha256": "afa5eaa1a3f17d3c"
+  },
+  {
+   "key": "gcp-config-management",
+   "name": "Config Sync",
+   "aliases": [
+    "Anthos Config Management",
+    "gcp:Config Sync"
+   ],
+   "file": "gcp-config-management.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "anthos_config_management/anthos_config_management.svg",
+   "kind": "icon",
+   "sha256": "7645208e97e77898"
+  },
+  {
+   "key": "gcp-service-mesh",
+   "name": "Cloud Service Mesh",
+   "aliases": [
+    "gcp:Cloud Service Mesh",
+    "Anthos Service Mesh"
+   ],
+   "file": "gcp-service-mesh.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "anthos_service_mesh/anthos_service_mesh.svg",
+   "kind": "icon",
+   "sha256": "1aad1090333442b1"
+  },
+  {
+   "key": "gcp-assured-workloads",
+   "name": "Assured Workloads",
+   "aliases": [
+    "gcp:Assured Workloads"
+   ],
+   "file": "gcp-assured-workloads.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "assured_workloads/assured_workloads.svg",
+   "kind": "icon",
+   "sha256": "ff1b0923a88d7664"
+  },
+  {
+   "key": "gcp-beyondcorp",
+   "name": "BeyondCorp",
+   "aliases": [
+    "BeyondCorp",
+    "BeyondCorp Enterprise",
+    "Chrome Enterprise Premium"
+   ],
+   "file": "gcp-beyondcorp.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "beyondcorp/beyondcorp.svg",
+   "kind": "icon",
+   "sha256": "3538b87886135a92"
+  },
+  {
+   "key": "gcp-cloud-asset-inventory",
+   "name": "Cloud Asset Inventory",
+   "aliases": [
+    "gcp:Cloud Asset Inventory"
+   ],
+   "file": "gcp-cloud-asset-inventory.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "cloud_asset_inventory/cloud_asset_inventory.svg",
+   "kind": "icon",
+   "sha256": "5dc0cd9109ab77a9"
+  },
+  {
+   "key": "gcp-policy-analyzer",
+   "name": "Policy Analyzer",
+   "aliases": [
+    "gcp:Policy Analyzer"
+   ],
+   "file": "gcp-policy-analyzer.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "policy_analyzer/policy_analyzer.svg",
+   "kind": "icon",
+   "sha256": "f8f1490a4df693ce"
+  },
+  {
+   "key": "gcp-cloud-billing",
+   "name": "Cloud Billing",
+   "aliases": [
+    "gcp:Cloud Billing"
+   ],
+   "file": "gcp-cloud-billing.svg",
+   "source": "gcp-legacy",
+   "source_url": "https://cloud.google.com/icons",
+   "source_file": "billing/billing.svg",
+   "kind": "icon",
+   "sha256": "b96494692f6a5548"
+  },
+  {
+   "key": "gcp-gemini",
+   "name": "Gemini",
+   "aliases": [
+    "=Gemini",
+    "Google Gemini",
+    "Gemini Code Assist",
+    "Gemini CLI",
+    "Gemini for Google Cloud"
+   ],
+   "file": "gcp-gemini.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/googlegemini.svg",
+   "kind": "mark",
+   "brand_source": "https://gemini.google.com",
+   "colour": "#8E75B2",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "404eba6940a54e63"
+  },
+  {
+   "key": "kubernetes",
+   "name": "Kubernetes",
+   "aliases": [
+    "Kubernetes",
+    "K8s"
+   ],
+   "file": "kubernetes.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/kubernetes/icon/color/kubernetes-icon-color.svg",
+   "kind": "icon",
+   "sha256": "ff5427cfeeff39e8"
+  },
+  {
+   "key": "helm",
+   "name": "Helm",
+   "aliases": [
+    "=Helm",
+    "Helm chart",
+    "Helm charts"
+   ],
+   "file": "helm.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/helm/icon/color/helm-icon-color.svg",
+   "kind": "icon",
+   "sha256": "ad04fbc7841a5502"
+  },
+  {
+   "key": "prometheus",
+   "name": "Prometheus",
+   "aliases": [
+    "Prometheus",
+    "PromQL",
+    "Alertmanager"
+   ],
+   "file": "prometheus.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/prometheus/icon/color/prometheus-icon-color.svg",
+   "kind": "icon",
+   "sha256": "a96d48cc7f1c91de"
+  },
+  {
+   "key": "argo",
+   "name": "Argo",
+   "aliases": [
+    "Argo",
+    "Argo CD",
+    "ArgoCD",
+    "Argo Workflows",
+    "Argo Rollouts",
+    "Argo Events",
+    "Argo Project"
+   ],
+   "file": "argo.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/argo/icon/color/argo-icon-color.svg",
+   "kind": "icon",
+   "sha256": "e926e477a7912364"
+  },
+  {
+   "key": "opentelemetry",
+   "name": "OpenTelemetry",
+   "aliases": [
+    "OpenTelemetry",
+    "OTel",
+    "OpenTelemetry Collector"
+   ],
+   "file": "opentelemetry.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/opentelemetry/icon/color/opentelemetry-icon-color.svg",
+   "kind": "icon",
+   "sha256": "f19d3aa81895ba0d"
+  },
+  {
+   "key": "jaeger",
+   "name": "Jaeger",
+   "aliases": [
+    "=Jaeger"
+   ],
+   "file": "jaeger.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/jaeger/icon/color/jaeger-icon-color.svg",
+   "kind": "icon",
+   "sha256": "8a0405c39367a378"
+  },
+  {
+   "key": "fluentd",
+   "name": "Fluentd",
+   "aliases": [
+    "=Fluentd"
+   ],
+   "file": "fluentd.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/fluentd/icon/color/fluentd-icon-color.svg",
+   "kind": "icon",
+   "sha256": "bd92f3c942e4e275"
+  },
+  {
+   "key": "fluent-bit",
+   "name": "Fluent Bit",
+   "aliases": [
+    "Fluent Bit"
+   ],
+   "file": "fluent-bit.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/fluentd/fluentbit/icon/fluentbit-icon-color.svg",
+   "kind": "icon",
+   "sha256": "13e5ea9b72ac8dfd"
+  },
+  {
+   "key": "envoy",
+   "name": "Envoy",
+   "aliases": [
+    "=Envoy",
+    "Envoy Proxy"
+   ],
+   "file": "envoy.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/envoy/icon/color/envoy-icon-color.svg",
+   "kind": "icon",
+   "sha256": "df8b8caf4cf8763b"
+  },
+  {
+   "key": "istio",
+   "name": "Istio",
+   "aliases": [
+    "=Istio"
+   ],
+   "file": "istio.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/istio/icon/color/istio-icon-color.svg",
+   "kind": "icon",
+   "sha256": "f5d5e6e64b794721"
+  },
+  {
+   "key": "linkerd",
+   "name": "Linkerd",
+   "aliases": [
+    "=Linkerd"
+   ],
+   "file": "linkerd.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/linkerd/icon/color/linkerd-icon-color.svg",
+   "kind": "icon",
+   "sha256": "e43dda1077018cb4"
+  },
+  {
+   "key": "containerd",
+   "name": "containerd",
+   "aliases": [
+    "containerd"
+   ],
+   "file": "containerd.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/containerd/icon/color/containerd-icon-color.svg",
+   "kind": "icon",
+   "sha256": "eafe28eeeb362a96"
+  },
+  {
+   "key": "cri-o",
+   "name": "CRI-O",
+   "aliases": [
+    "CRI-O"
+   ],
+   "file": "cri-o.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/crio/icon/color/crio-icon-color.svg",
+   "kind": "icon",
+   "sha256": "368a8bea52003eb5"
+  },
+  {
+   "key": "etcd",
+   "name": "etcd",
+   "aliases": [
+    "etcd"
+   ],
+   "file": "etcd.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/etcd/icon/color/etcd-icon-color.svg",
+   "kind": "icon",
+   "sha256": "67535552e9930d1b"
+  },
+  {
+   "key": "coredns",
+   "name": "CoreDNS",
+   "aliases": [
+    "CoreDNS"
+   ],
+   "file": "coredns.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/coredns/icon/color/coredns-icon-color.svg",
+   "kind": "icon",
+   "sha256": "666fab0f41ee8cfe"
+  },
+  {
+   "key": "harbor",
+   "name": "Harbor",
+   "aliases": [
+    "=Harbor"
+   ],
+   "file": "harbor.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/harbor/icon/color/harbor-icon-color.svg",
+   "kind": "icon",
+   "sha256": "874d9348f306fdda"
+  },
+  {
+   "key": "flux",
+   "name": "Flux",
+   "aliases": [
+    "=Flux",
+    "Flux CD",
+    "FluxCD"
+   ],
+   "file": "flux.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/flux/icon/color/flux-icon-color.svg",
+   "kind": "icon",
+   "sha256": "510f51528a81ae0e"
+  },
+  {
+   "key": "falco",
+   "name": "Falco",
+   "aliases": [
+    "=Falco"
+   ],
+   "file": "falco.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/falco/icon/color/falco-icon-color.svg",
+   "kind": "icon",
+   "sha256": "bf9150b6fca5c518"
+  },
+  {
+   "key": "cilium",
+   "name": "Cilium",
+   "aliases": [
+    "=Cilium"
+   ],
+   "file": "cilium.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/cilium/icon/color/cilium_icon-color.svg",
+   "kind": "icon",
+   "sha256": "b36a549db4a7b2a0"
+  },
+  {
+   "key": "keda",
+   "name": "KEDA",
+   "aliases": [
+    "KEDA"
+   ],
+   "file": "keda.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/keda/icon/color/keda-icon-color.svg",
+   "kind": "icon",
+   "sha256": "73eb2b768dcc635d"
+  },
+  {
+   "key": "knative",
+   "name": "Knative",
+   "aliases": [
+    "=Knative"
+   ],
+   "file": "knative.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/knative/icon/color/knative-icon-color.svg",
+   "kind": "icon",
+   "sha256": "f6b52d202ee7ea2f"
+  },
+  {
+   "key": "open-policy-agent",
+   "name": "Open Policy Agent",
+   "aliases": [
+    "Open Policy Agent",
+    "OPA",
+    "Gatekeeper",
+    "OPA Gatekeeper"
+   ],
+   "file": "open-policy-agent.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/open-policy-agent/icon/color/opa-icon-color.svg",
+   "kind": "icon",
+   "sha256": "41433b33d8b0c021"
+  },
+  {
+   "key": "kyverno",
+   "name": "Kyverno",
+   "aliases": [
+    "=Kyverno"
+   ],
+   "file": "kyverno.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/kyverno/icon/color/kyverno-icon-color.svg",
+   "kind": "icon",
+   "sha256": "41b8a114fe1856b6"
+  },
+  {
+   "key": "cert-manager",
+   "name": "cert-manager",
+   "aliases": [
+    "cert-manager"
+   ],
+   "file": "cert-manager.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/cert-manager/icon/color/cert-manager-icon-color.svg",
+   "kind": "icon",
+   "sha256": "95f2f3599af9f25e"
+  },
+  {
+   "key": "crossplane",
+   "name": "Crossplane",
+   "aliases": [
+    "=Crossplane"
+   ],
+   "file": "crossplane.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/crossplane/icon/color/crossplane-icon-color.svg",
+   "kind": "icon",
+   "sha256": "79f72a5cd3c21a76"
+  },
+  {
+   "key": "thanos",
+   "name": "Thanos",
+   "aliases": [
+    "=Thanos"
+   ],
+   "file": "thanos.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/thanos/icon/color/thanos-icon-color.svg",
+   "kind": "icon",
+   "sha256": "035fafccdce875c0"
+  },
+  {
+   "key": "cortex",
+   "name": "Cortex",
+   "aliases": [
+    "=Cortex"
+   ],
+   "file": "cortex.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/cortex/icon/color/cortex-icon-color.svg",
+   "kind": "icon",
+   "sha256": "50d2e99b22b9fb5a"
+  },
+  {
+   "key": "grpc",
+   "name": "gRPC",
+   "aliases": [
+    "gRPC"
+   ],
+   "file": "grpc.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/grpc/icon/color/grpc-icon-color.svg",
+   "kind": "icon",
+   "sha256": "ff4b554dd6bf2919"
+  },
+  {
+   "key": "cloudevents",
+   "name": "CloudEvents",
+   "aliases": [
+    "CloudEvents"
+   ],
+   "file": "cloudevents.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/cloudevents/icon/color/cloudevents-icon-color.svg",
+   "kind": "icon",
+   "sha256": "016b5dae89453d5b"
+  },
+  {
+   "key": "buildpacks",
+   "name": "Cloud Native Buildpacks",
+   "aliases": [
+    "=Buildpacks",
+    "Cloud Native Buildpacks"
+   ],
+   "file": "buildpacks.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/buildpacks/icon/color/buildpacks-icon-color.svg",
+   "kind": "icon",
+   "sha256": "30f4454ba4baa11d"
+  },
+  {
+   "key": "backstage",
+   "name": "Backstage",
+   "aliases": [
+    "=Backstage"
+   ],
+   "file": "backstage.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/backstage/icon/color/backstage-icon-color.svg",
+   "kind": "icon",
+   "sha256": "04cf977cf3fea6e7"
+  },
+  {
+   "key": "dapr",
+   "name": "Dapr",
+   "aliases": [
+    "=Dapr"
+   ],
+   "file": "dapr.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/dapr/icon/color/dapr-icon-color.svg",
+   "kind": "icon",
+   "sha256": "7fbee97c59e25b31"
+  },
+  {
+   "key": "rook",
+   "name": "Rook",
+   "aliases": [
+    "=Rook"
+   ],
+   "file": "rook.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/rook/icon/color/rook-icon-color.svg",
+   "kind": "icon",
+   "sha256": "408c2e0bad826a01"
+  },
+  {
+   "key": "longhorn",
+   "name": "Longhorn",
+   "aliases": [
+    "=Longhorn"
+   ],
+   "file": "longhorn.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/longhorn/icon/color/longhorn-icon-color.svg",
+   "kind": "icon",
+   "sha256": "aea36a2d8b74e193"
+  },
+  {
+   "key": "nats",
+   "name": "NATS",
+   "aliases": [
+    "=NATS"
+   ],
+   "file": "nats.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/nats/icon/color/nats-icon-color.svg",
+   "kind": "icon",
+   "sha256": "aeac64fac2ef4226"
+  },
+  {
+   "key": "kubevirt",
+   "name": "KubeVirt",
+   "aliases": [
+    "KubeVirt"
+   ],
+   "file": "kubevirt.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/kubevirt/icon/color/kubevirt-icon-color.svg",
+   "kind": "icon",
+   "sha256": "13b92d8667e3a20c"
+  },
+  {
+   "key": "opentofu",
+   "name": "OpenTofu",
+   "aliases": [
+    "OpenTofu"
+   ],
+   "file": "opentofu.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/opentofu/icon/color/opentofu-icon-color.svg",
+   "kind": "icon",
+   "sha256": "8bbde074dfc2b0e3"
+  },
+  {
+   "key": "podman",
+   "name": "Podman",
+   "aliases": [
+    "=Podman"
+   ],
+   "file": "podman.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/podman-container-tools/icon/color/podman-icon-color.svg",
+   "kind": "icon",
+   "sha256": "e586b84c95b8afd3"
+  },
+  {
+   "key": "cni",
+   "name": "CNI",
+   "aliases": [
+    "CNI",
+    "Container Network Interface"
+   ],
+   "file": "cni.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/cni/icon/color/cni-icon-color.svg",
+   "kind": "icon",
+   "sha256": "2aa2226689ec4e81"
+  },
+  {
+   "key": "opencost",
+   "name": "OpenCost",
+   "aliases": [
+    "OpenCost"
+   ],
+   "file": "opencost.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/opencost/icon/color/Opencost_Icon_Color.svg",
+   "kind": "icon",
+   "sha256": "6d51de4530444789"
+  },
+  {
+   "key": "kubeflow",
+   "name": "Kubeflow",
+   "aliases": [
+    "=Kubeflow"
+   ],
+   "file": "kubeflow.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/kubeflow/icon/color/kubeflow-icon.svg",
+   "kind": "icon",
+   "sha256": "281d565f7b18c807"
+  },
+  {
+   "key": "keycloak",
+   "name": "Keycloak",
+   "aliases": [
+    "=Keycloak"
+   ],
+   "file": "keycloak.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/keycloak/icon/color/keycloak-icon-color.svg",
+   "kind": "icon",
+   "sha256": "488472bcd75c7cfe"
+  },
+  {
+   "key": "opengitops",
+   "name": "OpenGitOps",
+   "aliases": [
+    "OpenGitOps"
+   ],
+   "file": "opengitops.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/opengitops/icon/color/opengitops-icon-color.svg",
+   "kind": "icon",
+   "sha256": "8516aaeb9414f871"
+  },
+  {
+   "key": "litmus",
+   "name": "LitmusChaos",
+   "aliases": [
+    "LitmusChaos",
+    "=Litmus"
+   ],
+   "file": "litmus.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/litmus/icon/color/litmus-icon-color.svg",
+   "kind": "icon",
+   "sha256": "989bd2840000f330"
+  },
+  {
+   "key": "chaos-mesh",
+   "name": "Chaos Mesh",
+   "aliases": [
+    "Chaos Mesh"
+   ],
+   "file": "chaos-mesh.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/chaosmesh/icon/color/chaosmesh-icon-color.svg",
+   "kind": "icon",
+   "sha256": "b7a645c12eabb380"
+  },
+  {
+   "key": "kubescape",
+   "name": "Kubescape",
+   "aliases": [
+    "Kubescape"
+   ],
+   "file": "kubescape.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/kubescape/icon/color/kubescape-icon-color.svg",
+   "kind": "icon",
+   "sha256": "d1ad06063242f20c"
+  },
+  {
+   "key": "notary",
+   "name": "Notary",
+   "aliases": [
+    "=Notary",
+    "Notation"
+   ],
+   "file": "notary.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/notary/icon/color/notary-project-icon-color.svg",
+   "kind": "icon",
+   "sha256": "8af2c9e2abb9f017"
+  },
+  {
+   "key": "spiffe",
+   "name": "SPIFFE",
+   "aliases": [
+    "=SPIFFE"
+   ],
+   "file": "spiffe.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/spiffe/icon/color/spiffe-icon-color.svg",
+   "kind": "icon",
+   "sha256": "1d6758cd0f323565"
+  },
+  {
+   "key": "spire",
+   "name": "SPIRE",
+   "aliases": [
+    "=SPIRE"
+   ],
+   "file": "spire.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/spire/icon/color/spire-icon-color.svg",
+   "kind": "icon",
+   "sha256": "08af3a72aac9f7d5"
+  },
+  {
+   "key": "external-secrets",
+   "name": "External Secrets Operator",
+   "aliases": [
+    "External Secrets Operator",
+    "External Secrets"
+   ],
+   "file": "external-secrets.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/external-secrets-operator/icon/color/eso-icon-color.svg",
+   "kind": "icon",
+   "sha256": "515be6601856c792"
+  },
+  {
+   "key": "metallb",
+   "name": "MetalLB",
+   "aliases": [
+    "MetalLB"
+   ],
+   "file": "metallb.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/metallb/icon/color/metallb-icon-color.svg",
+   "kind": "icon",
+   "sha256": "7fc41c6b98850d0b"
+  },
+  {
+   "key": "kserve",
+   "name": "KServe",
+   "aliases": [
+    "KServe"
+   ],
+   "file": "kserve.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/kserve/icon/color/k-serve-icon-color.svg",
+   "kind": "icon",
+   "notes": [
+    "viewBox added for scaling"
+   ],
+   "sha256": "ecd4c62b90ccea4a"
+  },
+  {
+   "key": "k3s",
+   "name": "K3s",
+   "aliases": [
+    "K3s"
+   ],
+   "file": "k3s.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/k3s/icon/color/k3s-icon-color.svg",
+   "kind": "icon",
+   "sha256": "c6231341ab65571c"
+  },
+  {
+   "key": "kubeedge",
+   "name": "KubeEdge",
+   "aliases": [
+    "KubeEdge"
+   ],
+   "file": "kubeedge.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/kubeedge/icon/color/kubeedge-icon-color.svg",
+   "kind": "icon",
+   "sha256": "98cff10a023509fc"
+  },
+  {
+   "key": "vitess",
+   "name": "Vitess",
+   "aliases": [
+    "=Vitess"
+   ],
+   "file": "vitess.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/vitess/icon/color/vitess-icon-color.svg",
+   "kind": "icon",
+   "sha256": "c6d8100e52eb1966"
+  },
+  {
+   "key": "strimzi",
+   "name": "Strimzi",
+   "aliases": [
+    "=Strimzi"
+   ],
+   "file": "strimzi.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/strimzi/icon/color/strimzi-icon-color.svg",
+   "kind": "icon",
+   "sha256": "e962d30b70422289"
+  },
+  {
+   "key": "artifact-hub",
+   "name": "Artifact Hub",
+   "aliases": [
+    "Artifact Hub"
+   ],
+   "file": "artifact-hub.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/artifacthub/icon/color/artifacthub-icon-color.svg",
+   "kind": "icon",
+   "sha256": "88cdfb8dc2928cbd"
+  },
+  {
+   "key": "in-toto",
+   "name": "in-toto",
+   "aliases": [
+    "in-toto"
+   ],
+   "file": "in-toto.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/in-toto/icon/color/in-toto-icon-color.svg",
+   "kind": "icon",
+   "sha256": "d18d7d053f1b950a"
+  },
+  {
+   "key": "perses",
+   "name": "Perses",
+   "aliases": [
+    "Perses"
+   ],
+   "file": "perses.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/perses/icon/color/perses-icon-color.svg",
+   "kind": "icon",
+   "sha256": "f212d23107a433a3"
+  },
+  {
+   "key": "dex",
+   "name": "Dex",
+   "aliases": [
+    "=Dex"
+   ],
+   "file": "dex.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/dex/icon/color/dex-icon-color.svg",
+   "kind": "icon",
+   "sha256": "40930bb3efc60675"
+  },
+  {
+   "key": "operator-framework",
+   "name": "Operator Framework",
+   "aliases": [
+    "Operator Framework",
+    "Operator SDK"
+   ],
+   "file": "operator-framework.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/operatorframework/icon/color/operatorframework-icon-color.svg",
+   "kind": "icon",
+   "sha256": "a221640ba6f84618"
+  },
+  {
+   "key": "tuf",
+   "name": "The Update Framework",
+   "aliases": [
+    "The Update Framework",
+    "TUF"
+   ],
+   "file": "tuf.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/tuf/icon/color/tuf-icon-color.svg",
+   "kind": "icon",
+   "sha256": "63382a484a56a0e7"
+  },
+  {
+   "key": "telepresence",
+   "name": "Telepresence",
+   "aliases": [
+    "=Telepresence"
+   ],
+   "file": "telepresence.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/telepresence/icon/color/telepresence-icon-color.svg",
+   "kind": "icon",
+   "sha256": "9e3b1b2f0b3cbc27"
+  },
+  {
+   "key": "cloud-custodian",
+   "name": "Cloud Custodian",
+   "aliases": [
+    "Cloud Custodian"
+   ],
+   "file": "cloud-custodian.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/projects/cloudcustodian/icon/color/cloudcustodian-icon-color.svg",
+   "kind": "icon",
+   "sha256": "864a04b0c9461203"
+  },
+  {
+   "key": "cncf",
+   "name": "CNCF",
+   "aliases": [
+    "CNCF",
+    "Cloud Native Computing Foundation"
+   ],
+   "file": "cncf.svg",
+   "source": "cncf",
+   "source_url": "https://github.com/cncf/artwork",
+   "source_file": "artwork-main/other/cncf/icon/color/cncf-icon-color.svg",
+   "kind": "icon",
+   "sha256": "f763d6ac6e2316b6"
+  },
+  {
+   "key": "hashicorp",
+   "name": "HashiCorp",
+   "aliases": [
+    "HashiCorp"
+   ],
+   "file": "hashicorp.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/hashicorp.svg",
+   "kind": "mark",
+   "guidelines": "https://www.hashicorp.com/brand",
+   "brand_source": "https://www.hashicorp.com",
+   "colour": "#000000",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "027ef46f2b7a71b0"
+  },
+  {
+   "key": "terraform",
+   "name": "Terraform",
+   "aliases": [
+    "Terraform",
+    "HCP Terraform",
+    "Terraform Cloud"
+   ],
+   "file": "terraform.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/terraform/terraform-original.svg",
+   "kind": "icon",
+   "sha256": "0be6427291ae47f0"
+  },
+  {
+   "key": "vault",
+   "name": "Vault",
+   "aliases": [
+    "=Vault",
+    "HashiCorp Vault",
+    "HCP Vault"
+   ],
+   "file": "vault.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/vault/vault-original.svg",
+   "kind": "icon",
+   "sha256": "7ba6a343ddad8558"
+  },
+  {
+   "key": "consul",
+   "name": "Consul",
+   "aliases": [
+    "=Consul",
+    "HashiCorp Consul"
+   ],
+   "file": "consul.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/consul/consul-original.svg",
+   "kind": "icon",
+   "sha256": "5719703e2668ec60"
+  },
+  {
+   "key": "packer",
+   "name": "Packer",
+   "aliases": [
+    "=Packer",
+    "HashiCorp Packer"
+   ],
+   "file": "packer.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/packer/packer-original.svg",
+   "kind": "icon",
+   "sha256": "d2aa34e5d5ff5162"
+  },
+  {
+   "key": "nomad",
+   "name": "Nomad",
+   "aliases": [
+    "=Nomad",
+    "HashiCorp Nomad"
+   ],
+   "file": "nomad.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/nomad/nomad-original.svg",
+   "kind": "icon",
+   "sha256": "10f6dcec57364b7e"
+  },
+  {
+   "key": "vagrant",
+   "name": "Vagrant",
+   "aliases": [
+    "=Vagrant"
+   ],
+   "file": "vagrant.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/vagrant/vagrant-original.svg",
+   "kind": "icon",
+   "sha256": "daddd8af47a144d7"
+  },
+  {
+   "key": "github",
+   "name": "GitHub",
+   "aliases": [
+    "GitHub",
+    "GitHub Enterprise",
+    "GitHub Enterprise Cloud",
+    "GitHub Enterprise Server",
+    "GitHub.com"
+   ],
+   "file": "github.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/github.svg",
+   "kind": "mark",
+   "guidelines": "https://github.com/logos",
+   "brand_source": "https://github.com/logos",
+   "colour": "#181717",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "476ba7aa67b86da7"
+  },
+  {
+   "key": "github-actions",
+   "name": "GitHub Actions",
+   "aliases": [
+    "GitHub Actions"
+   ],
+   "file": "github-actions.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/githubactions.svg",
+   "kind": "mark",
+   "brand_source": "https://github.com/features/actions",
+   "colour": "#2088FF",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "68e27a7570b9e0f1"
+  },
+  {
+   "key": "github-copilot",
+   "name": "GitHub Copilot",
+   "aliases": [
+    "GitHub Copilot",
+    "=Copilot",
+    "Copilot Chat",
+    "Copilot coding agent"
+   ],
+   "file": "github-copilot.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/githubcopilot.svg",
+   "kind": "mark",
+   "brand_source": "https://primer.style/foundations/icons/copilot-24",
+   "colour": "#000000",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "0d34b0aa829c2309"
+  },
+  {
+   "key": "github-codespaces",
+   "name": "GitHub Codespaces",
+   "aliases": [
+    "GitHub Codespaces",
+    "Codespaces",
+    "Codespace"
+   ],
+   "file": "github-codespaces.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/githubcodespaces/githubcodespaces-original.svg",
+   "kind": "icon",
+   "sha256": "b6f9f3b81a01a7f9"
+  },
+  {
+   "key": "dependabot",
+   "name": "Dependabot",
+   "aliases": [
+    "Dependabot"
+   ],
+   "file": "dependabot.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/dependabot.svg",
+   "kind": "mark",
+   "brand_source": "https://dependabot.com",
+   "colour": "#025E8C",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "e315462491a3edac"
+  },
+  {
+   "key": "git",
+   "name": "Git",
+   "aliases": [
+    "Git"
+   ],
+   "file": "git.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/git/git-original.svg",
+   "kind": "icon",
+   "sha256": "717a57ea97bf7e86"
+  },
+  {
+   "key": "gitlab",
+   "name": "GitLab",
+   "aliases": [
+    "GitLab",
+    "GitLab CI"
+   ],
+   "file": "gitlab.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/gitlab/gitlab-original.svg",
+   "kind": "icon",
+   "sha256": "d057a46d414f4edc"
+  },
+  {
+   "key": "bitbucket",
+   "name": "Bitbucket",
+   "aliases": [
+    "Bitbucket"
+   ],
+   "file": "bitbucket.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/bitbucket/bitbucket-original.svg",
+   "kind": "icon",
+   "sha256": "6d3b83235eea8714"
+  },
+  {
+   "key": "jenkins",
+   "name": "Jenkins",
+   "aliases": [
+    "=Jenkins"
+   ],
+   "file": "jenkins.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/jenkins/jenkins-original.svg",
+   "kind": "icon",
+   "sha256": "917c7525a9d6c544"
+  },
+  {
+   "key": "circleci",
+   "name": "CircleCI",
+   "aliases": [
+    "CircleCI"
+   ],
+   "file": "circleci.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/circleci.svg",
+   "kind": "mark",
+   "brand_source": "https://circleci.com/press",
+   "colour": "#343434",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "80f69b1d53bb06cd"
+  },
+  {
+   "key": "ansible",
+   "name": "Ansible",
+   "aliases": [
+    "Ansible"
+   ],
+   "file": "ansible.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/ansible/ansible-original.svg",
+   "kind": "icon",
+   "sha256": "6e318caf2d49685f"
+  },
+  {
+   "key": "chef",
+   "name": "Chef",
+   "aliases": [
+    "=Chef Infra"
+   ],
+   "file": "chef.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/chef.svg",
+   "kind": "mark",
+   "brand_source": "https://www.chef.io",
+   "colour": "#000000",
+   "notes": [
+    "shown in black (brand colour too light for the tile)"
+   ],
+   "sha256": "a8c22a16128c0a87"
+  },
+  {
+   "key": "puppet",
+   "name": "Puppet",
+   "aliases": [
+    "=Puppet"
+   ],
+   "file": "puppet.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/puppet.svg",
+   "kind": "mark",
+   "brand_source": "https://puppet.com/company/press-room/",
+   "colour": "#000000",
+   "notes": [
+    "shown in black (brand colour too light for the tile)"
+   ],
+   "sha256": "14ef152c6e0bd8b5"
+  },
+  {
+   "key": "pulumi",
+   "name": "Pulumi",
+   "aliases": [
+    "Pulumi"
+   ],
+   "file": "pulumi.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/pulumi.svg",
+   "kind": "mark",
+   "guidelines": "https://www.pulumi.com/brand/",
+   "brand_source": "https://www.pulumi.com",
+   "colour": "#8A3391",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "8fc5e07f224c35f6"
+  },
+  {
+   "key": "sonarqube",
+   "name": "SonarQube",
+   "aliases": [
+    "SonarQube"
+   ],
+   "file": "sonarqube.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/sonarqube/sonarqube-original.svg",
+   "kind": "icon",
+   "sha256": "5e512ec5f637bd15"
+  },
+  {
+   "key": "snyk",
+   "name": "Snyk",
+   "aliases": [
+    "=Snyk"
+   ],
+   "file": "snyk.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/snyk.svg",
+   "kind": "mark",
+   "brand_source": "https://snyk.io/press-kit",
+   "colour": "#4C4A73",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "180f3a80dd0d13b7"
+  },
+  {
+   "key": "trivy",
+   "name": "Trivy",
+   "aliases": [
+    "=Trivy"
+   ],
+   "file": "trivy.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/trivy.svg",
+   "kind": "mark",
+   "guidelines": "https://www.aquasec.com/brand",
+   "brand_source": "https://www.aquasec.com/brand",
+   "colour": "#1904DA",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "a3109e8c203b4b4c"
+  },
+  {
+   "key": "docker",
+   "name": "Docker",
+   "aliases": [
+    "=Docker",
+    "Docker Compose",
+    "Docker Hub",
+    "Docker Desktop",
+    "Dockerfile"
+   ],
+   "file": "docker.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/docker/docker-original.svg",
+   "kind": "icon",
+   "sha256": "3fd830ea69431ed7"
+  },
+  {
+   "key": "jira",
+   "name": "Jira",
+   "aliases": [
+    "=Jira"
+   ],
+   "file": "jira.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/jira/jira-original.svg",
+   "kind": "icon",
+   "sha256": "e5010dd0056d130e"
+  },
+  {
+   "key": "confluence",
+   "name": "Confluence",
+   "aliases": [
+    "=Confluence"
+   ],
+   "file": "confluence.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/confluence/confluence-original.svg",
+   "kind": "icon",
+   "sha256": "0eb010ed1897a90b"
+  },
+  {
+   "key": "cloudflare",
+   "name": "Cloudflare",
+   "aliases": [
+    "Cloudflare"
+   ],
+   "file": "cloudflare.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/cloudflare.svg",
+   "kind": "mark",
+   "guidelines": "https://www.cloudflare.com/trademark/",
+   "brand_source": "https://www.cloudflare.com/logo/",
+   "colour": "#F38020",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "32876bda81542203"
+  },
+  {
+   "key": "linux",
+   "name": "Linux",
+   "aliases": [
+    "=Linux"
+   ],
+   "file": "linux.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/linux/linux-original.svg",
+   "kind": "icon",
+   "sha256": "cf50ae4a263c6142"
+  },
+  {
+   "key": "ubuntu",
+   "name": "Ubuntu",
+   "aliases": [
+    "Ubuntu",
+    "Ubuntu Server"
+   ],
+   "file": "ubuntu.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/ubuntu/ubuntu-original.svg",
+   "kind": "icon",
+   "sha256": "469b088ade092c9b"
+  },
+  {
+   "key": "red-hat",
+   "name": "Red Hat",
+   "aliases": [
+    "Red Hat",
+    "RHEL",
+    "Red Hat Enterprise Linux"
+   ],
+   "file": "red-hat.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/redhat/redhat-original.svg",
+   "kind": "icon",
+   "sha256": "c7ec409610e7c222"
+  },
+  {
+   "key": "debian",
+   "name": "Debian",
+   "aliases": [
+    "Debian"
+   ],
+   "file": "debian.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/debian/debian-original.svg",
+   "kind": "icon",
+   "sha256": "09b14c9813a322b5"
+  },
+  {
+   "key": "fedora",
+   "name": "Fedora",
+   "aliases": [
+    "=Fedora"
+   ],
+   "file": "fedora.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/fedora/fedora-original.svg",
+   "kind": "icon",
+   "sha256": "a82984dbe775e1c9"
+  },
+  {
+   "key": "centos",
+   "name": "CentOS",
+   "aliases": [
+    "CentOS",
+    "CentOS Stream"
+   ],
+   "file": "centos.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/centos/centos-original.svg",
+   "kind": "icon",
+   "sha256": "b54c6ad8e100208f"
+  },
+  {
+   "key": "rocky-linux",
+   "name": "Rocky Linux",
+   "aliases": [
+    "Rocky Linux"
+   ],
+   "file": "rocky-linux.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/rockylinux/rockylinux-original.svg",
+   "kind": "icon",
+   "sha256": "748f3c1ab46ef03a"
+  },
+  {
+   "key": "almalinux",
+   "name": "AlmaLinux",
+   "aliases": [
+    "AlmaLinux"
+   ],
+   "file": "almalinux.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/almalinux/almalinux-original.svg",
+   "kind": "icon",
+   "sha256": "bc82554bde812764"
+  },
+  {
+   "key": "opensuse",
+   "name": "openSUSE",
+   "aliases": [
+    "openSUSE",
+    "SUSE"
+   ],
+   "file": "opensuse.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/opensuse/opensuse-original.svg",
+   "kind": "icon",
+   "sha256": "f23084ff594f2404"
+  },
+  {
+   "key": "arch-linux",
+   "name": "Arch Linux",
+   "aliases": [
+    "Arch Linux"
+   ],
+   "file": "arch-linux.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/archlinux/archlinux-original.svg",
+   "kind": "icon",
+   "sha256": "c9d6452bb0f1c88a"
+  },
+  {
+   "key": "alpine-linux",
+   "name": "Alpine Linux",
+   "aliases": [
+    "Alpine Linux",
+    "=Alpine"
+   ],
+   "file": "alpine-linux.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/alpinelinux.svg",
+   "kind": "mark",
+   "brand_source": "https://alpinelinux.org",
+   "colour": "#0D597F",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "bad184f006a759ab"
+  },
+  {
+   "key": "kali-linux",
+   "name": "Kali Linux",
+   "aliases": [
+    "Kali Linux"
+   ],
+   "file": "kali-linux.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/kalilinux.svg",
+   "kind": "mark",
+   "guidelines": "https://www.kali.org/docs/policy/trademark/",
+   "brand_source": "https://www.kali.org/docs/policy/trademark/",
+   "colour": "#557C94",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "25236df8876da5d1"
+  },
+  {
+   "key": "bash",
+   "name": "Bash",
+   "aliases": [
+    "=Bash",
+    "GNU Bash"
+   ],
+   "file": "bash.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/bash/bash-original.svg",
+   "kind": "icon",
+   "sha256": "8e9b1f859331c8d1"
+  },
+  {
+   "key": "gnu",
+   "name": "GNU",
+   "aliases": [
+    "GNU"
+   ],
+   "file": "gnu.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/gnu.svg",
+   "kind": "mark",
+   "brand_source": "https://gnu.org",
+   "colour": "#A42E2B",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "7a439e0da7f51e8c"
+  },
+  {
+   "key": "vim",
+   "name": "Vim",
+   "aliases": [
+    "Vim"
+   ],
+   "file": "vim.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/vim/vim-original.svg",
+   "kind": "icon",
+   "sha256": "a32e2f318cb0778c"
+  },
+  {
+   "key": "neovim",
+   "name": "Neovim",
+   "aliases": [
+    "Neovim"
+   ],
+   "file": "neovim.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/neovim.svg",
+   "kind": "mark",
+   "brand_source": "https://neovim.io",
+   "colour": "#57A143",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "01f016e1e393f67e"
+  },
+  {
+   "key": "tmux",
+   "name": "tmux",
+   "aliases": [
+    "tmux"
+   ],
+   "file": "tmux.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/tmux.svg",
+   "kind": "mark",
+   "brand_source": "https://github.com/tmux/tmux/blob/e26356607e38cbb4676a7c91815ae2d5734443c3/logo/tmux-logo-1-color.svg",
+   "colour": "#1BB91F",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "c1816ea5bba0aeca"
+  },
+  {
+   "key": "zsh",
+   "name": "Zsh",
+   "aliases": [
+    "Zsh"
+   ],
+   "file": "zsh.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/zsh.svg",
+   "kind": "mark",
+   "brand_source": "https://github.com/Zsh-art/logo/blob/17617f2f6c70c65943a48745c91d997e7561f19d/svg/white_logomark.svg",
+   "colour": "#F15A24",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "ad57b0dd943d4f5f"
+  },
+  {
+   "key": "nginx",
+   "name": "NGINX",
+   "aliases": [
+    "NGINX",
+    "Nginx"
+   ],
+   "file": "nginx.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/nginx/nginx-original.svg",
+   "kind": "icon",
+   "sha256": "a28c7002fda6748b"
+  },
+  {
+   "key": "apache-httpd",
+   "name": "Apache HTTP Server",
+   "aliases": [
+    "Apache HTTP Server",
+    "Apache httpd",
+    "httpd",
+    "Apache web server"
+   ],
+   "file": "apache-httpd.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/apache/apache-original.svg",
+   "kind": "icon",
+   "sha256": "843d8cb7cf9a54eb"
+  },
+  {
+   "key": "openssl",
+   "name": "OpenSSL",
+   "aliases": [
+    "OpenSSL"
+   ],
+   "file": "openssl.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/openssl.svg",
+   "kind": "mark",
+   "brand_source": "https://www.openssl.org",
+   "colour": "#721412",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "4bd5f948906dc482"
+  },
+  {
+   "key": "lets-encrypt",
+   "name": "Let's Encrypt",
+   "aliases": [
+    "Let's Encrypt",
+    "Lets Encrypt"
+   ],
+   "file": "lets-encrypt.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/letsencrypt.svg",
+   "kind": "mark",
+   "guidelines": "https://letsencrypt.org/trademarks/",
+   "brand_source": "https://letsencrypt.org/trademarks/",
+   "colour": "#003A70",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "3cb92caa79e5ab49"
+  },
+  {
+   "key": "wireshark",
+   "name": "Wireshark",
+   "aliases": [
+    "Wireshark"
+   ],
+   "file": "wireshark.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/wireshark.svg",
+   "kind": "mark",
+   "brand_source": "https://gitlab.com/wanduow/wireshark/-/blob/cd5539b0f76975474869984a9d2f0fce29d5c21e/image/wsicon.svg",
+   "colour": "#1679A7",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "f2df09aa8ebce190"
+  },
+  {
+   "key": "python",
+   "name": "Python",
+   "aliases": [
+    "=Python"
+   ],
+   "file": "python.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/python/python-original.svg",
+   "kind": "icon",
+   "sha256": "71493b4a732f0532"
+  },
+  {
+   "key": "javascript",
+   "name": "JavaScript",
+   "aliases": [
+    "JavaScript"
+   ],
+   "file": "javascript.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/javascript/javascript-original.svg",
+   "kind": "icon",
+   "sha256": "0656ff65fc8eeacd"
+  },
+  {
+   "key": "typescript",
+   "name": "TypeScript",
+   "aliases": [
+    "TypeScript"
+   ],
+   "file": "typescript.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/typescript/typescript-original.svg",
+   "kind": "icon",
+   "sha256": "c9191199f4049920"
+  },
+  {
+   "key": "nodejs",
+   "name": "Node.js",
+   "aliases": [
+    "Node.js",
+    "NodeJS"
+   ],
+   "file": "nodejs.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/nodejs/nodejs-original.svg",
+   "kind": "icon",
+   "sha256": "3218687c5ea24a4d"
+  },
+  {
+   "key": "go",
+   "name": "Go",
+   "aliases": [
+    "Golang",
+    "Go language"
+   ],
+   "file": "go.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/go/go-original.svg",
+   "kind": "icon",
+   "sha256": "2d4558b96d3ec71d"
+  },
+  {
+   "key": "java",
+   "name": "Java",
+   "aliases": [
+    "=Java"
+   ],
+   "file": "java.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/java/java-original.svg",
+   "kind": "icon",
+   "sha256": "7582e518a9c02425"
+  },
+  {
+   "key": "rust",
+   "name": "Rust",
+   "aliases": [
+    "=Rust"
+   ],
+   "file": "rust.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/rust/rust-original.svg",
+   "kind": "icon",
+   "sha256": "16c6c6a98e990944"
+  },
+  {
+   "key": "jupyter",
+   "name": "Jupyter",
+   "aliases": [
+    "Jupyter",
+    "Jupyter Notebook",
+    "JupyterLab"
+   ],
+   "file": "jupyter.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/jupyter/jupyter-original.svg",
+   "kind": "icon",
+   "sha256": "9b246fe756a3b600"
+  },
+  {
+   "key": "postgresql",
+   "name": "PostgreSQL",
+   "aliases": [
+    "PostgreSQL",
+    "Postgres"
+   ],
+   "file": "postgresql.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/postgresql/postgresql-original.svg",
+   "kind": "icon",
+   "sha256": "f220a436258ed014"
+  },
+  {
+   "key": "mysql",
+   "name": "MySQL",
+   "aliases": [
+    "MySQL"
+   ],
+   "file": "mysql.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/mysql/mysql-original.svg",
+   "kind": "icon",
+   "sha256": "f73fa5d6b9da33fb"
+  },
+  {
+   "key": "mongodb",
+   "name": "MongoDB",
+   "aliases": [
+    "MongoDB"
+   ],
+   "file": "mongodb.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/mongodb/mongodb-original.svg",
+   "kind": "icon",
+   "sha256": "d9f2bf7041264f47"
+  },
+  {
+   "key": "redis",
+   "name": "Redis",
+   "aliases": [
+    "=Redis"
+   ],
+   "file": "redis.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/redis/redis-original.svg",
+   "kind": "icon",
+   "sha256": "4707378b190878f3"
+  },
+  {
+   "key": "apache-kafka",
+   "name": "Apache Kafka",
+   "aliases": [
+    "Apache Kafka",
+    "=Kafka"
+   ],
+   "file": "apache-kafka.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/apachekafka.svg",
+   "kind": "mark",
+   "guidelines": "https://www.apache.org/foundation/marks",
+   "brand_source": "https://apache.org/logos",
+   "colour": "#231F20",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "e64804c91c53daee"
+  },
+  {
+   "key": "rabbitmq",
+   "name": "RabbitMQ",
+   "aliases": [
+    "RabbitMQ"
+   ],
+   "file": "rabbitmq.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/rabbitmq.svg",
+   "kind": "mark",
+   "guidelines": "https://www.rabbitmq.com/trademark-guidelines.html",
+   "brand_source": "https://www.rabbitmq.com",
+   "colour": "#FF6600",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "449b269ad68813ee"
+  },
+  {
+   "key": "grafana",
+   "name": "Grafana",
+   "aliases": [
+    "=Grafana",
+    "Grafana Cloud"
+   ],
+   "file": "grafana.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/grafana/grafana-original.svg",
+   "kind": "icon",
+   "sha256": "2dec200d4e56521b"
+  },
+  {
+   "key": "elasticsearch",
+   "name": "Elasticsearch",
+   "aliases": [
+    "Elasticsearch"
+   ],
+   "file": "elasticsearch.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/elasticsearch/elasticsearch-original.svg",
+   "kind": "icon",
+   "sha256": "7efc44ea67eac2a8"
+  },
+  {
+   "key": "kibana",
+   "name": "Kibana",
+   "aliases": [
+    "=Kibana"
+   ],
+   "file": "kibana.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/kibana/kibana-original.svg",
+   "kind": "icon",
+   "sha256": "836bb17d110cf81c"
+  },
+  {
+   "key": "logstash",
+   "name": "Logstash",
+   "aliases": [
+    "=Logstash"
+   ],
+   "file": "logstash.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/logstash.svg",
+   "kind": "mark",
+   "guidelines": "https://www.elastic.co/brand",
+   "brand_source": "https://www.elastic.co/brand",
+   "colour": "#005571",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "82218857baf2dc33"
+  },
+  {
+   "key": "datadog",
+   "name": "Datadog",
+   "aliases": [
+    "=Datadog"
+   ],
+   "file": "datadog.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/datadog.svg",
+   "kind": "mark",
+   "guidelines": "https://www.datadoghq.com/about/resources/",
+   "brand_source": "https://www.datadoghq.com/about/resources",
+   "colour": "#632CA6",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "92caaec8a2091cfb"
+  },
+  {
+   "key": "splunk",
+   "name": "Splunk",
+   "aliases": [
+    "=Splunk"
+   ],
+   "file": "splunk.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/splunk.svg",
+   "kind": "mark",
+   "brand_source": "https://www.splunk.com",
+   "colour": "#000000",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "6b922bdaf69ba9ec"
+  },
+  {
+   "key": "graphql",
+   "name": "GraphQL",
+   "aliases": [
+    "GraphQL"
+   ],
+   "file": "graphql.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/graphql.svg",
+   "kind": "mark",
+   "guidelines": "https://graphql.org/brand",
+   "brand_source": "https://graphql.org/brand",
+   "colour": "#E10098",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "15974f9abc894705"
+  },
+  {
+   "key": "postman",
+   "name": "Postman",
+   "aliases": [
+    "=Postman"
+   ],
+   "file": "postman.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/postman.svg",
+   "kind": "mark",
+   "brand_source": "https://www.getpostman.com/resources/media-assets/",
+   "colour": "#FF6C37",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "8bed37bf5736bff8"
+  },
+  {
+   "key": "swagger",
+   "name": "Swagger",
+   "aliases": [
+    "=Swagger"
+   ],
+   "file": "swagger.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/swagger.svg",
+   "kind": "mark",
+   "brand_source": "https://swagger.io",
+   "colour": "#000000",
+   "notes": [
+    "shown in black (brand colour too light for the tile)"
+   ],
+   "sha256": "bb244376efb9e6e1"
+  },
+  {
+   "key": "openapi",
+   "name": "OpenAPI",
+   "aliases": [
+    "OpenAPI",
+    "OpenAPI Specification"
+   ],
+   "file": "openapi.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/openapiinitiative.svg",
+   "kind": "mark",
+   "guidelines": "https://www.openapis.org/faq/style-guide",
+   "brand_source": "https://www.openapis.org/faq/style-guide",
+   "colour": "#6BA539",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "358d0eabd7eb3c4d"
+  },
+  {
+   "key": "pytest",
+   "name": "pytest",
+   "aliases": [
+    "pytest"
+   ],
+   "file": "pytest.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/pytest.svg",
+   "kind": "mark",
+   "brand_source": "https://github.com/pytest-dev/design/blob/081f06cd2d6cd742e68f593560a2e8c1802feb7c/pytest_logo/pytest_logo.svg",
+   "colour": "#0A9EDC",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "9673d431bd483e03"
+  },
+  {
+   "key": "selenium",
+   "name": "Selenium",
+   "aliases": [
+    "=Selenium"
+   ],
+   "file": "selenium.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/selenium.svg",
+   "kind": "mark",
+   "brand_source": "https://github.com/SeleniumHQ/heroku-selenium/blob/2f66891ba030d3aa1f36ab1748c52ba4fb4e057d/selenium-green.svg",
+   "colour": "#43B02A",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "17cbf360ffcd8bcc"
+  },
+  {
+   "key": "claude",
+   "name": "Claude",
+   "aliases": [
+    "=Claude",
+    "Claude Code",
+    "Claude Sonnet",
+    "Claude Opus",
+    "Claude Haiku"
+   ],
+   "file": "claude.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/claude.svg",
+   "kind": "mark",
+   "brand_source": "https://claude.ai",
+   "colour": "#D97757",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "5119ef950a0d648b"
+  },
+  {
+   "key": "anthropic",
+   "name": "Anthropic",
+   "aliases": [
+    "Anthropic"
+   ],
+   "file": "anthropic.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/anthropic.svg",
+   "kind": "mark",
+   "brand_source": "https://www.anthropic.com",
+   "colour": "#191919",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "1c10881e4729127e"
+  },
+  {
+   "key": "cursor",
+   "name": "Cursor",
+   "aliases": [
+    "=Cursor",
+    "Cursor IDE"
+   ],
+   "file": "cursor.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/cursor.svg",
+   "kind": "mark",
+   "brand_source": "https://cursor.com/brand",
+   "colour": "#000000",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "68c88e317a03fefb"
+  },
+  {
+   "key": "windsurf",
+   "name": "Windsurf",
+   "aliases": [
+    "=Windsurf"
+   ],
+   "file": "windsurf.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/windsurf.svg",
+   "kind": "mark",
+   "guidelines": "https://windsurf.com/brand",
+   "brand_source": "https://windsurf.com/brand",
+   "colour": "#0B100F",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "de4c144d96970d2e"
+  },
+  {
+   "key": "cline",
+   "name": "Cline",
+   "aliases": [
+    "=Cline"
+   ],
+   "file": "cline.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/cline.svg",
+   "kind": "mark",
+   "brand_source": "https://cline.bot/assets/branding/logos/cline-wordmark-black.svg",
+   "colour": "#18181B",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "9ba76231c007d458"
+  },
+  {
+   "key": "replit",
+   "name": "Replit",
+   "aliases": [
+    "=Replit"
+   ],
+   "file": "replit.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/replit.svg",
+   "kind": "mark",
+   "brand_source": "https://repl.it",
+   "colour": "#F26207",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "382e4f87e2b471ff"
+  },
+  {
+   "key": "v0",
+   "name": "v0",
+   "aliases": [
+    "v0",
+    "v0.dev"
+   ],
+   "file": "v0.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/v0.svg",
+   "kind": "mark",
+   "brand_source": "https://v0.dev",
+   "colour": "#000000",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "678f837f1fc33194"
+  },
+  {
+   "key": "ollama",
+   "name": "Ollama",
+   "aliases": [
+    "=Ollama"
+   ],
+   "file": "ollama.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/ollama.svg",
+   "kind": "mark",
+   "brand_source": "https://github.com/ollama/ollama/issues/2152#issuecomment-1905286922",
+   "colour": "#000000",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "8d113044ac7b6a4b"
+  },
+  {
+   "key": "hugging-face",
+   "name": "Hugging Face",
+   "aliases": [
+    "Hugging Face",
+    "HuggingFace"
+   ],
+   "file": "hugging-face.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/huggingface.svg",
+   "kind": "mark",
+   "guidelines": "https://huggingface.co/brand",
+   "brand_source": "https://huggingface.co/brand",
+   "colour": "#000000",
+   "notes": [
+    "shown in black (brand colour too light for the tile)"
+   ],
+   "sha256": "0ae2dfb899f57c5f"
+  },
+  {
+   "key": "langchain",
+   "name": "LangChain",
+   "aliases": [
+    "LangChain",
+    "LangGraph"
+   ],
+   "file": "langchain.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/langchain.svg",
+   "kind": "mark",
+   "brand_source": "https://www.langchain.com/langchain",
+   "colour": "#000000",
+   "notes": [
+    "shown in black (brand colour too light for the tile)"
+   ],
+   "sha256": "00e7842159d9fc6a"
+  },
+  {
+   "key": "mistral-ai",
+   "name": "Mistral AI",
+   "aliases": [
+    "Mistral AI",
+    "=Mistral"
+   ],
+   "file": "mistral-ai.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/mistralai.svg",
+   "kind": "mark",
+   "brand_source": "https://chat.mistral.ai",
+   "colour": "#FA520F",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "5d6abe5c18446f79"
+  },
+  {
+   "key": "deepseek",
+   "name": "DeepSeek",
+   "aliases": [
+    "DeepSeek"
+   ],
+   "file": "deepseek.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/deepseek.svg",
+   "kind": "mark",
+   "brand_source": "https://www.deepseek.com",
+   "colour": "#5786FE",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "b0b2c0dfb3acb314"
+  },
+  {
+   "key": "perplexity",
+   "name": "Perplexity",
+   "aliases": [
+    "=Perplexity"
+   ],
+   "file": "perplexity.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/perplexity.svg",
+   "kind": "mark",
+   "brand_source": "https://www.perplexity.ai",
+   "colour": "#1FB8CD",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "407ad1254700503e"
+  },
+  {
+   "key": "qdrant",
+   "name": "Qdrant",
+   "aliases": [
+    "Qdrant"
+   ],
+   "file": "qdrant.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/qdrant.svg",
+   "kind": "mark",
+   "guidelines": "https://qdrant.tech/brand-resources/",
+   "brand_source": "https://qdrant.tech/img/brand-resources-logos/qdrant-brandmark-white.svg",
+   "colour": "#DC244C",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "50ce41c1354daec4"
+  },
+  {
+   "key": "vscode",
+   "name": "Visual Studio Code",
+   "aliases": [
+    "VS Code",
+    "Visual Studio Code",
+    "VSCode"
+   ],
+   "file": "vscode.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/vscode/vscode-original.svg",
+   "kind": "icon",
+   "sha256": "503d580c442a7071"
+  },
+  {
+   "key": "jetbrains",
+   "name": "JetBrains",
+   "aliases": [
+    "JetBrains",
+    "JetBrains IDEs"
+   ],
+   "file": "jetbrains.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/jetbrains.svg",
+   "kind": "mark",
+   "guidelines": "https://www.jetbrains.com/company/brand/",
+   "brand_source": "https://www.jetbrains.com/company/brand/logos/",
+   "colour": "#000000",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "8a54cd9a41c07f56"
+  },
+  {
+   "key": "anaconda",
+   "name": "Anaconda",
+   "aliases": [
+    "=Anaconda"
+   ],
+   "file": "anaconda.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/anaconda.svg",
+   "kind": "mark",
+   "brand_source": "https://www.anaconda.com",
+   "colour": "#44A833",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "2d424ddab21e4e87"
+  },
+  {
+   "key": "google-colab",
+   "name": "Google Colab",
+   "aliases": [
+    "Google Colab",
+    "Colab"
+   ],
+   "file": "google-colab.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/googlecolab.svg",
+   "kind": "mark",
+   "brand_source": "https://colab.research.google.com",
+   "colour": "#000000",
+   "notes": [
+    "shown in black (brand colour too light for the tile)"
+   ],
+   "sha256": "3faafa5e16fdabcd"
+  },
+  {
+   "key": "n8n",
+   "name": "n8n",
+   "aliases": [
+    "n8n",
+    "n8n Cloud"
+   ],
+   "file": "n8n.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/n8n.svg",
+   "kind": "mark",
+   "guidelines": "https://guidelines.n8n.design",
+   "brand_source": "https://guidelines.n8n.design/logo",
+   "colour": "#000000",
+   "notes": [
+    "shown in black (brand colour too light for the tile)"
+   ],
+   "sha256": "d51857cf27c40e2f"
+  },
+  {
+   "key": "zapier",
+   "name": "Zapier",
+   "aliases": [
+    "=Zapier"
+   ],
+   "file": "zapier.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/zapier.svg",
+   "kind": "mark",
+   "guidelines": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design",
+   "brand_source": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design",
+   "colour": "#FF4F00",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "6831d26f31b07ffd"
+  },
+  {
+   "key": "make",
+   "name": "Make",
+   "aliases": [
+    "=Make.com"
+   ],
+   "file": "make.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/make.svg",
+   "kind": "mark",
+   "guidelines": "https://www.make.com/en/press",
+   "brand_source": "https://www.make.com/en/press",
+   "colour": "#6D00CC",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "454b57e9280a5218"
+  },
+  {
+   "key": "slack",
+   "name": "Slack",
+   "aliases": [
+    "=Slack"
+   ],
+   "file": "slack.svg",
+   "source": "devicon",
+   "source_url": "https://devicon.dev/",
+   "source_file": "package/icons/slack/slack-original.svg",
+   "kind": "icon",
+   "sha256": "5ff275ef6df5aca7"
+  },
+  {
+   "key": "gmail",
+   "name": "Gmail",
+   "aliases": [
+    "=Gmail"
+   ],
+   "file": "gmail.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/gmail.svg",
+   "kind": "mark",
+   "brand_source": "https://fonts.gstatic.com/s/i/productlogos/gmail_2020q4/v8/192px.svg",
+   "colour": "#EA4335",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "21b263638deb7692"
+  },
+  {
+   "key": "google-sheets",
+   "name": "Google Sheets",
+   "aliases": [
+    "Google Sheets"
+   ],
+   "file": "google-sheets.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/googlesheets.svg",
+   "kind": "mark",
+   "brand_source": "https://sheets.google.com",
+   "colour": "#34A853",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "2f15c51ea48cac50"
+  },
+  {
+   "key": "google-drive",
+   "name": "Google Drive",
+   "aliases": [
+    "Google Drive"
+   ],
+   "file": "google-drive.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/googledrive.svg",
+   "kind": "mark",
+   "brand_source": "https://developers.google.com/drive/web/branding",
+   "colour": "#4285F4",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "39d5cc5f524c7e8f"
+  },
+  {
+   "key": "google-docs",
+   "name": "Google Docs",
+   "aliases": [
+    "Google Docs"
+   ],
+   "file": "google-docs.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/googledocs.svg",
+   "kind": "mark",
+   "brand_source": "https://www.google.com/docs/about",
+   "colour": "#4285F4",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "0813258b7d837083"
+  },
+  {
+   "key": "google-calendar",
+   "name": "Google Calendar",
+   "aliases": [
+    "Google Calendar"
+   ],
+   "file": "google-calendar.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/googlecalendar.svg",
+   "kind": "mark",
+   "brand_source": "https://fonts.gstatic.com/s/i/productlogos/calendar_2020q4/v8/192px.svg",
+   "colour": "#4285F4",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "aaebe4378bc647bc"
+  },
+  {
+   "key": "notion",
+   "name": "Notion",
+   "aliases": [
+    "=Notion"
+   ],
+   "file": "notion.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/notion.svg",
+   "kind": "mark",
+   "brand_source": "https://www.notion.so",
+   "colour": "#000000",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "fdddc8f06178df16"
+  },
+  {
+   "key": "airtable",
+   "name": "Airtable",
+   "aliases": [
+    "=Airtable"
+   ],
+   "file": "airtable.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/airtable.svg",
+   "kind": "mark",
+   "brand_source": "https://airtable.com/newsroom",
+   "colour": "#000000",
+   "notes": [
+    "shown in black (brand colour too light for the tile)"
+   ],
+   "sha256": "8efb9c36382e35a6"
+  },
+  {
+   "key": "telegram",
+   "name": "Telegram",
+   "aliases": [
+    "=Telegram"
+   ],
+   "file": "telegram.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/telegram.svg",
+   "kind": "mark",
+   "brand_source": "https://telegram.org/tour/screenshots",
+   "colour": "#26A5E4",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "4435c9a57e165a1c"
+  },
+  {
+   "key": "discord",
+   "name": "Discord",
+   "aliases": [
+    "=Discord"
+   ],
+   "file": "discord.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/discord.svg",
+   "kind": "mark",
+   "guidelines": "https://discord.com/branding",
+   "brand_source": "https://discord.com/branding",
+   "colour": "#5865F2",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "79a8105c2fc15d8c"
+  },
+  {
+   "key": "whatsapp",
+   "name": "WhatsApp",
+   "aliases": [
+    "WhatsApp"
+   ],
+   "file": "whatsapp.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/whatsapp.svg",
+   "kind": "mark",
+   "guidelines": "https://about.meta.com/brand/resources/whatsapp/whatsapp-brand",
+   "brand_source": "https://about.meta.com/brand/resources/whatsapp/whatsapp-brand",
+   "colour": "#000000",
+   "notes": [
+    "shown in black (brand colour too light for the tile)"
+   ],
+   "sha256": "171d8b9301c742f0"
+  },
+  {
+   "key": "trello",
+   "name": "Trello",
+   "aliases": [
+    "=Trello"
+   ],
+   "file": "trello.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/trello.svg",
+   "kind": "mark",
+   "guidelines": "https://atlassian.design/foundations/logos",
+   "brand_source": "https://atlassian.design/resources/logo-library",
+   "colour": "#0052CC",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "d3708a515bdc47ce"
+  },
+  {
+   "key": "hubspot",
+   "name": "HubSpot",
+   "aliases": [
+    "HubSpot"
+   ],
+   "file": "hubspot.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/hubspot.svg",
+   "kind": "mark",
+   "guidelines": "https://www.hubspot.com/style-guide",
+   "brand_source": "https://www.hubspot.com/style-guide",
+   "colour": "#FF7A59",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "5e3d32c06f065e54"
+  },
+  {
+   "key": "stripe",
+   "name": "Stripe",
+   "aliases": [
+    "=Stripe"
+   ],
+   "file": "stripe.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/stripe.svg",
+   "kind": "mark",
+   "brand_source": "https://stripe.com/newsroom/information",
+   "colour": "#635BFF",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "7576775bf9915b69"
+  },
+  {
+   "key": "shopify",
+   "name": "Shopify",
+   "aliases": [
+    "Shopify"
+   ],
+   "file": "shopify.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/shopify.svg",
+   "kind": "mark",
+   "guidelines": "https://www.shopify.com/brand-assets",
+   "brand_source": "https://www.shopify.com/brand-assets",
+   "colour": "#7AB55C",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "73b7faee1aa8969e"
+  },
+  {
+   "key": "mailchimp",
+   "name": "Mailchimp",
+   "aliases": [
+    "Mailchimp"
+   ],
+   "file": "mailchimp.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/mailchimp.svg",
+   "kind": "mark",
+   "guidelines": "https://mailchimp.com/about/brand-assets",
+   "brand_source": "https://mailchimp.com/about/brand-assets",
+   "colour": "#000000",
+   "notes": [
+    "shown in black (brand colour too light for the tile)"
+   ],
+   "sha256": "892a81502b00bec9"
+  },
+  {
+   "key": "supabase",
+   "name": "Supabase",
+   "aliases": [
+    "Supabase"
+   ],
+   "file": "supabase.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/supabase.svg",
+   "kind": "mark",
+   "brand_source": "https://github.com/supabase/supabase/blob/4031a7549f5d46da7bc79c01d56be4177dc7c114/packages/common/assets/images/supabase-logo-wordmark--light.svg",
+   "colour": "#000000",
+   "notes": [
+    "shown in black (brand colour too light for the tile)"
+   ],
+   "sha256": "00d0d023f0ed562f"
+  },
+  {
+   "key": "firebase",
+   "name": "Firebase",
+   "aliases": [
+    "Firebase"
+   ],
+   "file": "firebase.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/firebase.svg",
+   "kind": "mark",
+   "guidelines": "https://firebase.google.com/brand-guidelines",
+   "brand_source": "https://firebase.google.com/brand-guidelines",
+   "colour": "#DD2C00",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "abbf47a2efb54683"
+  },
+  {
+   "key": "vercel",
+   "name": "Vercel",
+   "aliases": [
+    "Vercel"
+   ],
+   "file": "vercel.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/vercel.svg",
+   "kind": "mark",
+   "guidelines": "https://vercel.com/geist/brands",
+   "brand_source": "https://vercel.com/geist/brands",
+   "colour": "#000000",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "075b9d221ef5a7ea"
+  },
+  {
+   "key": "netlify",
+   "name": "Netlify",
+   "aliases": [
+    "Netlify"
+   ],
+   "file": "netlify.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/netlify.svg",
+   "kind": "mark",
+   "guidelines": "https://www.netlify.com/about/#brand-assets",
+   "brand_source": "https://www.netlify.com/about/#brand-assets",
+   "colour": "#000000",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "e8e7d767b3ce84c0"
+  },
+  {
+   "key": "digitalocean",
+   "name": "DigitalOcean",
+   "aliases": [
+    "DigitalOcean"
+   ],
+   "file": "digitalocean.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/digitalocean.svg",
+   "kind": "mark",
+   "guidelines": "https://www.digitalocean.com/press/",
+   "brand_source": "https://www.digitalocean.com/press/",
+   "colour": "#0080FF",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "a381454d22f05a4e"
+  },
+  {
+   "key": "npm",
+   "name": "npm",
+   "aliases": [
+    "npm"
+   ],
+   "file": "npm.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/npm.svg",
+   "kind": "mark",
+   "guidelines": "https://docs.npmjs.com/policies/logos-and-usage",
+   "brand_source": "https://www.npmjs.com",
+   "colour": "#CB3837",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "9e6b35d891816f4d"
+  },
+  {
+   "key": "pypi",
+   "name": "PyPI",
+   "aliases": [
+    "PyPI"
+   ],
+   "file": "pypi.svg",
+   "source": "simple-icons",
+   "source_url": "https://simpleicons.org/",
+   "source_file": "package/icons/pypi.svg",
+   "kind": "mark",
+   "brand_source": "https://pypi.org",
+   "colour": "#3775A9",
+   "notes": [
+    "brand colour from Simple Icons data"
+   ],
+   "sha256": "c88c92a1a64a362c"
+  }
+ ],
+ "misses": [
+  {
+   "product": "OpenAI / ChatGPT / Codex",
+   "why": "not in Simple Icons or devicon (removed at the owner's request); OpenAI's brand page has no direct file download"
+  },
+  {
+   "product": "Microsoft Entra ID (the product icon itself)",
+   "why": "not in Azure Public Service Icons V25 (only Entra sub-features)"
+  },
+  {
+   "product": "Kustomize",
+   "why": "no official logo file in the CNCF artwork or kubernetes-sigs sources checked"
+  },
+  {
+   "product": "Microsoft Teams, Outlook, Excel",
+   "why": "removed from Simple Icons; not in devicon"
+  },
+  {
+   "product": "GitHub Advanced Security, CodeQL, GitHub Packages, GitHub Pages",
+   "why": "no separate official mark in the sources checked"
+  },
+  {
+   "product": "systemd, OpenSSH, SELinux, firewalld",
+   "why": "no official logo file in the sources checked"
+  },
+  {
+   "product": "HashiCorp Boundary, Waypoint, HCP",
+   "why": "HashiCorp's brand site was rate-limited; not in Simple Icons or devicon"
+  }
+ ]
+}

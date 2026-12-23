@@ -2,6 +2,8 @@
 //   line.start = previous end + post + pre;   cue = line.start + dur × (word index / word count)
 // (or Kokoro's own word start time when it reports one). The result is what the scene page draws from.
 const { applyPronounce } = require("./job");
+const logos = require("./logos");
+const path = require("path");
 
 const D = {
   pre: 0.25,          // before a line (clips already carry ~0.05 s head and ~0.3 s tail)
@@ -125,6 +127,7 @@ function build(job, clips, { fps = 30, pronounce } = {}) {
     return l.start + (l.dur * i) / words.length;
   }
 
+  const used = new Set();
   const scenes = job.scenes.map((s0) => {
     const s = sceneById.get(s0.id);
     const own = lines.filter((l) => l.scene === s.id);
@@ -134,9 +137,9 @@ function build(job, clips, { fps = 30, pronounce } = {}) {
     const timed = s.cues.map((c) => ({ ...c, t: cueTime(s, c) })).sort((a, b) => a.t - b.t);
     const shows = timed.filter((c) => !["highlight", "emphasize", "focus", "answer", "countdown"].includes(c.action));
 
-    const out = { id: s.id, template: s.template, title: s.title, items: s.items };
+    const out = { id: s.id, template: s.template, title: logos.stripMarks(s.title), items: s.items.map((x) => (typeof x === "string" ? logos.stripMarks(x) : x)) };
     const units = unitsFor(s);
-    out.units = units.list;
+    out.units = units.list.map(({ raw, ...u }) => u);
     // reveal times: cue i → unit i (or the cue's explicit item); the rest spread over the scene
     const rev = new Array(units.list.length).fill(null);
     let next = 0;
@@ -168,19 +171,39 @@ function build(job, clips, { fps = 30, pronounce } = {}) {
     if (s.template === "code") { out.code = units.code; out.language = s.language; }
     if (s.template === "compare") out.columns = units.columns;
     if (s.template === "diagram") out.graph = units.graph;
-    if (s.template === "title") out.subtitle = s.items[0] || job.subtitle || "";
-    if (s.template === "outro") out.subtitle = s.items[0] || "";
+    if (s.template === "title") out.subtitle = logos.stripMarks(s.items[0] || job.subtitle || "");
+    if (s.template === "outro") out.subtitle = logos.stripMarks(s.items[0] || "");
+    attachLogos(out, s, units, job, used);
     out.speakStart = span.start;
     return out;
   });
 
+  // the opening title card: the job's "icon", else the first product the lesson title names
+  const introLogo = job.icon === "none" ? null : job.icon || logos.forTitle(job.lessonTitle, new Set(job.cloud || []), job.courseSlug);
+  if (introLogo) used.add(introLogo);
   return {
+    introLogo, logos: Object.fromEntries([...used].sort().map((k) => [k, "logos/" + path.basename(logos.file(k))])),
     fps, frames, total: +total.toFixed(3),
     brand: job.brand, lessonTitle: job.lessonTitle, courseTitle: job.courseTitle, subtitle: job.subtitle,
     lines: lines.map(({ id, scene, start, end, dur, caps }) => ({ id, scene, start, end, dur, caps })),
     segments, scenes,
     speech: lines.reduce((a, l) => a + l.dur, 0),
   };
+}
+
+// Which logo goes where (src/logos.js has the matching rules). Quiz scenes never get logos (they could give the
+// answer away); code and recap scenes neither. A scene "icon" of "none" turns them off for that scene.
+function attachLogos(out, s, units, job, used) {
+  const ctx = new Set(job.cloud || []);
+  const take = (k) => { if (k) used.add(k); return k || null; };
+  if (s.icon === "none") return;
+  if (s.template === "title") { out.logo = take(s.icon || logos.forTitle(s.title || job.lessonTitle, ctx, job.courseSlug)); return; }
+  if (s.icon && s.template !== "quiz") out.headLogo = take(s.icon);
+  if (s.template === "bullets") out.unitLogos = units.list.map((u) => take(logos.forItem(u.raw ?? u.text, ctx)));
+  if (s.template === "diagram") out.graph.nodes.forEach((n) => (n.logo = take(logos.forLabel(n.raw ?? n.label, ctx))));
+  if (s.template === "compare") out.columns.forEach((c) => (c.logo = take(logos.forLabel(c.rawTitle ?? c.title, ctx))));
+  if (out.graph) out.graph.nodes.forEach((n) => delete n.raw);
+  if (out.columns) out.columns.forEach((c) => delete c.rawTitle);
 }
 
 // what a scene reveals, one unit per cue
@@ -193,7 +216,7 @@ function unitsFor(s) {
     return { list: groups.map((g) => ({ text: g.map((i) => code[i]).join("\n"), lines: g })), code };
   }
   if (s.template === "compare") {
-    const columns = compareColumns(s);
+    const columns = compareColumns(s).map((c) => ({ title: logos.stripMarks(c.title), rawTitle: c.title, points: c.points.map((x) => logos.stripMarks(x)) }));
     const rows = Math.max(columns[0].points.length, columns[1].points.length);
     return { list: Array.from({ length: rows }, (_, i) => ({ text: `${columns[0].points[i] || ""} ${columns[1].points[i] || ""}` })), columns };
   }
@@ -202,7 +225,7 @@ function unitsFor(s) {
     return { list: graph.units.map((u) => ({ text: u.text })), graph };
   }
   if (s.template === "quiz" || s.template === "title" || s.template === "outro") return { list: [] };
-  return { list: s.items.map((x) => ({ text: txt(x) })) };
+  return { list: s.items.map((x) => ({ text: logos.stripMarks(txt(x)), raw: txt(x) })) };
 }
 
 function codeGroups(code, k) {
@@ -243,9 +266,11 @@ function parseGraph(items) {
   const nodes = [], edges = [], units = [];
   const key = (n) => n.toLowerCase();
   const idx = new Map();
-  const node = (name) => {
+  const node = (raw) => {
+    const name = logos.stripMarks(raw).slice(0, 60);
     const k = key(name);
-    if (!idx.has(k)) { idx.set(k, nodes.length); nodes.push({ label: name, unit: units.length - 1 }); }
+    if (!idx.has(k)) { idx.set(k, nodes.length); nodes.push({ label: name, raw, unit: units.length - 1 }); }
+    else if (logos.marker(raw) && !logos.marker(nodes[idx.get(k)].raw)) nodes[idx.get(k)].raw = raw;
     return idx.get(k);
   };
   items.forEach((raw) => {
@@ -256,17 +281,17 @@ function parseGraph(items) {
       const m = parts[parts.length - 1].match(/^(.*?)\s*:\s+(.+)$/);
       if (m) { parts[parts.length - 1] = m[1]; label = m[2]; }
     }
-    const unit = { text: raw, nodes: [], edges: [] };
+    const unit = { text: logos.stripMarks(raw), nodes: [], edges: [] };
     units.push(unit);
     const ids = parts.map((p) => {
       const before = nodes.length;
-      const id = node(p.slice(0, 60));
+      const id = node(p);
       if (nodes.length > before) unit.nodes.push(id);
       return id;
     });
     for (let i = 0; i + 1 < ids.length; i++) {
       if (ids[i] === ids[i + 1]) continue;
-      edges.push({ from: ids[i], to: ids[i + 1], label: i === ids.length - 2 ? label.slice(0, 40) : "", unit: units.length - 1 });
+      edges.push({ from: ids[i], to: ids[i + 1], label: i === ids.length - 2 ? logos.stripMarks(label).slice(0, 40) : "", unit: units.length - 1 });
       unit.edges.push(edges.length - 1);
     }
   });
