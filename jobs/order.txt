@@ -11,3 +11,4 @@ git-for-beginners
 github-foundations-gh-900-exam-prep
 github-advanced-security-gh-500-exam-prep
 linux-for-beginners
+ai-coding-assistants-for-engineers
