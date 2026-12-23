@@ -9,9 +9,10 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: "How many videos to make this run (1-100; default: VIDEOS_PER_DAY or 30)"
+        description: "How many videos to make this run (1-100; default 100 for a run started by hand)"
         required: false
         type: string
+        default: "100"
       only:
         description: "Render just this job file (e.g. jobs/azure-foundation/001-<id>.hi.json), whatever the state; a published lesson is rendered and replaced again (claim it first with the LMS script rerender_video_lessons)"
         required: false
