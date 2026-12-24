@@ -50,3 +50,4 @@ microsoft-certified-azure-developer-associate
 microsoft-azure-security-technologies
 cloud-computing-fundamentals
 google-cloud-professional-cloud-architect
+intro-to-python
