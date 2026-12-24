@@ -46,3 +46,4 @@ kcna-exam-prep
 google-cloud-digital-leader
 google-cloud-foundation
 google-cloud-associate-cloud-engineer
+microsoft-certified-azure-developer-associate
