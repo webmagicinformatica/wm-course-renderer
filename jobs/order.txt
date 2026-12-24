@@ -43,3 +43,4 @@ kubernetes-for-beginners
 ckad-exam-prep
 cka-exam-prep
 kcna-exam-prep
+google-cloud-digital-leader
