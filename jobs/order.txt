@@ -61,3 +61,4 @@ hashicorp-certified-terraform-associate
 platform-engineering-and-sre
 observability-prometheus-grafana-opentelemetry
 gitops-with-argo-cd
+ansible-for-beginners
