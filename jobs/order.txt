@@ -54,3 +54,4 @@ intro-to-python
 terraform-for-beginners
 networking-for-cloud-and-devops
 docker-zero-to-pro
+ai-at-work-prompting-for-professionals
