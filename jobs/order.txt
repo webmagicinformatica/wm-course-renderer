@@ -58,3 +58,4 @@ ai-at-work-prompting-for-professionals
 ai-for-beginners
 ai-builder
 hashicorp-certified-terraform-associate
+platform-engineering-and-sre
