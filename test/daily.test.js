@@ -74,7 +74,7 @@ async function run(env, opts = {}) {
   // it is only printed when GITHUB_ACTIONS is set, so it is left out of the leak check.
   console.log = (...a) => { const l = a.join(" "); if (!l.startsWith("::add-mask::")) lines.push(l); };
   try {
-    const res = await processJob({ file: EXAMPLE, env: { LMS_URL: "https://lms.test", RERENDER_FILE: NO_RERENDER, ...env }, render: fakeRender(), outDir: path.join(tmp(), "out"), state: opts.state || {}, ytSendOpts: { baseDelayMs: 1 } });
+    const res = await processJob({ file: opts.file || EXAMPLE, env: { LMS_URL: "https://lms.test", RERENDER_FILE: NO_RERENDER, ...env }, render: fakeRender(), outDir: path.join(tmp(), "out"), state: opts.state || {}, ytSendOpts: { baseDelayMs: 1 } });
     const text = lines.join("\n") + JSON.stringify(res);
     for (const s of [...Object.values(SECRETS), SAS, "SASSIGNATURE123", ACCESS, "SESSION-SECRET", "dQw4w9WgXcQ\n"]) assert.ok(!lines.join("\n").includes(s), `log leaked a secret`);
     for (const s of [SECRETS.LMS_PIPELINE_TOKEN, SECRETS.YT_REFRESH_TOKEN, ACCESS, SAS]) assert.ok(!text.includes(s), "result leaked a secret");
@@ -671,6 +671,114 @@ test("Hindi video: refused before the English video is in Blob; dry run keeps th
     assert.equal(r2.status, "dry_run");
     assert.ok(fs.existsSync(path.join(keep, "lesson.hi.mp4")) && fs.existsSync(path.join(keep, "lesson.hi.vtt")));
   } finally { console.log = orig; }
+});
+
+// ---------- lab jobs (LV-02) ----------
+
+const LAB = path.join(__dirname, "..", "jobs", "_example", "lab-01-5d1c2b7a-3e4f-4a6b-9c8d-0e1f2a3b4c5d.json");
+const LAB_ID = "5d1c2b7a-3e4f-4a6b-9c8d-0e1f2a3b4c5d";
+const labRoutes = ({ uploadStatus = 200, detail = "This lab already has a video." } = {}) => [
+  [is("POST", /^https:\/\/lms\.test\/api\/video-pipeline\/labs\/[0-9a-f-]+\/upload$/), { status: uploadStatus, body: uploadStatus === 200 ? { upload_id: "up-1", video_put_url: `https://blob.test/v.mp4?${SAS}`, captions_put_url: `https://blob.test/v.vtt?${SAS}`, chapters_put_url: `https://blob.test/v.chapters.vtt?${SAS}` } : { detail } }],
+  [is("PUT", /^https:\/\/blob\.test\//), { status: 201 }],
+  [is("POST", /^https:\/\/lms\.test\/api\/video-pipeline\/labs\/[0-9a-f-]+\/attach$/), { status: 200, body: {} }],
+];
+
+test("lab job: uploads and attaches through the lab routes; never YouTube, even with YouTube secrets", async () => {
+  const calls = mockFetch(labRoutes());
+  const { res } = await run({ ...SECRETS }, { file: LAB });
+  assert.equal(res.status, "published");
+  assert.equal(res.kind, "lab");
+  assert.equal(res.lesson_id, LAB_ID);
+  assert.equal(res.youtube_id, null);
+  const seq = calls.map((c) => `${c.method} ${c.url.replace(/\?.*/, "").replace(/^https:\/\/[^/]+/, "")}`);
+  assert.deepEqual(seq, [`POST /api/video-pipeline/labs/${LAB_ID}/upload`, "PUT /v.mp4", "PUT /v.vtt", "PUT /v.chapters.vtt", `POST /api/video-pipeline/labs/${LAB_ID}/attach`]);
+  assert.deepEqual(JSON.parse(calls[4].body), { source: "blob", upload_id: "up-1", duration_seconds: 242 });
+});
+
+test("lab job: 'This lab already has a video.' is skipped; any other 409 fails (stays pending)", async () => {
+  mockFetch(labRoutes({ uploadStatus: 409 }));
+  assert.equal((await run({ LMS_PIPELINE_TOKEN: SECRETS.LMS_PIPELINE_TOKEN }, { file: LAB })).res.status, "skipped");
+  mockFetch(labRoutes({ uploadStatus: 409, detail: "This lab's pipeline video was attached more than 3 days ago, so the pipeline can't replace it now." }));
+  assert.equal((await run({ LMS_PIPELINE_TOKEN: SECRETS.LMS_PIPELINE_TOKEN }, { file: LAB })).res.status, "failed");
+});
+
+test("lab job validation: lab- file name, lab_id, lab_title, no youtube, never a course title", () => {
+  const dir = path.join(tmp(), "example-course");
+  fs.mkdirSync(dir);
+  const base = JSON.parse(fs.readFileSync(LAB, "utf8"));
+  const check = (name, raw) => jobs.validateJobFile(path.join(dir, name), { raw }).errors;
+  assert.deepEqual(check(`lab-01-${LAB_ID}.json`, base), []);
+  assert.equal(jobs.validateJobFile(path.join(dir, `lab-01-${LAB_ID}.json`), { raw: base }).kind, "lab");
+  assert.ok(check(`001-${LAB_ID}.json`, base).some((e) => /lab-<nn>/.test(e)));
+  assert.ok(check(`lab-01-${LAB_ID}.json`, { ...base, course_title: "Some Course" }).some((e) => /course_title/.test(e)));
+  assert.ok(check(`lab-01-${LAB_ID}.json`, { ...base, youtube: { title: "x", description: "y", tags: [] } }).some((e) => /youtube/.test(e)));
+  assert.ok(check(`lab-01-${LAB_ID}.json`, { ...base, lab_title: "" }).some((e) => /lab_title/.test(e)));
+  assert.ok(check(`lab-01-00000000-0000-4000-8000-000000000001.json`, base).some((e) => /lab_id does not match/.test(e)));
+  assert.ok(check(`lab-01-${LAB_ID}.json`, { ...base, kind: "quiz" }).some((e) => /kind must be/.test(e)));
+  const lesson = JSON.parse(fs.readFileSync(EXAMPLE, "utf8"));
+  assert.ok(check(`lab-01-${ID}.json`, { ...lesson, course_slug: "example-course" }).some((e) => /must not start with lab-/.test(e)));
+});
+
+test("lab job render data: 'Hands-on lab' kicker, lab title, no course line, lab closing line", () => {
+  const { normalizeJob } = require("../src/job");
+  const j = normalizeJob({ ...JSON.parse(fs.readFileSync(LAB, "utf8")), course_title: "Should Never Show" });
+  assert.equal(j.kicker, "Hands-on lab");
+  assert.equal(j.isLab, true);
+  assert.equal(j.courseTitle, "");
+  assert.equal(j.lessonTitle, "Set up the Docker lab in a Codespace and run your first containers");
+  const lessonJob = normalizeJob(JSON.parse(fs.readFileSync(EXAMPLE, "utf8")));
+  assert.equal(lessonJob.kicker, "");
+  const engine = fs.readFileSync(path.join(__dirname, "..", "src", "page", "engine.js"), "utf8");
+  assert.ok(!/D\.courseTitle\s*\|\|/.test(engine) && !/Keep going with/.test(engine), "the page must never draw the course title");
+});
+
+test("terminal scene: one unit per $ command with its output; text before the first command is its own unit", () => {
+  const { unitsFor } = require("../src/timeline");
+  const u = unitsFor({ template: "terminal", items: [], cues: [], code: "$ pwd\n/workspaces/x\n$ docker ps\nCONTAINER ID   IMAGE\n\n$ echo hi\nhi\n" }).list;
+  assert.deepEqual(u.map((x) => x.cmd), ["pwd", "docker ps", "echo hi"]);
+  assert.deepEqual(u[1].out, ["CONTAINER ID   IMAGE"]);
+  assert.deepEqual(u[2].out, ["hi"]);
+  const c = unitsFor({ template: "clicks", items: ["IAM > Roles > **Create role**", "Name: lab-role"], cues: [] }).list;
+  assert.equal(c.length, 2);
+});
+
+test("plan: a course's lab jobs come after its lessons, carry kind lab, and `only` takes a lab path", () => {
+  const dir = path.join(tmp(), "jobs");
+  fs.mkdirSync(path.join(dir, "example-course"), { recursive: true });
+  const lesson = JSON.parse(fs.readFileSync(EXAMPLE, "utf8"));
+  const lab = JSON.parse(fs.readFileSync(LAB, "utf8"));
+  fs.writeFileSync(path.join(dir, "example-course", `lab-01-${LAB_ID}.json`), JSON.stringify({ ...lab, hold: false }));
+  fs.writeFileSync(path.join(dir, "example-course", `002-${ID}.json`), JSON.stringify({ ...lesson, course_slug: "example-course" }));
+  const { picked, invalid } = jobs.plan({ dir, state: {}, limit: 30, hasLms: true });
+  assert.deepEqual(invalid, []);
+  assert.deepEqual(picked.map((p) => [p.lesson_id, p.kind]), [[ID, "lesson"], [LAB_ID, "lab"]]);
+  // held lab jobs wait like lessons
+  fs.writeFileSync(path.join(dir, "example-course", `lab-01-${LAB_ID}.json`), JSON.stringify(lab));
+  assert.deepEqual(jobs.plan({ dir, state: {}, limit: 30, hasLms: true }).picked.map((p) => p.kind), ["lesson"]);
+});
+
+test("lab Hindi file: validates against its lab job by lab_id; a lesson_id is refused", () => {
+  const dir = path.join(tmp(), "example-course");
+  fs.mkdirSync(dir);
+  const lab = JSON.parse(fs.readFileSync(LAB, "utf8"));
+  fs.writeFileSync(path.join(dir, `lab-01-${LAB_ID}.json`), JSON.stringify(lab));
+  const lines = lab.script.lines.map((l) => ({ id: l.id, text: "यह एक लैब है" }));
+  const hi = path.join(dir, `lab-01-${LAB_ID}.hi.json`);
+  fs.writeFileSync(hi, JSON.stringify({ lab_id: LAB_ID, lang: "hi", lines }));
+  const v = jobs.validateLangFile(hi);
+  assert.deepEqual(v.errors, []);
+  assert.equal(v.kind, "lab");
+  fs.writeFileSync(hi, JSON.stringify({ lesson_id: LAB_ID, lang: "hi", lines }));
+  assert.ok(jobs.validateLangFile(hi).errors.some((e) => /lab_id does not match/.test(e)));
+});
+
+test("plan: a published lab is never pending for YouTube, even when YouTube is configured", () => {
+  const dir = path.join(tmp(), "jobs");
+  fs.mkdirSync(path.join(dir, "example-course"), { recursive: true });
+  const lab = JSON.parse(fs.readFileSync(LAB, "utf8"));
+  fs.writeFileSync(path.join(dir, "example-course", `lab-01-${LAB_ID}.json`), JSON.stringify({ ...lab, hold: false }));
+  const state = { [LAB_ID]: { blob: true, youtube_id: null, at: "2026-12-30T00:00:00Z" } };
+  assert.deepEqual(jobs.plan({ dir, state, limit: 30, hasLms: true, hasYouTube: true }).picked, []);
 });
 
 test("docs/script-guide.md embeds the example job file unchanged", () => {

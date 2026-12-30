@@ -130,6 +130,8 @@ by its share of the clip. The on-screen caption bar shows the same chunks.
 | `bullets` | Heading + item cards; the newest item leads, earlier ones dim | each item |
 | `diagram` | Boxes and arrows laid out left to right from items like `"A -> B"`, `"A -> B -> C"`, `"A -> B: label"` (a plain `"A"` adds a box) | each item (its new boxes, then its arrows) |
 | `code` | Code card (`code`, `language`), light syntax colouring, current block highlighted; up to 4 `items` as side notes | blocks separated by blank lines; if the cue count differs, the code is split into that many even groups |
+| `terminal` | A terminal window (`code`): lines starting `$ ` are commands, the lines after each are its output; up to 3 `items` as side notes (lab walkthroughs, LV-03) | each command (typed, then its output) |
+| `clicks` | A console click path panel: items with ` > ` become chips (`IAM > Roles > **Create role**`), `Label: value` items become fields | each item |
 | `compare` | Two panels with a "vs" badge. Items as `"Left | Right"` rows (first row = headings), or two objects `{title, points:[...]}` | each row |
 | `quiz` | Question (`question` or `title`, else the first line), options A–E (`items`), a countdown ring during the pause, then the answer turns green | answer: scene `answer` (index, letter or option text), an option starting with `*` or ending `(correct)`, or an `answer` cue |
 | `recap` | Numbered points (`title` defaults to "Quick recap") | each item |
@@ -194,6 +196,7 @@ and to YouTube, and records what it published in `state/published.json`. No AI r
 
 ```
 jobs/<course-slug>/<nnn>-<lesson_id>.json   written by a separate Claude session (see docs/script-guide.md)
+jobs/<course-slug>/lab-<nn>-<lab_id>.json   a lab walkthrough ("kind": "lab", LV-02): uploads to the LMS lab routes, no YouTube
 jobs/order.txt                              course publishing order, one slug per line
 state/published.json                        lesson_id → {youtube_id, blob, at, run}, committed by the workflow
 ```

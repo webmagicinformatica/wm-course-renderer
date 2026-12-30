@@ -79,7 +79,7 @@ function cloudContext(raw) {
   for (const [c, re] of Object.entries(SLUG_CLOUD)) if (re.test(slug)) set.add(c);
   if (set.size) return set;
   const count = (s, re) => (String(s || "").match(re) || []).length;
-  const title = `${raw?.lesson_title || ""} ${raw?.course_title || ""} ${raw?.script?.title || ""}`;
+  const title = `${raw?.lesson_title || raw?.lab_title || ""} ${raw?.course_title || ""} ${raw?.script?.title || ""}`;
   for (const [c, re] of Object.entries(CLOUDS)) if (count(title, re)) set.add(c);
   if (set.size) return set;
   const lines = (raw?.script?.lines || []).map((l) => (l && typeof l === "object" ? `${l.text || ""} ${l.cap || ""}` : "")).join(" ");

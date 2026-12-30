@@ -14,7 +14,7 @@ on:
         type: string
         default: "100"
       only:
-        description: "Render just this job file (e.g. jobs/azure-foundation/001-<id>.hi.json), whatever the state; a published lesson is rendered and replaced again (claim it first with the LMS script rerender_video_lessons)"
+        description: "Render just this job file (e.g. jobs/azure-foundation/001-<id>.hi.json, or a lab: jobs/<course>/lab-01-<id>.json), whatever the state; a published lesson is rendered and replaced again (claim it first with the LMS script rerender_video_lessons)"
         required: false
         type: string
       dry_run:
@@ -85,14 +85,16 @@ jobs:
         env:
           FILE: ${{ matrix.file }}
         run: |
-          if [[ ! "$FILE" =~ ^jobs/[a-z0-9_][a-z0-9-]*/[0-9]{1,4}-([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})(\.[a-z]{2})?\.json$ ]]; then
+          # lessons: <nnn>-<id>[.<lang>].json; labs (LV-02): lab-<nn>-<id>[.<lang>].json
+          if [[ ! "$FILE" =~ ^jobs/[a-z0-9_][a-z0-9-]*/(lab-)?[0-9]{1,4}-([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})(\.[a-z]{2})?\.json$ ]]; then
             echo "unexpected job path"; exit 1
           fi
-          id="${BASH_REMATCH[1],,}"
+          id="${BASH_REMATCH[2],,}"; kind="${BASH_REMATCH[1]:+lab}"
           echo "lesson_id=$id" >> "$GITHUB_OUTPUT"
-          # artifact names: one per lesson and language
-          echo "key=$id${BASH_REMATCH[2]/./-}" >> "$GITHUB_OUTPUT"
-          echo "lesson $id"
+          echo "kind=${kind:-lesson}" >> "$GITHUB_OUTPUT"
+          # artifact names: one per lesson or lab and language
+          echo "key=$id${BASH_REMATCH[3]/./-}" >> "$GITHUB_OUTPUT"
+          echo "${kind:-lesson} $id"
 
       - uses: actions/checkout@v4
         with:
@@ -148,11 +150,12 @@ jobs:
         if: always()
         env:
           LESSON_ID: ${{ steps.id.outputs.lesson_id }}
+          KIND: ${{ steps.id.outputs.kind }}
           RESULT_DIR: ${{ runner.temp }}/result
         run: |
           mkdir -p "$RESULT_DIR"
           if [ ! -f "$RESULT_DIR/result.json" ]; then
-            printf '{"lesson_id":"%s","status":"failed","youtube_id":null,"blob":false,"error":"the runner stopped before a result was written"}\n' "$LESSON_ID" > "$RESULT_DIR/result.json"
+            printf '{"lesson_id":"%s","kind":"%s","status":"failed","youtube_id":null,"blob":false,"error":"the runner stopped before a result was written"}\n' "$LESSON_ID" "$KIND" > "$RESULT_DIR/result.json"
           fi
 
       - uses: actions/upload-artifact@v4

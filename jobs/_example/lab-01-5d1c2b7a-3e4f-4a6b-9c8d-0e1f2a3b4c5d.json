@@ -1,0 +1,523 @@
+{
+ "kind": "lab",
+ "lab_id": "5d1c2b7a-3e4f-4a6b-9c8d-0e1f2a3b4c5d",
+ "course_slug": "example-course",
+ "course_url": "https://webmagicinformatica.com/courses",
+ "lab_title": "Set up the Docker lab in a Codespace and run your first containers",
+ "brand": "WebMagic Informatica",
+ "voice": "kokoro:am_fenrir",
+ "hold": true,
+ "script": {
+  "id": "lab-sample",
+  "title": "Set up the Docker lab in a Codespace and run your first containers",
+  "subtitle": "Your own Docker lab in the browser",
+  "lines": [
+   {
+    "id": "h1",
+    "scene": "intro",
+    "text": "In this lab you set up your own Docker lab in a GitHub Codespace, then run your first two containers."
+   },
+   {
+    "id": "h2",
+    "scene": "intro",
+    "text": "You need a GitHub account and a browser. Nothing to install, no card, and it takes about twenty-five minutes."
+   },
+   {
+    "id": "p1",
+    "scene": "plan",
+    "text": "Here is the plan. First, a private repository with a dev container that runs Docker inside it."
+   },
+   {
+    "id": "p2",
+    "scene": "plan",
+    "text": "Then you open it as a Codespace and check the versions. After that you run hello world, then an nginx web server you open in the browser."
+   },
+   {
+    "id": "p3",
+    "scene": "plan",
+    "text": "Finally, you clean up and record what you did in the README."
+   },
+   {
+    "id": "r1",
+    "scene": "repo",
+    "text": "On github dot com, select the plus in the top bar, then New repository. Name it docker lab, make it private, and add a README."
+   },
+   {
+    "id": "r2",
+    "scene": "repo",
+    "text": "On the repository page, choose Add file, then Create new file, and type the path dot devcontainer slash devcontainer dot json."
+   },
+   {
+    "id": "d1",
+    "scene": "devc",
+    "text": "Paste this file. It asks for an Ubuntu twenty-four oh four image with one extra: a Docker Engine running inside the Codespace."
+   },
+   {
+    "id": "d2",
+    "scene": "devc",
+    "text": "Moby false installs Docker's own packages, and the compose setting keeps the current Compose plugin. Commit it straight to main."
+   },
+   {
+    "id": "c1",
+    "scene": "codespace",
+    "text": "Now select the green Code button, open the Codespaces tab, and choose Create codespace on main. VS Code opens in the browser after two or three minutes."
+   },
+   {
+    "id": "v1",
+    "scene": "versions",
+    "text": "Open a terminal and run pwd. It prints slash workspaces slash docker lab."
+   },
+   {
+    "id": "v2",
+    "scene": "versions",
+    "text": "Then run docker version. You see two parts: the Client, which is the docker command, and the Server, which is the engine. Both say twenty-nine point ten."
+   },
+   {
+    "id": "v3",
+    "scene": "versions",
+    "text": "The Server part proves the command can reach a running engine. If you see cannot connect to the Docker daemon, wait a minute and run it again."
+   },
+   {
+    "id": "v4",
+    "scene": "versions",
+    "text": "Docker compose version prints version five, and docker buildx version prints a version zero point thirty nine."
+   },
+   {
+    "id": "w1",
+    "scene": "hello",
+    "text": "Now run docker run hello world. The image isn't on your machine yet, so Docker pulls it, then prints Hello from Docker."
+   },
+   {
+    "id": "w2",
+    "scene": "hello",
+    "text": "The numbered list tells the story: the client contacted the daemon, the daemon pulled the image, created a container, and streamed its output back to you."
+   },
+   {
+    "id": "w3",
+    "scene": "hello",
+    "text": "Docker ps shows nothing, because it lists only running containers. Docker ps dash a shows the hello world container, exited with code zero."
+   },
+   {
+    "id": "n1",
+    "scene": "nginx",
+    "text": "Next, a web server. Run nginx in the background with the name web, and publish port eighty eighty to port eighty in the container."
+   },
+   {
+    "id": "n2",
+    "scene": "nginx",
+    "text": "Docker ps shows one row, with the ports zero zero zero zero eighty eighty to eighty. And curl prints the start of a page titled Welcome to nginx."
+   },
+   {
+    "id": "b1",
+    "scene": "browser",
+    "text": "To see it in the browser, open the Ports tab next to Terminal and find port eighty eighty."
+   },
+   {
+    "id": "b2",
+    "scene": "browser",
+    "text": "Hover over the forwarded address and select the globe icon. A new tab opens on the nginx welcome page."
+   },
+   {
+    "id": "b3",
+    "scene": "logs",
+    "text": "Back in the terminal, docker logs web shows your visit: a GET request for slash with status two hundred."
+   },
+   {
+    "id": "x1",
+    "scene": "clean",
+    "text": "Time to clean up. Stop and remove the web container, then remove the hello world container."
+   },
+   {
+    "id": "x2",
+    "scene": "clean",
+    "text": "Docker ps dash a now prints only its headings. Docker images still lists hello world and nginx, so the next run starts without a download."
+   },
+   {
+    "id": "x3",
+    "scene": "clean",
+    "text": "Last, add a few lab notes to the README and commit them. Every later lab continues in this repository."
+   },
+   {
+    "id": "k1",
+    "scene": "check",
+    "text": "You're done when docker ps dash a is empty, you saw the nginx welcome page in your browser, and your notes are committed."
+   },
+   {
+    "id": "k2",
+    "scene": "check",
+    "text": "When you take a break, stop the Codespace so it doesn't use your free allowance."
+   },
+   {
+    "id": "e1",
+    "scene": "recap",
+    "text": "Quick recap. You built a dev container with Docker inside, ran hello world and saw each step the engine took, published a port for nginx, and cleaned up."
+   },
+   {
+    "id": "e2",
+    "scene": "end",
+    "text": "In the next lab you build on this repository."
+   }
+  ]
+ },
+ "scene_plan": {
+  "scenes": [
+   {
+    "id": "intro",
+    "template": "title",
+    "title": "Set up the Docker lab in a Codespace and run your first containers",
+    "items": [
+     "Your own Docker lab in the browser, then hello-world and nginx"
+    ],
+    "cues": []
+   },
+   {
+    "id": "plan",
+    "template": "bullets",
+    "title": "What you'll do",
+    "items": [
+     "A private repo with a **dev container**",
+     "Open it as a **Codespace**, check versions",
+     "Run **hello-world**, then **nginx**",
+     "Clean up and note it in the README"
+    ],
+    "cues": [
+     {
+      "line": "p1",
+      "keyword": "private",
+      "action": "show"
+     },
+     {
+      "line": "p2",
+      "keyword": "Codespace",
+      "action": "show"
+     },
+     {
+      "line": "p2",
+      "keyword": "hello",
+      "action": "show"
+     },
+     {
+      "line": "p3",
+      "keyword": "clean",
+      "action": "show"
+     }
+    ]
+   },
+   {
+    "id": "repo",
+    "template": "clicks",
+    "title": "Create the repository",
+    "items": [
+     "github.com > **+** > **New repository**",
+     "Repository name: **docker-lab**",
+     "Visibility: **Private**, with **Add README**",
+     "Repository page > Add file > **Create new file**",
+     "File name: `.devcontainer/devcontainer.json`"
+    ],
+    "cues": [
+     {
+      "line": "r1",
+      "keyword": "plus",
+      "action": "show"
+     },
+     {
+      "line": "r1",
+      "keyword": "Name",
+      "action": "show"
+     },
+     {
+      "line": "r1",
+      "keyword": "private",
+      "action": "show"
+     },
+     {
+      "line": "r2",
+      "keyword": "Add",
+      "action": "show"
+     },
+     {
+      "line": "r2",
+      "keyword": "path",
+      "action": "show"
+     }
+    ]
+   },
+   {
+    "id": "devc",
+    "template": "code",
+    "title": "The dev container",
+    "language": "json",
+    "code": "{\n  \"name\": \"docker-lab\",\n  \"image\": \"mcr.microsoft.com/devcontainers/base:ubuntu-24.04\",\n\n  \"features\": {\n    \"ghcr.io/devcontainers/features/docker-in-docker:2\": {\n      \"moby\": false,\n      \"dockerDashComposeVersion\": \"none\"\n    }\n  }\n}",
+    "items": [
+     "Commit directly to **main**"
+    ],
+    "cues": [
+     {
+      "line": "d1",
+      "keyword": "Ubuntu",
+      "action": "show"
+     },
+     {
+      "line": "d2",
+      "keyword": "Moby",
+      "action": "show"
+     }
+    ]
+   },
+   {
+    "id": "codespace",
+    "template": "clicks",
+    "title": "Open the Codespace",
+    "items": [
+     "**Code** > **Codespaces** > **Create codespace on main**",
+     "Wait: VS Code opens in the browser in 2–3 minutes"
+    ],
+    "cues": [
+     {
+      "line": "c1",
+      "keyword": "Code",
+      "action": "show"
+     },
+     {
+      "line": "c1",
+      "keyword": "VS",
+      "action": "show"
+     }
+    ]
+   },
+   {
+    "id": "versions",
+    "template": "terminal",
+    "title": "Check what is installed",
+    "code": "$ pwd\n/workspaces/docker-lab\n$ docker version\nClient: Docker Engine - Community\n Version:           29.10.x\nServer: Docker Engine - Community\n Engine:\n  Version:          29.10.x\n$ docker compose version\nDocker Compose version v5.8.x\n$ docker buildx version\ngithub.com/docker/buildx v0.39.x",
+    "items": [
+     "Server part = the CLI reaches a running engine",
+     "`Cannot connect`? Wait a minute, run it again"
+    ],
+    "cues": [
+     {
+      "line": "v1",
+      "keyword": "pwd",
+      "action": "show"
+     },
+     {
+      "line": "v2",
+      "keyword": "docker",
+      "action": "show"
+     },
+     {
+      "line": "v4",
+      "keyword": "compose",
+      "action": "show"
+     },
+     {
+      "line": "v4",
+      "keyword": "buildx",
+      "action": "show"
+     }
+    ]
+   },
+   {
+    "id": "hello",
+    "template": "terminal",
+    "title": "Run hello-world",
+    "code": "$ docker run hello-world\nUnable to find image 'hello-world:latest' locally\nlatest: Pulling from library/hello-world\nHello from Docker!\n 1. The Docker client contacted the Docker daemon.\n 2. The Docker daemon pulled the \"hello-world\" image ...\n 3. The Docker daemon created a new container ...\n 4. The Docker daemon streamed that output ...\n$ docker ps\nCONTAINER ID   IMAGE   COMMAND   CREATED   STATUS   PORTS   NAMES\n$ docker ps -a\n...   hello-world   \"/hello\"   ...   Exited (0) ...",
+    "cues": [
+     {
+      "line": "w1",
+      "keyword": "run",
+      "action": "show"
+     },
+     {
+      "line": "w3",
+      "keyword": "ps",
+      "action": "show"
+     },
+     {
+      "line": "w3",
+      "keyword": "dash",
+      "action": "show"
+     }
+    ]
+   },
+   {
+    "id": "nginx",
+    "template": "terminal",
+    "title": "Run a web server",
+    "code": "$ docker run -d --name web -p 8080:80 nginx:1.30\n3f1c9a…  (a long container ID)\n$ docker ps\n...   nginx:1.30   ...   Up 5 seconds   0.0.0.0:8080->80/tcp   web\n$ curl -s localhost:8080 | head -n 4\n<!DOCTYPE html>\n<html>\n<head>\n<title>Welcome to nginx!</title>",
+    "items": [
+     "`-d` background · `--name web` · `-p 8080:80`"
+    ],
+    "cues": [
+     {
+      "line": "n1",
+      "keyword": "Run",
+      "action": "show"
+     },
+     {
+      "line": "n2",
+      "keyword": "Docker",
+      "action": "show"
+     },
+     {
+      "line": "n2",
+      "keyword": "curl",
+      "action": "show"
+     }
+    ]
+   },
+   {
+    "id": "browser",
+    "template": "clicks",
+    "title": "Open it in the browser",
+    "items": [
+     "Bottom panel > **Ports** > port **8080**",
+     "Forwarded Address > **globe icon** (Open in Browser)",
+     "Look for: **Welcome to nginx!**"
+    ],
+    "cues": [
+     {
+      "line": "b1",
+      "keyword": "Ports",
+      "action": "show"
+     },
+     {
+      "line": "b2",
+      "keyword": "globe",
+      "action": "show"
+     },
+     {
+      "line": "b2",
+      "keyword": "welcome",
+      "action": "show"
+     }
+    ]
+   },
+   {
+    "id": "logs",
+    "template": "terminal",
+    "title": "Read the server's log",
+    "code": "$ docker logs web\n...  \"GET / HTTP/1.1\" 200  ...",
+    "cues": [
+     {
+      "line": "b3",
+      "keyword": "logs",
+      "action": "show"
+     }
+    ]
+   },
+   {
+    "id": "clean",
+    "template": "terminal",
+    "title": "Stop, remove and record",
+    "code": "$ docker stop web\nweb\n$ docker rm web\nweb\n$ docker rm $(docker ps -aq --filter ancestor=hello-world)\n$ docker ps -a\nCONTAINER ID   IMAGE   COMMAND   CREATED   STATUS   PORTS   NAMES\n$ docker images\nhello-world   latest   ...\nnginx         1.30     ...\n$ git add README.md && git commit -m \"Docker lab: first containers\"",
+    "cues": [
+     {
+      "line": "x1",
+      "keyword": "Stop",
+      "action": "show"
+     },
+     {
+      "line": "x1",
+      "keyword": "remove",
+      "action": "show"
+     },
+     {
+      "line": "x1",
+      "keyword": "hello",
+      "action": "show"
+     },
+     {
+      "line": "x2",
+      "keyword": "Docker",
+      "action": "show"
+     },
+     {
+      "line": "x2",
+      "keyword": "images",
+      "action": "show"
+     },
+     {
+      "line": "x3",
+      "keyword": "commit",
+      "action": "show"
+     }
+    ]
+   },
+   {
+    "id": "check",
+    "template": "bullets",
+    "title": "You're done when",
+    "items": [
+     "`docker ps -a` is **empty**",
+     "You saw **Welcome to nginx!** in the browser",
+     "Your lab notes are **committed**",
+     "Stop the Codespace when you take a break"
+    ],
+    "cues": [
+     {
+      "line": "k1",
+      "keyword": "empty",
+      "action": "show"
+     },
+     {
+      "line": "k1",
+      "keyword": "nginx",
+      "action": "show"
+     },
+     {
+      "line": "k1",
+      "keyword": "notes",
+      "action": "show"
+     },
+     {
+      "line": "k2",
+      "keyword": "stop",
+      "action": "show"
+     }
+    ]
+   },
+   {
+    "id": "recap",
+    "template": "recap",
+    "items": [
+     "A dev container with **Docker inside**",
+     "hello-world: client → daemon → pull → container",
+     "nginx with a **published port**",
+     "Clean up with stop and rm"
+    ],
+    "cues": [
+     {
+      "line": "e1",
+      "keyword": "dev",
+      "action": "show"
+     },
+     {
+      "line": "e1",
+      "keyword": "hello",
+      "action": "show"
+     },
+     {
+      "line": "e1",
+      "keyword": "published",
+      "action": "show"
+     },
+     {
+      "line": "e1",
+      "keyword": "cleaned",
+      "action": "show"
+     }
+    ]
+   },
+   {
+    "id": "end",
+    "template": "outro",
+    "title": "Lab complete",
+    "items": [
+     "Next: build on this repository"
+    ],
+    "cues": []
+   }
+  ]
+ }
+}

@@ -141,3 +141,26 @@ body { font-family: "Inter", sans-serif; color: var(--tx); -webkit-font-smoothin
 .node.haslogo > span { min-width: 0; }
 .node.haslogo.stack { flex-direction: column; gap: 12px; padding: 20px 22px 22px; text-align: center; }
 .cmp .ch { display: flex; align-items: center; gap: 22px; }
+
+/* terminal and clicks scenes (LV-03) */
+.term { position: absolute; left: 140px; top: 290px; height: 600px; display: flex; flex-direction: column; background: #070C17; }
+.term .bar { flex: none; height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 26px; border-bottom: 1px solid var(--line); }
+.term .bar i { width: 15px; height: 15px; border-radius: 50%; background: #34425F; }
+.term .bar b { margin-left: 16px; font: 500 22px "JetBrains Mono"; color: var(--tx3); letter-spacing: .04em; }
+.term .body { flex: 1; overflow: hidden; padding: 22px 36px 26px; font-family: "JetBrains Mono"; color: #D6DEEE; }
+.term .tb { margin-bottom: .5em; }
+.term .cmd { white-space: pre-wrap; word-break: break-all; color: #F3F5FA; font-weight: 600; }
+.term .ps { color: var(--ok); }
+.term .cur { display: inline-block; width: .6em; height: 1.1em; vertical-align: text-bottom; background: var(--y); margin-left: 2px; }
+.term .out { white-space: pre-wrap; word-break: break-all; color: #9FB0CC; }
+.clk { position: absolute; left: 140px; right: 140px; top: 290px; padding: 34px 44px; display: flex; flex-direction: column; gap: 22px; font-size: 38px; }
+.clk .crow { display: flex; align-items: center; gap: 26px; }
+.clk .n { flex: none; width: 1.5em; height: 1.5em; border-radius: .38em; background: var(--y); color: #111A2C; font: 700 .85em "Outfit"; display: grid; place-items: center; }
+.clk .path { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .4em; }
+.clk .chip { padding: .18em .6em; border-radius: .45em; background: var(--card2, #1A2438); border: 1px solid var(--line); font: 500 1em "Inter"; }
+.clk .chip.end { border-color: var(--y); color: var(--y); }
+.clk .sep { color: var(--tx3); font: 600 1em "Inter"; }
+.clk .fld { display: flex; flex-wrap: wrap; gap: .5em; font: 500 1em "Inter"; }
+.clk .fld .lb { color: var(--tx2); }
+.clk .fld .val { font-weight: 600; }
+.clk .txt { font: 500 1em "Inter"; }

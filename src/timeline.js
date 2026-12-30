@@ -169,6 +169,7 @@ function build(job, clips, { fps = 30, pronounce } = {}) {
 
     if (s.template === "quiz") Object.assign(out, quizTiming(s, own, timed, lines, clampT));
     if (s.template === "code") { out.code = units.code; out.language = s.language; }
+    if (s.template === "terminal") { out.language = s.language; out.hasCode = !!s.code; }
     if (s.template === "compare") out.columns = units.columns;
     if (s.template === "diagram") out.graph = units.graph;
     if (s.template === "title") out.subtitle = logos.stripMarks(s.items[0] || job.subtitle || "");
@@ -184,7 +185,7 @@ function build(job, clips, { fps = 30, pronounce } = {}) {
   return {
     introLogo, logos: Object.fromEntries([...used].sort().map((k) => [k, "logos/" + path.basename(logos.file(k))])),
     fps, frames, total: +total.toFixed(3),
-    brand: job.brand, lessonTitle: job.lessonTitle, courseTitle: job.courseTitle, subtitle: job.subtitle,
+    brand: job.brand, lessonTitle: job.lessonTitle, courseTitle: job.courseTitle, kicker: job.kicker || "", isLab: !!job.isLab, subtitle: job.subtitle,
     lines: lines.map(({ id, scene, start, end, dur, caps }) => ({ id, scene, start, end, dur, caps })),
     segments, scenes,
     speech: lines.reduce((a, l) => a + l.dur, 0),
@@ -214,6 +215,18 @@ function unitsFor(s) {
     const showCount = s.cues.filter((c) => !["highlight", "emphasize", "focus"].includes(c.action)).length;
     const groups = codeGroups(code, showCount);
     return { list: groups.map((g) => ({ text: g.map((i) => code[i]).join("\n"), lines: g })), code };
+  }
+  if (s.template === "terminal") {
+    // lines starting with "$ " are commands; the lines after a command (until the next one) are its output.
+    // One unit per command: a show cue types it, then its output appears.
+    const all = (s.code || s.items.map(txt).join("\n")).replace(/\s+$/, "").split("\n").slice(0, 60);
+    const cmds = [];
+    for (const l of all) {
+      if (/^\$ /.test(l) || !cmds.length) cmds.push({ cmd: l.replace(/^\$ /, ""), out: [] });
+      else cmds[cmds.length - 1].out.push(l);
+    }
+    for (const c of cmds) while (c.out.length && !c.out[c.out.length - 1].trim()) c.out.pop();
+    return { list: cmds.slice(0, 8).map((c) => ({ text: [c.cmd, ...c.out].join("\n"), cmd: c.cmd, out: c.out.slice(0, 14) })) };
   }
   if (s.template === "compare") {
     const columns = compareColumns(s).map((c) => ({ title: logos.stripMarks(c.title), rawTitle: c.title, points: c.points.map((x) => logos.stripMarks(x)) }));
@@ -329,4 +342,4 @@ function quizTiming(s, own, timed, lines, clampT) {
   };
 }
 
-module.exports = { build, captionChunks, parseGraph, DEFAULTS: D };
+module.exports = { build, captionChunks, parseGraph, unitsFor, DEFAULTS: D };

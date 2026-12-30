@@ -77,7 +77,7 @@
     const sub = isIntro ? D.subtitle : sc.subtitle;
     const card = h("div", "tcard");
     const lock = h("div", "", lockup(84));
-    const kick = h("div", "kick", esc(D.courseTitle || ""));
+    const kick = h("div", "kick", esc(D.kicker || ""));
     const tt = h("div", "tt", rich(title));
     const rule = h("div", "rule");
     const subEl = h("div", "sub", rich(sub || ""));
@@ -85,7 +85,7 @@
     const lg = lkey && LOGOS[lkey] ? h("div", "tlogo", logoTile(lkey, 148)) : null;
     card.append(lock, kick, ...(lg ? [lg] : []), tt, rule, subEl);
     root.append(card);
-    if (!D.courseTitle) kick.style.display = "none";
+    if (!D.kicker) kick.style.display = "none";
     if (!sub) subEl.style.display = "none";
     return {
       fit() { fit(tt, 330, 56); fit(subEl, 120, 28); },
@@ -103,8 +103,8 @@
   T.outro = (root, sc, isSynthetic) => {
     const card = h("div", "ocard");
     const lock = h("div", "", lockup(170));
-    const msg = h("div", "msg", rich((!isSynthetic && sc.title) || "Thanks for learning with us"));
-    const sub = h("div", "sub", rich((!isSynthetic && sc.subtitle) || (D.courseTitle ? `Keep going with ${D.courseTitle}` : "See you in the next lesson")));
+    const msg = h("div", "msg", rich((!isSynthetic && sc.title) || (D.isLab ? "Nice work" : "Thanks for learning with us")));
+    const sub = h("div", "sub", rich((!isSynthetic && sc.subtitle) || (D.isLab ? "Lab complete: see you in the next one" : "See you in the next lesson")));
     card.append(lock, msg, sub);
     root.append(card);
     return {
@@ -302,6 +302,102 @@
           hl.style.opacity = (on * 0.95).toFixed(3);
         });
         noteEls.forEach((e, i) => st(e, ent(t, sc.reveal[Math.min(i, sc.reveal.length - 1)] ?? t0 + 0.6)));
+      },
+    };
+  };
+
+  // terminal (LV-03): a terminal window; each command types out when its show cue fires, then its output appears.
+  // Typing is a pure function of t: characters appear at a fixed rate, capped so long commands take at most 1.4 s.
+  T.terminal = (root, sc) => {
+    const hd = sc.title ? heading(root, sc.title, sc.headLogo) : null;
+    // items are side notes only when the session is in `code` (without code, the items are the session itself)
+    const notes = sc.hasCode ? (sc.items || []).filter((x) => typeof x === "string").slice(0, 3) : [];
+    const box = h("div", "term card");
+    box.style.right = notes.length ? "660px" : "140px";
+    if (!hd) box.style.top = "150px";
+    const bar = h("div", "bar", `<i></i><i></i><i></i><b>${esc(sc.language || "terminal")}</b>`);
+    const body = h("div", "body");
+    const blocks = sc.units.map((u) => {
+      const b = h("div", "tb");
+      const cmd = h("div", "cmd", `<span class="ps">$</span> <span class="tx"></span><span class="cur"></span>`);
+      const out = h("div", "out", u.out.map((l) => `<div>${esc(l) || "&nbsp;"}</div>`).join(""));
+      b.append(cmd, out);
+      body.append(b);
+      return { b, tx: cmd.querySelector(".tx"), cur: cmd.querySelector(".cur"), out, cmd: u.cmd, outN: u.out.length };
+    });
+    box.append(bar, body);
+    root.append(box);
+    const noteEls = notes.map((n) => h("div", "note", rich(n)));
+    if (noteEls.length) { const nbox = h("div", "notes"); noteEls.forEach((e) => nbox.append(e)); root.append(nbox); if (!hd) nbox.style.top = "150px"; }
+    const typeDur = (c) => Math.min(1.4, 0.25 + c.length * 0.028);
+    let fsz = 28;
+    return {
+      fit() {
+        const H = (hd ? 600 : 740) - 58 - 52;
+        const rowsN = blocks.reduce((a, b) => a + 1 + b.outN, 0) + blocks.length * 0.5;
+        const longest = Math.max(10, ...sc.units.map((u) => Math.max(u.cmd.length + 2, ...u.out.map((l) => l.length))));
+        const width = body.clientWidth - 70;
+        fsz = Math.max(17, Math.floor(Math.min(30, H / (rowsN * 1.45), width / (longest * 0.6))));
+        body.style.fontSize = fsz + "px";
+        body.style.lineHeight = Math.round(fsz * 1.45) + "px";
+        if (hd) fit(hd.h1, 150, 40);
+        noteEls.forEach((e) => fit(e, 200, 22));
+      },
+      draw(t, t0) {
+        hd?.draw(t, t0);
+        st(box, ent(t, t0 + 0.3, { dy: 18 }));
+        const f = focusAt(sc, t);
+        let last = -1;
+        blocks.forEach((bl, i) => {
+          const r = sc.reveal[i] ?? t0 + 0.6 + i;
+          if (t < r) { bl.b.style.display = "none"; return; }
+          bl.b.style.display = "";
+          last = i;
+          const td = typeDur(bl.cmd);
+          const n = Math.round(bl.cmd.length * clamp((t - r) / td));
+          bl.tx.textContent = bl.cmd.slice(0, n);
+          const typing = t < r + td + 0.25;
+          bl.out.style.opacity = P(t, r + td + 0.25, 0.35).toFixed(3);
+          bl.cur.style.opacity = typing ? 1 : 0;
+          bl.b.style.opacity = (sc.units.length < 2 || i === f.cur || f.cur === -1 ? 1 : lerp(0.55, 1, i === f.prev ? 1 - f.k : 0)).toFixed(3);
+        });
+        // keep the newest command in view: scroll the body so the last shown block's end is visible
+        const lastEl = last >= 0 ? blocks[last].b : null;
+        if (lastEl) { const over = lastEl.offsetTop - body.offsetTop + lastEl.offsetHeight - body.clientHeight + 8; body.scrollTop = Math.max(0, over); }
+        noteEls.forEach((e, i) => st(e, ent(t, sc.reveal[Math.min(i, sc.reveal.length - 1)] ?? t0 + 0.6)));
+      },
+    };
+  };
+
+  // clicks (LV-03): a console click path. An item with ">" is a path drawn as chips (Console > IAM > Roles), any
+  // other item is a field or a check ("Name: lab-role"). One row per show cue; the newest leads, earlier ones dim.
+  T.clicks = (root, sc) => {
+    const hd = sc.title ? heading(root, sc.title, sc.headLogo) : null;
+    const box = h("div", "clk card");
+    if (!hd) box.style.top = "150px";
+    const rows = sc.units.map((u, i) => {
+      const parts = u.text.split(/\s+>\s+/);
+      let inner;
+      if (parts.length > 1) inner = `<div class="path">${parts.map((p, k) => `<span class="chip${k === parts.length - 1 ? " end" : ""}">${rich(p)}</span>`).join('<span class="sep">›</span>')}</div>`;
+      else {
+        const m = u.text.match(/^([^:]{1,40}):\s+(.+)$/);
+        inner = m ? `<div class="fld"><span class="lb">${rich(m[1])}</span><span class="val">${rich(m[2])}</span></div>` : `<div class="txt">${rich(u.text)}</div>`;
+      }
+      const r = h("div", "crow", `<span class="n">${i + 1}</span>${inner}`);
+      box.append(r);
+      return r;
+    });
+    root.append(box);
+    return {
+      fit() { if (hd) fit(hd.h1, 150, 40); fit(box, hd ? 640 : 780, 24); },
+      draw(t, t0) {
+        hd?.draw(t, t0);
+        st(box, ent(t, t0 + 0.25, { dy: 16 }));
+        const f = focusAt(sc, t);
+        rows.forEach((r, i) => {
+          const e = ent(t, sc.reveal[i] ?? t0 + 0.6 + i * 0.4, { dy: 16 });
+          st(r, { ...e, op: e.op * dimFor(i, f, 0.5) });
+        });
       },
     };
   };
