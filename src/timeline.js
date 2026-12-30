@@ -169,6 +169,7 @@ function build(job, clips, { fps = 30, pronounce } = {}) {
 
     if (s.template === "quiz") Object.assign(out, quizTiming(s, own, timed, lines, clampT));
     if (s.template === "code") { out.code = units.code; out.language = s.language; }
+    if (s.template === "terminal") { out.language = s.language; out.hasCode = !!s.code; }
     if (s.template === "compare") out.columns = units.columns;
     if (s.template === "diagram") out.graph = units.graph;
     if (s.template === "title") out.subtitle = logos.stripMarks(s.items[0] || job.subtitle || "");

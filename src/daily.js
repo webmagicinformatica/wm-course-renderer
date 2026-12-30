@@ -128,7 +128,7 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
     // YouTube id known, only the LMS attach is owed
     if (mode === "attach") {
       stage = "attach youtube";
-      const r = await lms(cfg, id, "attach", { source: "youtube", youtube_id: entry.youtube_id, duration_seconds: entry.duration_seconds || 0 }, secrets);
+      const r = await lms(cfg, id, "attach", { source: "youtube", youtube_id: entry.youtube_id, duration_seconds: entry.duration_seconds || 0 }, secrets, kind);
       result.youtube_id = entry.youtube_id;
       result.duration_seconds = entry.duration_seconds;
       result.status = "attached";
@@ -214,7 +214,7 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
       if (result.youtube_id && cfg.hasLms) {
         stage = "attach youtube";
         try {
-          const r = await lms(cfg, id, "attach", { source: "youtube", youtube_id: result.youtube_id, duration_seconds: duration }, secrets);
+          const r = await lms(cfg, id, "attach", { source: "youtube", youtube_id: result.youtube_id, duration_seconds: duration }, secrets, kind);
           log(r.conflict ? "attach youtube: lesson already has a video (409), not retried" : "attach youtube: done");
         } catch (e) {
           result.yt_attach = false;

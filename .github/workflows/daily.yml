@@ -91,6 +91,7 @@ jobs:
           fi
           id="${BASH_REMATCH[2],,}"; kind="${BASH_REMATCH[1]:+lab}"
           echo "lesson_id=$id" >> "$GITHUB_OUTPUT"
+          echo "kind=${kind:-lesson}" >> "$GITHUB_OUTPUT"
           # artifact names: one per lesson or lab and language
           echo "key=$id${BASH_REMATCH[3]/./-}" >> "$GITHUB_OUTPUT"
           echo "${kind:-lesson} $id"
@@ -149,11 +150,12 @@ jobs:
         if: always()
         env:
           LESSON_ID: ${{ steps.id.outputs.lesson_id }}
+          KIND: ${{ steps.id.outputs.kind }}
           RESULT_DIR: ${{ runner.temp }}/result
         run: |
           mkdir -p "$RESULT_DIR"
           if [ ! -f "$RESULT_DIR/result.json" ]; then
-            printf '{"lesson_id":"%s","status":"failed","youtube_id":null,"blob":false,"error":"the runner stopped before a result was written"}\n' "$LESSON_ID" > "$RESULT_DIR/result.json"
+            printf '{"lesson_id":"%s","kind":"%s","status":"failed","youtube_id":null,"blob":false,"error":"the runner stopped before a result was written"}\n' "$LESSON_ID" "$KIND" > "$RESULT_DIR/result.json"
           fi
 
       - uses: actions/upload-artifact@v4

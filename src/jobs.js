@@ -238,13 +238,14 @@ function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasL
   for (const e of all.filter((x) => !x.lang)) {
     const m = e.name.match(FILE);
     const id = m ? m[2].toLowerCase() : null;
-    if (id && !needs(state[id], { hasYouTube, hasLms, before })) continue; // cheap check before parsing
+    const yt = hasYouTube && !e.name.startsWith("lab-"); // a lab never goes to YouTube
+    if (id && !needs(state[id], { hasYouTube: yt, hasLms, before })) continue; // cheap check before parsing
     if (picked.length >= limit) break;
     const v = validateJobFile(e.file, { pronounce });
     if (v.errors.length || seen.has(v.lessonId)) { invalid.push({ file: rel(e.file), errors: v.errors.length ? v.errors : ["duplicate lesson_id"] }); continue; }
     if (v.raw && v.raw.hold === true) continue; // "hold": true, waiting for the owner's OK (sample runs use `only`)
     seen.add(v.lessonId);
-    picked.push({ file: rel(e.file), lesson_id: v.lessonId, kind: v.kind, mode: needs(state[v.lessonId], { hasYouTube, hasLms, before }) });
+    picked.push({ file: rel(e.file), lesson_id: v.lessonId, kind: v.kind, mode: needs(state[v.lessonId], { hasYouTube: yt, hasLms, before }) });
   }
   if (hasLms) {
     // English job file per lesson: a lesson whose English job is held gets no second-language video either

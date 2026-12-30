@@ -310,7 +310,8 @@
   // Typing is a pure function of t: characters appear at a fixed rate, capped so long commands take at most 1.4 s.
   T.terminal = (root, sc) => {
     const hd = sc.title ? heading(root, sc.title, sc.headLogo) : null;
-    const notes = (sc.items || []).filter((x) => typeof x === "string").slice(0, 3);
+    // items are side notes only when the session is in `code` (without code, the items are the session itself)
+    const notes = sc.hasCode ? (sc.items || []).filter((x) => typeof x === "string").slice(0, 3) : [];
     const box = h("div", "term card");
     box.style.right = notes.length ? "660px" : "140px";
     if (!hd) box.style.top = "150px";
@@ -362,7 +363,7 @@
         });
         // keep the newest command in view: scroll the body so the last shown block's end is visible
         const lastEl = last >= 0 ? blocks[last].b : null;
-        if (lastEl) { const over = lastEl.offsetTop + lastEl.offsetHeight - body.clientHeight + 8; body.scrollTop = Math.max(0, over); }
+        if (lastEl) { const over = lastEl.offsetTop - body.offsetTop + lastEl.offsetHeight - body.clientHeight + 8; body.scrollTop = Math.max(0, over); }
         noteEls.forEach((e, i) => st(e, ent(t, sc.reveal[Math.min(i, sc.reveal.length - 1)] ?? t0 + 0.6)));
       },
     };

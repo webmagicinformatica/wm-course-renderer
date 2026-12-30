@@ -757,6 +757,30 @@ test("plan: a course's lab jobs come after its lessons, carry kind lab, and `onl
   assert.deepEqual(jobs.plan({ dir, state: {}, limit: 30, hasLms: true }).picked.map((p) => p.kind), ["lesson"]);
 });
 
+test("lab Hindi file: validates against its lab job by lab_id; a lesson_id is refused", () => {
+  const dir = path.join(tmp(), "example-course");
+  fs.mkdirSync(dir);
+  const lab = JSON.parse(fs.readFileSync(LAB, "utf8"));
+  fs.writeFileSync(path.join(dir, `lab-01-${LAB_ID}.json`), JSON.stringify(lab));
+  const lines = lab.script.lines.map((l) => ({ id: l.id, text: "यह एक लैब है" }));
+  const hi = path.join(dir, `lab-01-${LAB_ID}.hi.json`);
+  fs.writeFileSync(hi, JSON.stringify({ lab_id: LAB_ID, lang: "hi", lines }));
+  const v = jobs.validateLangFile(hi);
+  assert.deepEqual(v.errors, []);
+  assert.equal(v.kind, "lab");
+  fs.writeFileSync(hi, JSON.stringify({ lesson_id: LAB_ID, lang: "hi", lines }));
+  assert.ok(jobs.validateLangFile(hi).errors.some((e) => /lab_id does not match/.test(e)));
+});
+
+test("plan: a published lab is never pending for YouTube, even when YouTube is configured", () => {
+  const dir = path.join(tmp(), "jobs");
+  fs.mkdirSync(path.join(dir, "example-course"), { recursive: true });
+  const lab = JSON.parse(fs.readFileSync(LAB, "utf8"));
+  fs.writeFileSync(path.join(dir, "example-course", `lab-01-${LAB_ID}.json`), JSON.stringify({ ...lab, hold: false }));
+  const state = { [LAB_ID]: { blob: true, youtube_id: null, at: "2026-12-30T00:00:00Z" } };
+  assert.deepEqual(jobs.plan({ dir, state, limit: 30, hasLms: true, hasYouTube: true }).picked, []);
+});
+
 test("docs/script-guide.md embeds the example job file unchanged", () => {
   const guide = fs.readFileSync(path.join(__dirname, "..", "docs", "script-guide.md"), "utf8");
   assert.ok(guide.includes("```json\n" + fs.readFileSync(EXAMPLE, "utf8").trimEnd() + "\n```"), "update the example in docs/script-guide.md");
