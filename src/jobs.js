@@ -11,9 +11,10 @@ const JOBS_DIR = path.join(ROOT, "jobs");
 const STATE_FILE = path.join(ROOT, "state", "published.json");
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SLUG = /^[a-z0-9][a-z0-9-]{0,99}$/;
-const FILE = /^(\d{1,4})-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.json$/i;
+// lab jobs (LV-02) are lab-<nn>-<lab_id>.json next to the course's lessons
+const FILE = /^(?:lab-)?(\d{1,4})-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.json$/i;
 // a second-language script next to its English job: <nnn>-<lesson_id>.<lang>.json (src/lang.js)
-const LANG_FILE = /^(\d{1,4})-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.([a-z]{2})\.json$/i;
+const LANG_FILE = /^(?:lab-)?(\d{1,4})-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.([a-z]{2})\.json$/i;
 const VOICE = "kokoro:am_fenrir";
 const LIMITS = { title: 100, description: 4900, tags: 500 };
 
@@ -31,23 +32,33 @@ function validateJobFile(file, { raw, pronounce } = {}) {
   }
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { errors: ["not a JSON object"], warnings };
 
-  const id = typeof raw.lesson_id === "string" ? raw.lesson_id : "";
-  if (!UUID.test(id)) errors.push("lesson_id must be a UUID");
-  else if (m && m[2].toLowerCase() !== id.toLowerCase()) errors.push("lesson_id does not match the file name");
+  // A lab job (LV-02): kind "lab", lab_id and lab_title instead of lesson_id and lesson_title, a lab- file name,
+  // no youtube block, and never a course title (owner, 22 Dec: no video names a course).
+  const isLab = raw.kind === "lab";
+  if (raw.kind !== undefined && !isLab) errors.push('kind must be "lab" (or left out for a lesson)');
+  if (m && isLab !== base.startsWith("lab-")) errors.push(isLab ? "a lab job's file name is lab-<nn>-<lab_id>.json" : "a lesson job's file name must not start with lab-");
+  const idKey = isLab ? "lab_id" : "lesson_id";
+  const id = typeof raw[idKey] === "string" ? raw[idKey] : "";
+  if (!UUID.test(id)) errors.push(`${idKey} must be a UUID`);
+  else if (m && m[2].toLowerCase() !== id.toLowerCase()) errors.push(`${idKey} does not match the file name`);
+  if (isLab && raw.lesson_id !== undefined) errors.push("a lab job has lab_id, not lesson_id");
+  if (isLab && typeof raw.course_title === "string" && raw.course_title.trim()) errors.push("a lab job must not have a course_title");
 
   const slug = typeof raw.course_slug === "string" ? raw.course_slug : "";
   if (!SLUG.test(slug)) errors.push("course_slug must be lowercase letters, digits and hyphens");
   else if (!folder.startsWith("_") && slug !== folder) errors.push("course_slug does not match the folder name");
 
   if (typeof raw.course_url !== "string" || !/^https:\/\/[^\s<>"]+$/.test(raw.course_url)) errors.push("course_url must be an https URL");
-  if (typeof raw.lesson_title !== "string" || !raw.lesson_title.trim()) errors.push("lesson_title is missing");
+  const titleKey = isLab ? "lab_title" : "lesson_title";
+  if (typeof raw[titleKey] !== "string" || !raw[titleKey].trim()) errors.push(`${titleKey} is missing`);
   if (raw.upload !== undefined) errors.push("upload must not be set in a job file");
   if (raw.hold !== undefined && typeof raw.hold !== "boolean") errors.push("hold must be true or false");
   if (raw.voice !== undefined && raw.voice !== VOICE) errors.push(`voice must be "${VOICE}" (or left out)`);
   if (!raw.scene_plan || !Array.isArray(raw.scene_plan.scenes)) errors.push("scene_plan.scenes is missing");
 
   const yt = raw.youtube;
-  if (!yt || typeof yt !== "object" || Array.isArray(yt)) errors.push("youtube is missing");
+  if (isLab) { if (yt !== undefined) errors.push("a lab job has no youtube block"); }
+  else if (!yt || typeof yt !== "object" || Array.isArray(yt)) errors.push("youtube is missing");
   else {
     for (const k of ["title", "description"]) {
       const v = yt[k];
@@ -76,7 +87,7 @@ function validateJobFile(file, { raw, pronounce } = {}) {
   } catch (e) {
     errors.push(`render job: ${e.message}`);
   }
-  return { errors, warnings, job, lessonId: UUID.test(id) ? id.toLowerCase() : null, raw };
+  return { errors, warnings, job, lessonId: UUID.test(id) ? id.toLowerCase() : null, kind: isLab ? "lab" : "lesson", raw };
 }
 
 // A language file (<nnn>-<id>.<lang>.json): its English job must be valid, and the script must fit it.
@@ -86,7 +97,7 @@ function validateLangFile(file, { pronounce } = {}) {
   const m = base.match(LANG_FILE);
   if (!m) return { errors: ["file name must be <nnn>-<lesson_id>.<lang>.json"], warnings: [] };
   const code = m[3].toLowerCase();
-  const enFile = path.join(path.dirname(file), `${m[1]}-${m[2]}.json`);
+  const enFile = path.join(path.dirname(file), `${base.startsWith("lab-") ? "lab-" : ""}${m[1]}-${m[2]}.json`);
   if (!fs.existsSync(enFile)) return { errors: ["no English job file next to it"], warnings: [], lang: code };
   const en = validateJobFile(enFile, { pronounce });
   if (en.errors.length) return { errors: [`English job: ${en.errors[0]}`], warnings: [], lang: code };
@@ -103,7 +114,7 @@ function validateLangFile(file, { pronounce } = {}) {
   } catch (e) {
     errors.push(`render job: ${e.message}`);
   }
-  return { errors, warnings, job, lessonId: en.lessonId, raw, lang: code, enFile };
+  return { errors, warnings, job, lessonId: en.lessonId, kind: en.kind, raw, lang: code, enFile };
 }
 
 const isLangFile = (name) => LANG_FILE.test(name);
@@ -221,7 +232,7 @@ function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasL
     if (!e) return { picked, invalid: [{ file: String(only).slice(0, 200), errors: ["no such job file"] }] };
     const v = e.lang ? validateLangFile(e.file, { pronounce }) : validateJobFile(e.file, { pronounce });
     if (v.errors.length) invalid.push({ file: rel(e.file), errors: v.errors });
-    else picked.push({ file: rel(e.file), lesson_id: v.lessonId, mode: e.lang ? "lang" : "full", ...(e.lang ? { lang: e.lang } : {}) });
+    else picked.push({ file: rel(e.file), lesson_id: v.lessonId, kind: v.kind, mode: e.lang ? "lang" : "full", ...(e.lang ? { lang: e.lang } : {}) });
     return { picked, invalid };
   }
   for (const e of all.filter((x) => !x.lang)) {
@@ -233,7 +244,7 @@ function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasL
     if (v.errors.length || seen.has(v.lessonId)) { invalid.push({ file: rel(e.file), errors: v.errors.length ? v.errors : ["duplicate lesson_id"] }); continue; }
     if (v.raw && v.raw.hold === true) continue; // "hold": true, waiting for the owner's OK (sample runs use `only`)
     seen.add(v.lessonId);
-    picked.push({ file: rel(e.file), lesson_id: v.lessonId, mode: needs(state[v.lessonId], { hasYouTube, hasLms, before }) });
+    picked.push({ file: rel(e.file), lesson_id: v.lessonId, kind: v.kind, mode: needs(state[v.lessonId], { hasYouTube, hasLms, before }) });
   }
   if (hasLms) {
     // English job file per lesson: a lesson whose English job is held gets no second-language video either
@@ -251,7 +262,7 @@ function plan({ dir = JOBS_DIR, state = {}, limit = 30, hasYouTube = false, hasL
       if (picked.length >= limit) break;
       const v = validateLangFile(e.file, { pronounce });
       if (v.errors.length) { invalid.push({ file: rel(e.file), errors: v.errors }); continue; }
-      picked.push({ file: rel(e.file), lesson_id: v.lessonId, mode: "lang", lang: e.lang });
+      picked.push({ file: rel(e.file), lesson_id: v.lessonId, kind: v.kind, mode: "lang", lang: e.lang });
     }
   }
   return { picked, invalid };

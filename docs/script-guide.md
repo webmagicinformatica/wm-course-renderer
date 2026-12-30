@@ -111,7 +111,7 @@ the digits.
 ```
 
 - `id`: up to 60 characters; every line's `scene` must match one. Scenes no line uses are skipped.
-- `template`: one of `title`, `bullets`, `diagram`, `code`, `compare`, `quiz`, `recap`, `outro`. Anything else
+- `template`: one of `title`, `bullets`, `diagram`, `code`, `terminal`, `clicks`, `compare`, `quiz`, `recap`, `outro`. Anything else
   turns into `bullets` with a warning.
 - `title`: up to 200 characters, but keep headings under about 50.
 - `items`: up to 12, each up to 300 characters. In titles and items, `**word**` is drawn in the accent
@@ -202,6 +202,31 @@ Blank lines split the code into blocks, and each `show` cue reveals the next blo
 Keep it to **about 4 to 15 lines and 2 to 4 blocks**, short enough to read in the time it's on screen.
 Use real, runnable code; don't show secrets, tokens or real hostnames you don't own (use `example.com`).
 
+#### `terminal`
+
+A terminal window for a lab step (LV-03). Put the session in `code`: every line starting with `$ ` is a
+command, and the lines after it (until the next command) are its output. Each `show` cue types the next command
+(at most 1.4 s), then its output fades in; the newest command leads, earlier ones dim, and the window scrolls
+to keep it in view. `language` sets the label in the title bar (default `terminal`); up to 3 `items` are short
+side notes.
+
+- **Output comes from the guide.** Show what the guide says the command prints, shortened with `...`; never
+  invent output, versions or IDs. Where the guide gives a pattern (`29.10.x`), keep the pattern.
+- **2 to 6 commands** a scene, up to about 14 output lines in all; one `show` cue per command.
+- No secrets, tokens, real account IDs or real hostnames: use the guide's placeholders.
+
+#### `clicks`
+
+A web console step, drawn as a panel of numbered rows (LV-03). Each item is one row, revealed by one `show` cue:
+
+- a click path, with ` > ` between the parts: `"IAM > Roles > **Create role**"` (drawn as chips; the last one is
+  the button to select);
+- a field and its value, `"Label: value"` (`"Repository name: **docker-lab**"`);
+- or any short instruction or check (`"Look for: **Welcome to nginx!**"`).
+
+**2 to 6 rows.** Names of menus, buttons and fields are exactly as the guide gives them. No screenshots and no
+vendor console styling: the panel is ours.
+
 #### `compare`
 
 Two panels with a "vs" badge. Either:
@@ -252,6 +277,37 @@ is added; always include one.
 - **`highlight`** moves the lead back to unit `item`, or to the unit whose text contains the keyword.
 - **`answer`** (quiz only) marks when the answer turns green; never before the countdown ends.
 - `title` and `outro` scenes take no cues (`"cues": []`).
+
+## Lab jobs (LV-02)
+
+A lab walkthrough is a job like a lesson, with these differences:
+
+| | Lesson | Lab |
+|---|---|---|
+| File | `jobs/<course>/<nnn>-<lesson_id>.json` | `jobs/<course>/lab-<nn>-<lab_id>.json` (`<nn>`: the lab's place among the course's labs) |
+| Fields | `lesson_id`, `lesson_title`, `youtube` | `"kind": "lab"`, `lab_id`, `lab_title`; **no** `youtube`, **no** `course_title` |
+| Upload | `/api/video-pipeline/lessons/<id>/…` (needs a claim) | `/api/video-pipeline/labs/<id>/…` (no claim; the lab must have no video) |
+| Title card | the lesson title | the lab title, with the kicker **Hands-on lab** |
+
+Everything else is shared: `state/published.json` (keyed by the lab id), `hold`, `only`, the re-render cutoff and
+the matrix. Within a course, lab jobs come after its lessons. A Hindi script sits next to it as
+`lab-<nn>-<lab_id>.hi.json`. No lab video names a course (owner, 22 Dec): say "this lab" and "the next lab".
+
+**Shape:** about 4 to 7 minutes (500 to 900 words), written from the lab's guide after its guide has passed the
+guide test:
+
+| Part | Template | What it does |
+|---|---|---|
+| Hook | `title` | What you'll build and what you need (account, cost, time) |
+| Plan | `bullets` | The 3 to 5 stages of the lab |
+| Steps | `terminal`, `clicks`, `code` | Each stage of the guide in order: commands with their expected output, click paths, files to create |
+| Check | `bullets` | The guide's "done when" |
+| Clean-up | `terminal` or `clicks` | The guide's clean-up, always |
+| Recap | `recap` | 3 to 5 points |
+| Outro | `outro` | "Lab complete", then "Next: <the next lab's topic>" |
+
+Narration says what to do and why, in the guide's order, and never adds a step the guide doesn't have. Example:
+`jobs/_example/lab-01-5d1c2b7a-3e4f-4a6b-9c8d-0e1f2a3b4c5d.json`.
 
 ## Lesson shape
 

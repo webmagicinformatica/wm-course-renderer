@@ -47,7 +47,7 @@ function cmdPlan() {
   const limit = jobs.clampLimit(env.LIMIT);
   const state = jobs.readState(env.STATE_FILE || jobs.STATE_FILE);
   const only = (env.ONLY || "").trim();
-  if (only && !/^jobs\/[a-z0-9_][a-z0-9-]*\/\d{1,4}-[0-9a-f-]{36}(\.[a-z]{2})?\.json$/i.test(only)) throw new Error("ONLY must be a job file path under jobs/");
+  if (only && !/^jobs\/[a-z0-9_][a-z0-9-]*\/(lab-)?\d{1,4}-[0-9a-f-]{36}(\.[a-z]{2})?\.json$/i.test(only)) throw new Error("ONLY must be a job file path under jobs/");
   const before = jobs.readRerender(env.RERENDER_FILE || jobs.RERENDER_FILE);
   if (before) log(`re-render: videos published before ${before} are made again`);
   const { picked, invalid } = jobs.plan({ dir: env.JOBS_DIR || jobs.JOBS_DIR, state, limit, ...cfg, only, before });
@@ -64,9 +64,10 @@ function cmdPlan() {
 
 // ---------- video ----------
 
-// action: "upload" | "attach" for the lesson's video, or "tracks/<lang>/upload" | "tracks/<lang>/attach"
-async function lms(cfg, lessonId, action, body, secrets) {
-  const res = await request(`${cfg.lmsUrl}/api/video-pipeline/lessons/${lessonId}/${action}`, {
+// action: "upload" | "attach" for the lesson's video, or "tracks/<lang>/upload" | "tracks/<lang>/attach".
+// kind "lab" (LV-02) uses the lab routes (P9-30): /api/video-pipeline/labs/<lab_id>/…, same bodies and answers.
+async function lms(cfg, lessonId, action, body, secrets, kind = "lesson") {
+  const res = await request(`${cfg.lmsUrl}/api/video-pipeline/${kind === "lab" ? "labs" : "lessons"}/${lessonId}/${action}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json", "X-Pipeline-Token": cfg.lmsToken },
     body: JSON.stringify(body),
@@ -101,9 +102,12 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
 
   if (jobs.isLangFile(path.basename(file))) return processLangJob({ file, env, render, outDir, keepDir, state, cfg, secrets });
   const v = jobs.validateJobFile(file);
-  const result = { lesson_id: v.lessonId, file: jobs.rel(file), status: "failed", youtube_id: null, blob: false, error: null };
+  const result = { lesson_id: v.lessonId, kind: v.kind || "lesson", file: jobs.rel(file), status: "failed", youtube_id: null, blob: false, error: null };
   if (v.errors.length) { result.error = clean(`invalid job file: ${v.errors[0]}`, secrets); return result; }
   const id = v.lessonId;
+  const kind = v.kind || "lesson";
+  // a lab has no YouTube path (lab jobs carry no youtube block)
+  if (kind === "lab") cfg.hasYouTube = false;
   const entry = (state || jobs.readState())[id];
   // RERENDER=1 (a run with `only`): render and publish again whatever the state says, so a changed job file
   // replaces the lesson's video (the LMS takes it once `rerender_video_lessons` has claimed the lesson).
@@ -115,7 +119,7 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
   // re-render stays "failed" (pending) instead of being recorded as done with the old video still live.
   const redo = mode === "full" && !!entry?.blob;
   result.blob = redo ? false : !!entry?.blob;
-  log(`lesson ${id}: mode ${mode}${redo ? " (re-render)" : ""}`);
+  log(`${kind} ${id}: mode ${mode}${redo ? " (re-render)" : ""}`);
 
   let stage = "start";
   let ytStop = false;
@@ -154,8 +158,8 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
     // 1. Azure Blob through the LMS
     if (mode === "full" && cfg.hasLms) {
       stage = "lms upload";
-      const up = await lms(cfg, id, "upload", {}, secrets);
-      if (up.conflict) { result.status = "skipped"; log("lms: lesson already has a video (409), skipped"); return result; }
+      const up = await lms(cfg, id, "upload", {}, secrets, kind);
+      if (up.conflict) { result.status = "skipped"; log(`lms: ${kind} already has a video (409), skipped`); return result; }
       const { upload_id: uploadId, video_put_url: vUrl, captions_put_url: cUrl } = up.data || {};
       if (typeof uploadId !== "string" || !uploadId) throw new Error("lms upload: no upload_id");
       for (const u of [vUrl, cUrl]) {
@@ -174,8 +178,8 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
         try { await putBlob(chUrl, rendered.chapters, "text/vtt", "chapters"); } catch (e) { log(`chapters upload failed (not fatal): ${clean(e.message, secrets)}`); }
       }
       stage = "attach blob";
-      const at = await lms(cfg, id, "attach", { source: "blob", upload_id: uploadId, duration_seconds: duration }, secrets);
-      if (at.conflict) { result.status = "skipped"; log("lms attach: lesson already has a video (409), skipped"); return result; }
+      const at = await lms(cfg, id, "attach", { source: "blob", upload_id: uploadId, duration_seconds: duration }, secrets, kind);
+      if (at.conflict) { result.status = "skipped"; log(`lms attach: ${kind} already has a video (409), skipped`); return result; }
       result.blob = true;
       log("blob: attached");
     }
@@ -242,7 +246,7 @@ async function processJob({ file, env = process.env, render, outDir, keepDir, st
 // The LMS keeps it next to the English video; the player offers both.
 async function processLangJob({ file, env, render, outDir, keepDir, state, cfg, secrets }) {
   const v = jobs.validateLangFile(file);
-  const result = { lesson_id: v.lessonId || null, lang: v.lang || null, file: jobs.rel(file), status: "failed", youtube_id: null, blob: false, error: null };
+  const result = { lesson_id: v.lessonId || null, kind: v.kind || "lesson", lang: v.lang || null, file: jobs.rel(file), status: "failed", youtube_id: null, blob: false, error: null };
   if (v.errors.length) { result.error = clean(`invalid job file: ${v.errors[0]}`, secrets); return result; }
   const id = v.lessonId;
   const code = v.lang;
@@ -253,7 +257,8 @@ async function processLangJob({ file, env, render, outDir, keepDir, state, cfg, 
     return result;
   }
   const redo = !!(entry && entry[code] && entry[code].blob);
-  log(`lesson ${id}: ${code} video${redo ? " (re-render)" : ""}`);
+  const kind = v.kind || "lesson";
+  log(`${kind} ${id}: ${code} video${redo ? " (re-render)" : ""}`);
   let stage = "render";
   try {
     const out = outDir || path.join(env.RUNNER_TEMP || os.tmpdir(), `daily-${id}-${code}`);
@@ -273,7 +278,7 @@ async function processLangJob({ file, env, render, outDir, keepDir, state, cfg, 
       return result;
     }
     stage = "lms upload";
-    const up = await lms(cfg, id, `tracks/${code}/upload`, {}, secrets);
+    const up = await lms(cfg, id, `tracks/${code}/upload`, {}, secrets, kind);
     if (up.conflict) { result.status = "skipped"; log(`lms: ${code} track refused (409), skipped`); return result; }
     const { upload_id: uploadId, video_put_url: vUrl, captions_put_url: cUrl, chapters_put_url: chUrl } = up.data || {};
     if (typeof uploadId !== "string" || !uploadId) throw new Error("lms upload: no upload_id");
@@ -291,7 +296,7 @@ async function processLangJob({ file, env, render, outDir, keepDir, state, cfg, 
       try { await putBlob(chUrl, rendered.chapters, "text/vtt", "chapters"); } catch (e) { log(`chapters upload failed (not fatal): ${clean(e.message, secrets)}`); }
     }
     stage = "attach";
-    const at = await lms(cfg, id, `tracks/${code}/attach`, { upload_id: uploadId, duration_seconds: duration }, secrets);
+    const at = await lms(cfg, id, `tracks/${code}/attach`, { upload_id: uploadId, duration_seconds: duration }, secrets, kind);
     if (at.conflict) { result.status = "skipped"; log(`lms attach: ${code} track refused (409), skipped`); return result; }
     result.blob = true;
     result.status = "published";
@@ -353,8 +358,8 @@ function cmdMerge(dir, stateFile, run) {
   const safeId = (x) => (typeof x === "string" && jobs.UUID.test(x) ? x : "unknown");
   const safeStatus = (x) => (/^[a-z_]{1,20}$/.test(x || "") ? x : "unknown");
   summary(`### Daily results\n\n${Object.entries(counts).map(([k, n]) => `${safeStatus(k)}: ${n}`).join(", ") || "no results"}\n\n` +
-    `| Lesson | Status | Blob | YouTube |\n|---|---|---|---|\n` +
-    results.map((r) => `| \`${safeId(r.lesson_id)}\`${/^[a-z]{2}$/.test(r.lang || "") ? ` (${r.lang})` : ""} | ${safeStatus(r.status)} | ${r.blob ? "yes" : "no"} | ${r.youtube_id ? "yes" : "no"} |`).join("\n"));
+    `| Lesson or lab | Status | Blob | YouTube |\n|---|---|---|---|\n` +
+    results.map((r) => `| ${r.kind === "lab" ? "lab " : ""}\`${safeId(r.lesson_id)}\`${/^[a-z]{2}$/.test(r.lang || "") ? ` (${r.lang})` : ""} | ${safeStatus(r.status)} | ${r.blob ? "yes" : "no"} | ${r.youtube_id ? "yes" : "no"} |`).join("\n"));
 }
 
 // ---------- cli ----------

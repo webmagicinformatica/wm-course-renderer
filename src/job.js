@@ -5,7 +5,9 @@ const fs = require("fs");
 const path = require("path");
 const logos = require("./logos");
 
-const TEMPLATES = ["title", "bullets", "diagram", "code", "compare", "quiz", "recap", "outro"];
+// terminal and clicks (LV-03, 30 Dec): lab walkthrough scenes, a terminal that types each command and shows the
+// guide's expected output, and a console click path. Lessons may use them too.
+const TEMPLATES = ["title", "bullets", "diagram", "code", "terminal", "clicks", "compare", "quiz", "recap", "outro"];
 const MAX_LINES = 400;
 const MAX_TEXT = 2000;
 
@@ -51,7 +53,10 @@ function normalizeJob(raw, { pronounce } = {}) {
   const rules = pronounce ?? loadPronounce();
 
   const brandName = str(typeof raw.brand === "object" && raw.brand ? raw.brand.name : raw.brand, 60) || "WebMagic Informatica";
-  const lessonTitle = logos.stripMarks(str(raw.lesson_title, 160) || str(script.title, 160)) || "Lesson";
+  // a lab job (kind "lab", LV-02) names the lab in lab_title; the title card's small kicker says "Hands-on lab"
+  const isLab = raw.kind === "lab";
+  const lessonTitle = logos.stripMarks(str(isLab ? raw.lab_title : raw.lesson_title, 160) || str(script.title, 160)) || (isLab ? "Lab" : "Lesson");
+  const kicker = isLab ? "Hands-on lab" : "";
   // No video names a course (owner, 22 Dec 2026): one lesson's video plays in every course that lists it, and the
   // lesson page already shows the course. `course_title` stays accepted in job files but is never drawn, so the
   // title card has no course line and the closing line reads "See you in the next lesson".
@@ -133,7 +138,7 @@ function normalizeJob(raw, { pronounce } = {}) {
   const icon = iconKey(raw.icon, warnings, "job");
   const cloud = [...logos.cloudContext(raw)];
   const courseSlug = str(raw.course_slug, 100);
-  return { lessonTitle, courseTitle, subtitle, brand: { name: brandName }, voice, lines, scenes, icon, cloud, courseSlug, warnings: [...new Set(warnings)] };
+  return { lessonTitle, courseTitle, kicker, isLab, subtitle, brand: { name: brandName }, voice, lines, scenes, icon, cloud, courseSlug, warnings: [...new Set(warnings)] };
 }
 
 // an explicit logo key ("icon"): a key from assets/logos/index.json, "none", or "" (automatic). Unknown keys are
