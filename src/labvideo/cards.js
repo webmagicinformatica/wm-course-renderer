@@ -12,7 +12,7 @@ if (!WORK || !MOD) { console.error("usage: cards.js <work dir> <lab cards module
 const OUT = path.join(WORK, "cards");
 fs.mkdirSync(OUT, { recursive: true });
 const script = JSON.parse(fs.readFileSync(path.join(WORK, "script.json"), "utf8"));
-const LABEL = script.label || "AZURE FOUNDATION · LAB";
+const LABEL = script.label || "HANDS-ON LAB"; // no course name on any card (owner, 22 Dec)
 
 const FONTS = [["outfit", "Outfit", [300, 400, 500, 600, 700, 800]], ["inter", "Inter", [400, 500, 600, 700]],
   ["jetbrains-mono", "JetBrains Mono", [400, 600, 700]]];

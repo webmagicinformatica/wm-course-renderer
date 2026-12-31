@@ -1,13 +1,14 @@
-// Cards for the Azure Foundation lab "Capstone, part 2: the web tier on Container Apps" (id capstone-shopkart-2).
+// Cards for the ShopKart capstone lab, part 2 (LV-12, 31 Dec: no course name on any card) (id capstone-shopkart-2).
 module.exports = ({ page, show, script }) => {
   const box = (x, y, w, h, inner, cls = "") => `<div class="abs glass box ${cls}" style="left:${x}px;top:${y}px;width:${w}px;min-height:${h}px">${inner}</div>`;
   const arrow = (x, y, t = "→", cls = "") => `<div class="abs ${cls}" style="left:${x}px;top:${y}px;font:700 60px Outfit;color:var(--y)">${t}</div>`;
   const CARDS = {
+    arch: (n) => require("../capstone-shopkart-1/arch.js")({ page, show }, 2, n),
     hook: () => page(`<div class="center" style="top:300px">
       <div class="k">Capstone: ShopKart</div>
-      <div class="big" style="margin-top:34px">The password<br><span class="y">stays in the vault.</span></div></div>`),
+      <div class="big" style="margin-top:34px">Open the URL.<br><span class="y">Place a real order.</span></div></div>`),
     title: () => page(`<div class="abs" style="left:200px;top:330px;border-left:6px solid var(--y);padding-left:44px">
-      <div class="k">Azure Foundation · Hands-on lab</div>
+      <div class="k">Hands-on lab</div>
       <div class="mono" style="font:600 36px 'JetBrains Mono';color:var(--y);margin-top:22px">Azure portal · Cloud Shell</div>
       <div class="big" style="font-size:80px;margin-top:10px">${script.title}</div>
       <div class="txt" style="margin-top:18px;max-width:1350px">${script.subtitle}</div></div>
@@ -15,17 +16,18 @@ module.exports = ({ page, show, script }) => {
     prereq: () => page(`<div class="abs glass box" style="left:400px;top:250px;width:1120px">
       <div class="k">What you need</div>
       <div class="list" style="margin-top:36px">
-        <div class="row"><span class="n d">✓</span>Part 1 done (group, vault, identity)</div>
-        <div class="row"><span class="n d">✓</span>About 15 minutes</div>
-        <div class="row"><span class="n d">!</span>Cost: a few rupees (scales to zero)</div>
-        <div class="row"><span class="n d">!</span>Keep the group for part 3</div></div></div>`),
-    concept: (n) => page(`${box(100, 230, 1720, 250, `<span class="chip y">Container Apps</span><div class="mid" style="margin-top:22px">Containers, with no servers to manage.</div>`)}
-      ${box(100, 540, 820, 280, `<span class="chip ok">Key Vault reference</span><div class="txt" style="margin-top:20px;line-height:1.6">Fetched by the platform,<br>with the app's identity.</div>`, show(2, n))}
-      ${box(1000, 540, 820, 280, `<span class="chip ok">Scale to zero</span><div class="txt" style="margin-top:20px;line-height:1.6">No traffic, no replicas,<br>no compute cost.</div>`, show(3, n))}`),
+        <div class="row"><span class="n d">✓</span>Part 1 done (storage, vault, identity)</div>
+        <div class="row"><span class="n d">✓</span>About 25 minutes</div>
+        <div class="row"><span class="n d">!</span>Cost: under ₹40 if you finish today</div>
+        <div class="row"><span class="n d">!</span>Keep the group for part 3</div>
+      </div></div>`),
+    concept: (n) => page(`${box(100, 230, 1720, 250, `<span class="chip y">Container Apps</span><div class="mid" style="margin-top:22px">HTTPS, scale to zero, revisions: no servers to run.</div>`)}
+      ${box(100, 540, 820, 280, `<span class="chip ok">Registry</span><div class="txt" style="margin-top:22px">Builds the image in Azure;<br>the app pulls it as its identity.</div>`, show(2, n))}
+      ${box(1000, 540, 820, 280, `<span class="chip ok">Key Vault reference</span><div class="txt" style="margin-top:22px">The platform fetches the key<br>as the identity. Never in config.</div>`, show(3, n))}`),
     steps: () => page(`<div class="abs" style="left:300px;top:240px;width:1320px">
       <div class="k">Five parts</div>
       <div class="list" style="margin-top:40px">
-        ${["Find the secret, create the app", "Container, ingress, tags", "Identity and the secret", "Variables and scale", "Check it"]
+        ${["Build the image", "Workspace and environment", "Run ShopKart as the identity", "Shop on it, curl it", "Follow the order: blob, logs, secret"]
           .map((s, i) => `<div class="row"><span class="n">${i + 1}</span><span>${s}</span></div>`).join("")}</div></div>`),
     mistake: (n) => page(`<div class="abs glass box" style="left:150px;top:200px;width:760px;height:600px">
       <span class="chip bad">COMMON MISTAKE</span>
@@ -38,10 +40,10 @@ module.exports = ({ page, show, script }) => {
     recap: (n) => page(`<div class="abs h" style="left:200px;top:440px;font:700 110px Outfit;color:var(--y)">Recap</div>
       <div class="abs" style="left:640px;top:250px;width:2px;height:580px;background:var(--edge)"></div>
       <div class="abs list" style="left:720px;top:250px;width:1050px;gap:50px">
-        ${["The app runs as the managed identity.", "The password comes from Key Vault.", "Settings changes create new revisions.", "Scale to zero; images stay private."]
+        ${["The app runs as the managed identity.", "The image comes from your private registry.", "Browse, cart, order: the shop works.", "The order is a blob, a log line, a signed receipt."]
           .map((s, i) => `<div class="row ${show(i + 1, n)} ${i + 1 < n ? "dim" : ""}" style="font-size:34px;align-items:flex-start"><span class="n">${i + 1}</span><span>${s}</span></div>`).join("")}</div>`),
     next: () => page(`<div class="center" style="top:290px"><div class="k">Next lab</div>
-      <div class="big" style="margin-top:26px">Capstone, part 3:<br>review and clean up</div>
+      <div class="big" style="margin-top:26px">Capstone, part 3:<br>prove it, review, clean up</div>
       <div style="margin-top:70px" data-logo="170"></div>
       <div style="margin-top:30px;font:500 30px Inter;color:var(--tx2)">webmagicinformatica.com</div></div>`, { noLogo: true }),
   };
