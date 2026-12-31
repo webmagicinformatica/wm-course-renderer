@@ -596,6 +596,31 @@ test("plan: no Hindi video for a lesson whose English job is held (even after an
   assert.deepEqual(pick({ [ID]: { blob: true, youtube_id: null } }), [["lang", "hi"]]);
 });
 
+test("plan: a held Hindi file waits, also under a re-render cutoff, and is never reported invalid (Hindi paused, owner 31 Dec)", () => {
+  const { hiFile, enFile } = hindiFixture();
+  const dir = path.dirname(path.dirname(hiFile));
+  const course = path.join(dir, "example");
+  fs.renameSync(path.dirname(hiFile), course);
+  const en = path.join(course, path.basename(enFile));
+  fs.writeFileSync(en, JSON.stringify({ ...JSON.parse(fs.readFileSync(en, "utf8")), course_slug: "example" }));
+  const hi = path.join(course, path.basename(hiFile));
+  fs.writeFileSync(hi, JSON.stringify({ ...JSON.parse(fs.readFileSync(hi, "utf8")), hold: true }));
+  const before = "2026-12-22T17:28:02.000Z", old = "2026-12-01T00:00:00.000Z";
+  const run = (state) => jobs.plan({ dir, state, limit: 30, hasLms: true, before });
+  // no Hindi video yet
+  let r = run({ [ID]: { blob: true, youtube_id: null, at: "2026-12-30T00:00:00.000Z" } });
+  assert.deepEqual([r.picked, r.invalid], [[], []]);
+  // a published Hindi video older than the cutoff: the English one is re-rendered, the Hindi one waits
+  r = run({ [ID]: { blob: true, youtube_id: null, at: old, hi: { blob: true, at: old } } });
+  assert.deepEqual(r.picked.map((p) => [p.mode, p.lang || null]), [["full", null]]);
+  assert.deepEqual(r.invalid, []);
+  // `only` still renders it (a sample), and taking hold off brings it back
+  assert.deepEqual(jobs.plan({ dir, state: {}, hasLms: true, only: jobs.rel(hi) }).picked.map((p) => p.lang), ["hi"]);
+  fs.writeFileSync(hi, JSON.stringify({ ...JSON.parse(fs.readFileSync(hi, "utf8")), hold: false }));
+  r = run({ [ID]: { blob: true, youtube_id: null, at: "2026-12-30T00:00:00.000Z", hi: { blob: true, at: old } } });
+  assert.deepEqual(r.picked.map((p) => [p.mode, p.lang || null]), [["lang", "hi"]]);
+});
+
 test("plan: Hindi only after the English video is in Blob, and only once", () => {
   const { hiFile } = hindiFixture();
   const dir = path.dirname(path.dirname(hiFile));
