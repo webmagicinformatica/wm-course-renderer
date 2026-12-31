@@ -2,6 +2,7 @@
   "lesson_id": "b80b048e-64e9-44ea-8aa0-b6eab1bf3500",
   "lang": "hi",
   "voice": "kokoro:hm_psi",
+  "hold": true,
   "lines": [
     {
       "id": "t1",
