@@ -18,16 +18,16 @@ module.exports = ({ page, show, script }) => {
       <div class="list" style="margin-top:36px">
         <div class="row"><span class="n d">✓</span>Part 1 done (storage, vault, identity)</div>
         <div class="row"><span class="n d">✓</span>About 25 minutes</div>
-        <div class="row"><span class="n d">!</span>Cost: under ₹40 if you finish today</div>
+        <div class="row"><span class="n d">!</span>Cost: under ₹15 if you finish today</div>
         <div class="row"><span class="n d">!</span>Keep the group for part 3</div>
       </div></div>`),
-    concept: (n) => page(`${box(100, 230, 1720, 250, `<span class="chip y">Container Apps</span><div class="mid" style="margin-top:22px">HTTPS, scale to zero, revisions: no servers to run.</div>`)}
-      ${box(100, 540, 820, 280, `<span class="chip ok">Registry</span><div class="txt" style="margin-top:22px">Builds the image in Azure;<br>the app pulls it as its identity.</div>`, show(2, n))}
+    concept: (n) => page(`${box(100, 230, 1720, 250, `<span class="chip y">App Service</span><div class="mid" style="margin-top:22px">Deploy a zip of code. Get an HTTPS app. No servers to run.</div>`)}
+      ${box(100, 540, 820, 280, `<span class="chip ok">No image, no registry</span><div class="txt" style="margin-top:22px">App Service installs the packages;<br>works on free-credit subscriptions.</div>`, show(2, n))}
       ${box(1000, 540, 820, 280, `<span class="chip ok">Key Vault reference</span><div class="txt" style="margin-top:22px">The platform fetches the key<br>as the identity. Never in config.</div>`, show(3, n))}`),
     steps: () => page(`<div class="abs" style="left:300px;top:240px;width:1320px">
       <div class="k">Five parts</div>
       <div class="list" style="margin-top:40px">
-        ${["Build the image", "Workspace and environment", "Run ShopKart as the identity", "Shop on it, curl it", "Follow the order: blob, logs, secret"]
+        ${["Zip the code", "Plan and web app, as the identity", "Settings and deploy", "Shop on it, curl it", "Follow the order: blob, logs, secret"]
           .map((s, i) => `<div class="row"><span class="n">${i + 1}</span><span>${s}</span></div>`).join("")}</div></div>`),
     mistake: (n) => page(`<div class="abs glass box" style="left:150px;top:200px;width:760px;height:600px">
       <span class="chip bad">COMMON MISTAKE</span>
@@ -40,7 +40,7 @@ module.exports = ({ page, show, script }) => {
     recap: (n) => page(`<div class="abs h" style="left:200px;top:440px;font:700 110px Outfit;color:var(--y)">Recap</div>
       <div class="abs" style="left:640px;top:250px;width:2px;height:580px;background:var(--edge)"></div>
       <div class="abs list" style="left:720px;top:250px;width:1050px;gap:50px">
-        ${["The app runs as the managed identity.", "The image comes from your private registry.", "Browse, cart, order: the shop works.", "The order is a blob, a log line, a signed receipt."]
+        ${["The app runs as the managed identity.", "The code deploys as a zip: no image.", "Browse, cart, order: the shop works.", "The order is a blob, a log line, a signed receipt."]
           .map((s, i) => `<div class="row ${show(i + 1, n)} ${i + 1 < n ? "dim" : ""}" style="font-size:34px;align-items:flex-start"><span class="n">${i + 1}</span><span>${s}</span></div>`).join("")}</div>`),
     next: () => page(`<div class="center" style="top:290px"><div class="k">Next lab</div>
       <div class="big" style="margin-top:26px">Capstone, part 3:<br>prove it, review, clean up</div>

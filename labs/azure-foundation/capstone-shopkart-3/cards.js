@@ -21,13 +21,13 @@ module.exports = ({ page, show, script }) => {
         <div class="row"><span class="n d">✓</span>Nothing new is created</div>
         <div class="row"><span class="n d">!</span>Everything is deleted at the end</div>
       </div></div>`),
-    concept: (n) => page(`${box(100, 230, 1720, 250, `<span class="chip y">A last live check</span><div class="mid" style="margin-top:22px">From zero replicas to a working shop in seconds.</div>`)}
+    concept: (n) => page(`${box(100, 230, 1720, 250, `<span class="chip y">A live check</span><div class="mid" style="margin-top:22px">Two instances, one shop: the state lives in Blob.</div>`)}
       ${box(100, 540, 820, 280, `<span class="chip ok">Design review</span><div class="txt" style="margin-top:22px">The build against<br>the five pillars.</div>`, show(2, n))}
       ${box(1000, 540, 820, 280, `<span class="chip ok">Clean up</span><div class="txt" style="margin-top:22px">The group, the purged vault,<br>and proof nothing is left.</div>`, show(3, n))}`),
     steps: () => page(`<div class="abs" style="left:300px;top:240px;width:1320px">
       <div class="k">Four parts</div>
       <div class="list" style="margin-top:40px">
-        ${["Fleet query and the four roles", "Scale from zero, one more order", "Design review", "Delete, purge, prove it"]
+        ${["Fleet query and the three roles", "Two instances, one more order", "Design review", "Delete, purge, prove it"]
           .map((s, i) => `<div class="row"><span class="n">${i + 1}</span><span>${s}</span></div>`).join("")}</div></div>`),
     mistake: (n) => page(`<div class="abs glass box" style="left:150px;top:200px;width:760px;height:600px">
       <span class="chip bad">COMMON MISTAKE</span>
@@ -40,7 +40,7 @@ module.exports = ({ page, show, script }) => {
     recap: (n) => page(`<div class="abs h" style="left:200px;top:440px;font:700 110px Outfit;color:var(--y)">Recap</div>
       <div class="abs" style="left:640px;top:250px;width:2px;height:580px;background:var(--edge)"></div>
       <div class="abs list" style="left:720px;top:250px;width:1050px;gap:50px">
-        ${["Resource Graph lists every ShopKart part.", "The identity holds exactly four roles.", "The app wakes from zero and still sells.", "Delete, purge, then prove it."]
+        ${["Resource Graph lists every ShopKart part.", "The identity holds exactly three roles.", "Two instances answer; the shop still sells.", "Delete, purge, then prove it."]
           .map((s, i) => `<div class="row ${show(i + 1, n)} ${i + 1 < n ? "dim" : ""}" style="font-size:34px;align-items:flex-start"><span class="n">${i + 1}</span><span>${s}</span></div>`).join("")}</div>`),
     next: () => page(`<div class="center" style="top:290px"><div class="k">Capstone</div>
       <div class="big" style="margin-top:26px">Capstone complete.<br>Well done.</div>
