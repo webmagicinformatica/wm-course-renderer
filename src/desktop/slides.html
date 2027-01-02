@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lesson slides</title><script src="logo.js"></script><style>
+@font-face{font-family:Outfit;font-weight:600;src:url(node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:700;src:url(node_modules/@fontsource/outfit/files/outfit-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:JB;font-weight:600;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2)}
+:root{--y:#F8B304;--tx:#F3F5FA;--tx2:#B4BED1;--ok:#2EDB8F;--bad:#FF6A6E}
+*{box-sizing:border-box;margin:0}html{zoom:1}body{width:1920px;height:1080px;overflow:hidden;cursor:none;color:var(--tx);font:400 36px/1.45 Inter;background:radial-gradient(ellipse 70% 60% at 50% 42%,#152341,#070C18 78%)}
+section{position:absolute;inset:0;padding:130px 130px 90px;display:none}section.on{display:block;animation:f .45s}
+@keyframes f{from{opacity:0}to{opacity:1}}
+h1{font:700 84px/1.12 Outfit;letter-spacing:-.02em}h2{font:700 62px/1.15 Outfit;letter-spacing:-.01em;margin-bottom:54px}
+.y{color:var(--y)}.ok{color:var(--ok)}.bad{color:var(--bad)}.sub{color:var(--tx2)}
+[data-n]{opacity:0;transform:translateY(16px);transition:.45s}[data-n].in{opacity:1;transform:none}
+.grid{display:flex;gap:40px;align-items:stretch}.card{flex:1;background:rgba(22,33,58,.85);border:2px solid rgba(248,179,4,.35);border-radius:26px;padding:44px}
+.card h3{font:700 44px/1.2 Outfit;margin-bottom:18px}.card p{color:var(--tx2)}
+.row{display:flex;gap:30px;align-items:center;margin:0 0 34px;font-size:40px}.num{flex:none;width:68px;height:68px;border-radius:18px;background:var(--y);color:#111A2C;display:grid;place-items:center;font:700 36px Outfit}
+.cmd{font:600 50px/1.3 JB;background:#0B1222;border:2px solid #2A3A5C;border-radius:22px;padding:40px 46px;margin-bottom:54px;white-space:nowrap}
+.cmd span{transition:.3s;border-radius:10px;padding:4px 8px;margin:0 -8px}.cmd span.hot{background:var(--y);color:#111A2C}
+.ex{display:flex;gap:34px;margin-bottom:24px;font-size:36px;align-items:baseline}.ex code{flex:none;width:390px;font:600 36px JB;color:var(--y)}
+.flow{display:flex;align-items:center;justify-content:space-between;margin-top:90px}.node{width:400px;height:300px;border-radius:26px;background:rgba(22,33,58,.9);border:2px solid rgba(248,179,4,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:600 42px/1.25 Outfit;padding:20px}.node small{font:400 29px/1.4 Inter;color:var(--tx2);margin-top:12px}.arr{font:600 34px JB;color:var(--y);text-align:center}.arr b{display:block;font-size:72px;line-height:1}
+#lg{position:absolute;right:64px;top:44px}
+</style></head><body><div id="lg"></div>
+<section id="title"><div style="position:absolute;left:150px;top:350px;border-left:7px solid var(--y);padding-left:50px"><div class="y" style="font:600 32px Outfit;letter-spacing:.14em">HANDS-ON LAB</div><h1 style="margin:22px 0">Install Docker and run<br>your first containers</h1><div class="sub">No Docker experience needed. We start from an empty machine.</div></div></section>
+<section id="why"><h2>The problem Docker solves</h2><div class="grid">
+<div class="card" data-n="1"><h3>Your laptop</h3><p>The app works.<br>Python 3.13, the right settings, the right libraries.</p><h3 class="ok" style="margin-top:34px">✓ Works</h3></div>
+<div class="card" data-n="2"><h3>The server</h3><p>The same app.<br>A different Python version, one library missing.</p><h3 class="bad" style="margin-top:34px">✗ Crashes</h3></div></div>
+<div class="row" data-n="3" style="margin-top:56px;font-size:44px"><span>Docker packs the app <b class="y">with everything it needs</b>, so it runs the same everywhere.</span></div></section>
+<section id="words"><h2>Two words to know</h2><div class="grid">
+<div class="card" data-n="1"><h3 class="y">Image</h3><p>The packed box: the app, its libraries and its settings. It just sits there. Nothing is running.</p><p style="margin-top:28px;color:var(--tx)">Like a recipe.</p></div>
+<div class="card" data-n="2"><h3 class="y">Container</h3><p>A running copy of an image. You can start many from the same image.</p><p style="margin-top:28px;color:var(--tx)">Like the meal you cook from the recipe.</p></div></div></section>
+<section id="build"><h2>What you'll have running</h2><div class="flow">
+<div class="node" data-n="1">Your browser<small>localhost:8080</small></div><div class="arr" data-n="2">port 8080<b>→</b></div>
+<div class="node" data-n="2">Your machine<small>with Docker installed</small></div><div class="arr" data-n="3">port 80<b>→</b></div>
+<div class="node" data-n="3">Container<small>a web server<br>called nginx</small></div></div></section>
+<section id="where"><h2>Where can you do this lab?</h2>
+<div class="row" data-n="1"><span class="num">1</span><span><b class="y">A Linux machine on Azure</b>: this is what I'm using</span></div>
+<div class="row" data-n="2"><span class="num">2</span><span><b>Any other cloud</b>: AWS, Google Cloud and others. The steps are the same on Ubuntu Linux</span></div>
+<div class="row" data-n="3"><span class="num">3</span><span><b>Your own laptop with Docker Desktop</b>: Windows, Mac or Linux. Install it, start it, and skip the install step here</span></div>
+<div class="row" data-n="4"><span class="num">4</span><span><b>A GitHub Codespace</b>: a ready machine in your browser</span></div></section>
+<section id="runcmd"><h2>Read the command before you run it</h2><div class="cmd"><span data-h="1">docker run</span> <span data-h="2">-d</span> <span data-h="3">--name web</span> <span data-h="4">-p 8080:80</span> <span data-h="5">nginx:1.30</span></div>
+<div class="ex" data-n="1"><code>docker run</code><span>Make a container from an image, and start it</span></div>
+<div class="ex" data-n="2"><code>-d</code><span>Run in the background, so you get your terminal back</span></div>
+<div class="ex" data-n="3"><code>--name web</code><span>Call it "web", so it's easy to find</span></div>
+<div class="ex" data-n="4"><code>-p 8080:80</code><span>Your machine's port <b class="y">8080</b> leads to the container's port <b class="y">80</b></span></div>
+<div class="ex" data-n="5"><code>nginx:1.30</code><span>The image to use, and its version</span></div></section>
+<section id="port"><h2>What -p 8080:80 does</h2><div class="flow">
+<div class="node">Your machine<small>door number 8080</small></div><div class="arr" data-n="1">-p 8080:80<b>→</b></div><div class="node">Container<small>door number 80<br>nginx listens here</small></div></div>
+<div class="row" data-n="2" style="margin-top:80px;justify-content:center"><span><b class="y">Left</b> is your machine. <b class="y">Right</b> is the container.</span></div>
+<div class="row" data-n="3" style="justify-content:center"><span class="bad">Leave -p out, and the browser can't get in.</span></div></section>
+<section id="cloud"><h2>On a cloud server with no desktop?</h2>
+<div class="row" data-n="1"><span class="num">1</span><span>Allow port 8080 in the cloud firewall, <b class="y">only from your own IP address</b></span></div>
+<div class="row" data-n="2"><span class="num">2</span><span>On your laptop, open <b class="y" style="font-family:JB">http://&lt;the machine's public IP&gt;:8080</b></span></div>
+<div class="row" data-n="3"><span class="num">3</span><span>Close the port again when you finish</span></div></section>
+<section id="recap"><h2>What you learned</h2>
+<div class="row" data-n="1"><span class="num">1</span><span>An <b class="y">image</b> is the packed app. A <b class="y">container</b> is a running copy.</span></div>
+<div class="row" data-n="2"><span class="num">2</span><span><b class="y" style="font-family:JB">docker run</b> starts one. <b class="y" style="font-family:JB">-p 8080:80</b> lets your browser in.</span></div>
+<div class="row" data-n="3"><span class="num">3</span><span><b class="y" style="font-family:JB">docker ps</b> shows what's running. <b class="y" style="font-family:JB">docker logs</b> shows what it's doing.</span></div>
+<div class="row" data-n="4"><span class="num">4</span><span><b class="y" style="font-family:JB">docker stop</b>, then <b class="y" style="font-family:JB">docker rm</b>, clears it away.</span></div></section>
+<section id="try"><h2>Now you try</h2><div class="card"><p style="color:var(--tx);font-size:42px">Run a different web server, called Apache, on port 8082.</p><p style="margin-top:26px">Image: <b class="y" style="font-family:JB">httpd:2.4</b> &nbsp; It listens on port 80 inside the container.</p><p style="margin-top:26px">You've got it when your browser says <b class="ok">It works!</b></p></div>
+<div class="row sub" data-n="1" style="margin-top:56px">Next lab: starting, stopping and fixing containers that go wrong</div></section>
+<script>document.getElementById("lg").innerHTML=LOGO("#F3F5FA",54);let last="";
+setInterval(async()=>{try{const t=await(await fetch("state.txt",{cache:"no-store"})).text();if(t===last)return;last=t;const[s,n]=t.trim().split(" ");
+document.querySelectorAll("section").forEach(e=>e.classList.toggle("on",e.id===s));
+document.querySelectorAll("#"+s+" [data-n]").forEach(e=>e.classList.toggle("in",+e.dataset.n<=+n));
+document.querySelectorAll("#"+s+" [data-h]").forEach(e=>e.classList.toggle("hot",+e.dataset.h===+n));}catch(e){}},80)</script></body></html>
