@@ -157,7 +157,7 @@ BEATS = [
  ("t2", "You need a machine with Docker. Mine is a Linux machine on Azure. Any other cloud works, and so does your own laptop with Docker Desktop.", [S("where"), ("at", "Azure"), S("where", 1), ("at", "other"), S("where", 2), ("at", "laptop"), S("where", 3)]),
  ("a1", "Our shop gets bigger today. Four containers. Web shows a real page. A P I is our app. D B keeps the products. And cache, a small, fast store called Redis, counts the visitors.", [S("stack"), ("at", "Web"), S("stack", 1), ("at", "app"), S("stack", 2), ("at", "products"), S("stack", 3), ("at", "cache"), S("stack", 4)], "Our shop gets bigger today. Four containers. web shows a real page. api is our app. db keeps the products. And cache, a small, fast store called Redis, counts the visitors."),
  ("a2", "The tool for this is Docker Compose. It comes with Docker. You describe your containers in a file called compose dot yaml, and Compose does the rest. Each container in the file is called a service.", [S("compose", 1), ("at", "describe"), S("compose", 2), ("at", "rest"), S("compose", 3)], "The tool for this is Docker Compose. It comes with Docker. You describe your containers in a file called compose.yaml, and Compose does the rest. Each container in the file is called a service."),
- ("b1", "The app and the web page are in the guide, ready to copy. The Compose file, we write ourselves.", [("desktop",), ("open_term",), ("run", "cd ~/docker-lab/06-compose"), ("code", ". compose.yaml")]),
+ ("b1", "The app and the web page are in the guide, ready to copy. The Compose file, we write ourselves. So open the folder in the editor, with a new, empty file, called compose dot yaml.", [("desktop",), ("open_term",), ("run", "cd ~/docker-lab/06-compose"), ("code", ". compose.yaml")], "The app and the web page are in the guide, ready to copy. The Compose file, we write ourselves. So open the folder in the editor, with a new, empty file, called compose.yaml."),
  ("b2", "First, the web service. You know all of these from docker run. The image. The port, which was dash P. And two files of ours, placed inside the container. The page itself, and the settings for the web server.", [("etype", WEB)], "First, the web service. You know all of these from docker run. The image. The port, which was -p. And two files of ours, placed inside the container. The page itself, and the settings for the web server."),
  ("b3", "Second, our app. Build means: make the image from this folder. Then the addresses of the database, and of the cache. And depends on: wait until the database is healthy, before you start the app.", [("etype", API)], "Second, our app. build means: make the image from this folder. Then the addresses of the database, and of the cache. And depends_on: wait until the database is healthy, before you start the app."),
  ("b4", "Third, the database. The image, the password, and the volume for its data. All just like last time.", [("etype", DB)]),
@@ -169,7 +169,7 @@ BEATS = [
  ("c4", "Check again. It prints nothing, and that's good. No news is good news.", [("term",), ("run", "clear"), ("run", "docker compose config -q")]),
  ("d1", "And now, the one command. Docker compose up. Dash D, for in the background, as always. It downloads the images, builds our app, makes the network and the volume, and starts the containers.", [("run", "docker compose up -d")], "And now, the one command. docker compose up. -d, for in the background, as always. It downloads the images, builds our app, makes the network and the volume, and starts the containers."),
  ("d2", "Everything is up. And for the database, it says healthy. Our app waited for that, because we asked it to. Let's see the list of services.", [("at", "list"), ("run", "clear"), ("run", "docker compose ps --format 'table {{.Service}}\\t{{.Status}}'")]),
- ("d3", "Four services, from one file. Now open the browser, at port eighty eighty.", [("at", "open"), ("open_browser",), ("url", "localhost:8080")], "Four services, from one file. Now open the browser, at port 8080."),
+ ("d3", "Four services, from one file. Now open the browser, at port eighty eighty. That's the port of our web container, the only one we opened to the outside.", [("at", "open"), ("open_browser",), ("url", "localhost:8080")], "Four services, from one file. Now open the browser, at port 8080. That's the port of our web container, the only one we opened to the outside."),
  ("d4", "There's our shop, with a real page. No products yet. And it counted its first visit.", []),
  ("d5", "Add two products. This time we send them through the website. The web container passes everything that starts with slash A P I on to the app.", [("term",), ("run", "clear"), ("run", "curl --json '{\"name\": \"Coffee mug\", \"price\": 8.5}' localhost:8080/api/products; echo"), ("run", "curl --json '{\"name\": \"Notebook\", \"price\": 4.25}' localhost:8080/api/products; echo")], "Add two products. This time we send them through the website. The web container passes everything that starts with /api on to the app."),
  ("d6", "Refresh. The products are in the shop, and the visit counter went up. All four containers are working together.", [("refresh",)]),
@@ -188,8 +188,10 @@ ZOOM = {
  "b4": [("Third", 470, 300, 1180, "b6")],
  "c1": [("error", 0, 40, 1300)],
  "c2": [("spaces", 470, 300, 1180, "c3")],
+ "d2": [("list", 0, 40, 1300)],
  "d4": [("shop", 380, 40, 1160)],
  "d6": [("products", 380, 40, 1160)],
+ "e1": [("ask", 0, 40, 1440)],
  "e4": [("products", 380, 40, 1160)],
 }
 

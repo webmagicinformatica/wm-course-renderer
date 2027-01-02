@@ -193,11 +193,11 @@ BEATS = [
  ("a1", "Now imagine a big sale. One copy of the app can't serve everybody. So we start more copies, and the web container shares the visitors between them. That's called scaling.", [S("scale", 1), ("at", "more"), S("scale", 2), ("at", "scaling"), S("scale", 3)]),
  ("c1", "It's one small addition. Scale, A P I, equals three.", [("term",), ("run", "clear"), ("run", "docker compose up -d --scale api=3")], "It's one small addition. --scale api=3."),
  ("c2", "List them. A P I one, two, and three. Three containers from one image.", [("run", "clear"), ("run", "docker compose ps api --format 'table {{.Name}}\\t{{.Status}}'")], "List them. api 1, 2, and 3. Three containers from one image."),
- ("c3", "Back to the shop. Refresh, and watch the name at the bottom.", [("at", "Refresh"), ("refresh",)]),
- ("c4", "Refresh again. Another name, so another container answered. And once more. But the products are always the same, because all three copies use one database.", [("refresh",), ("at", "once"), ("refresh",)]),
+ ("c3", "Back to the shop. Refresh a few times, and watch the name at the bottom.", [("at", "Refresh"), ("refresh",), ("refresh",)]),
+ ("c4", "It changes, because another container answers. Sometimes you get the same one twice. But the products are always the same, because all three copies use one database.", [("refresh",), ("at", "Sometimes"), ("refresh",), ("refresh",)]),
  ("c5", "This works because the app's containers have no port of their own on our machine. Only web has one. Three containers can't share the same port.", []),
  ("c6", "To go back, run up without scale. The file says nothing about three, so Compose goes back to one.", [("term",), ("run", "clear"), ("at", "run"), ("run", "docker compose up -d")]),
- ("d1", "Part two: changing your code. First the web page. I'll give the shop a nicer name, and save.", [("code", ". web/index.html"), ("goto", H1), ("left", 5), ("erase", 4), ("etype", "My little shop"), ("save",)]),
+ ("d1", "Part two: changing your code. Open the folder in the editor, with the web page. In the big heading, I'll give the shop a nicer name, and save.", [("code", ". web/index.html"), ("goto", H1), ("left", 5), ("erase", 4), ("etype", "My little shop"), ("save",)]),
  ("d2", "Refresh. It's there at once. In the Compose file, we placed this page inside the container with a volume. So the container reads our real file.", [("refresh",)]),
  ("d3", "Now the app. It sorts the products by their number. I want them sorted by price. So I change I D to price, and save.", [("code", "api/app/main.py"), ("goto", ORDER), ("left", 13), ("at", "change"), ("erase", 2), ("etype", "price"), ("save",)], "Now the app. It sorts the products by their number. I want them sorted by price. So I change id to price, and save."),
  ("d4", "Refresh. Nothing happened. The coffee mug is still first, although the notebook is cheaper. Do you know why?", [("refresh",)]),
@@ -236,7 +236,7 @@ SLIDES = r"""
 <div class="row" data-n="3"><span class="num">3</span><span><b>Your own laptop with Docker Desktop</b></span></div></section>
 <section id="scale"><h2>Many visitors? More copies</h2><div class="flow">
 <div class="node" data-n="1" style="width:400px">web<small>takes every visitor</small></div><div class="arr" data-n="2"><b>→</b></div>
-<div data-n="2" style="display:flex;flex-direction:column;gap:22px"><div class="node" style="width:400px;padding:26px">api 1</div><div class="node" style="width:400px;padding:26px">api 2</div><div class="node" style="width:400px;padding:26px">api 3</div></div></div>
+<div data-n="2" style="display:flex;flex-direction:column;gap:22px"><div class="node" style="width:400px;padding:30px;height:auto;min-height:0">api 1</div><div class="node" style="width:400px;padding:30px;height:auto;min-height:0">api 2</div><div class="node" style="width:400px;padding:30px;height:auto;min-height:0">api 3</div></div></div>
 <div class="row" data-n="3" style="margin-top:50px;justify-content:center"><span>This is called <b class="y">scaling</b></span></div></section>
 <section id="copy"><h2>Why did nothing change?</h2><div class="flow">
 <div class="node" data-n="1" style="width:470px">Your file<small>sorted by price</small></div><div class="arr" data-n="2"><b class="bad">≠</b></div>
