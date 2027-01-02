@@ -97,6 +97,7 @@ class Take:
         elif k == "code":  # opens files in VS Code from the terminal, as the learner does
             s.focus("xfce4-terminal"); n = s.count(); s.typ("code " + a[1]); time.sleep(.35); s.key("Return"); s.wait_done(n); s.find("microsoft.vscode", 40); time.sleep(4 if "microsoft.vscode" not in s.geo else 1.2); s.full("microsoft.vscode")
         elif k == "editor": s.focus("microsoft.vscode")
+        elif k == "vkey": s.focus("microsoft.vscode"); time.sleep(.3); s.key(a[1]); time.sleep(.6)  # ctrl+Tab: the file before this one
         elif k == "etype": s.focus("microsoft.vscode"); s.typ(a[1], 30)
         elif k == "save": s.focus("microsoft.vscode"); time.sleep(.3); s.key("ctrl+s"); time.sleep(.6)
         elif k == "goto": s.focus("microsoft.vscode"); s.key("ctrl+g"); time.sleep(.5); s.typ(str(a[1])); time.sleep(.2); s.key("Return"); time.sleep(.3); s.key("End")

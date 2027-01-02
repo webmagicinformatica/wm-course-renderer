@@ -12,6 +12,7 @@
  "editor.wordBasedSuggestions": "off",
  "editor.parameterHints.enabled": false,
  "editor.insertSpaces": true,
+ "editor.useTabStops": false,
  "editor.detectIndentation": false,
  "files.insertFinalNewline": true,
  "workbench.startupEditor": "none",
@@ -25,5 +26,18 @@
  "workbench.tips.enabled": false,
  "window.commandCenter": false,
  "git.openRepositoryInParentFolders": "never",
- "git.enabled": false
+ "git.enabled": false,
+ "editor.stickyScroll.enabled": false,
+ "[yaml]": {
+  "editor.autoIndent": "none"
+ },
+ "[dockercompose]": {
+  "editor.autoIndent": "none"
+ },
+ "[dockerfile]": {
+  "editor.autoIndent": "none"
+ },
+ "[python]": {
+  "editor.autoIndent": "none"
+ }
 }
