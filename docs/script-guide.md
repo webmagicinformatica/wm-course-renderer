@@ -280,6 +280,9 @@ is added; always include one.
 
 ## Lab jobs (LV-02)
 
+**New lab videos are not made this way (owner, 2 Jan 2027).** They are real recordings that teach a beginner, made with
+`src/desktop/` and following wm-lms `docs/lab-rules.md`. This section stays for the lab jobs that already exist.
+
 A lab walkthrough is a job like a lesson, with these differences:
 
 | | Lesson | Lab |
