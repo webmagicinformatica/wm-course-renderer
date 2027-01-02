@@ -98,10 +98,11 @@ class Take:
     def run(s):
         sp.run(["pkill", "-f", "lessonslides"]); sp.run(["pkill", "-x", "chrome"]); sp.run(["pkill", "-f", "chromium"]); sp.run(["pkill", "-f", "xfce4-terminal"]); time.sleep(1)
         open(f"{R}/state.txt", "w").write("title 0"); open(DONE, "w").close()
+        open(f"{R}/now.html", "w").write(open(f"{R}/slides.html").read().replace("<!--SLIDES-->", m.SLIDES))
         srv = sp.Popen([sys.executable, "-m", "http.server", "9999", "--bind", "127.0.0.1", "-d", R], stdout=sp.DEVNULL, stderr=sp.DEVNULL)
         time.sleep(.7)
         q = dict(stdout=sp.DEVNULL, stderr=sp.DEVNULL, env=env, start_new_session=True)
-        sp.Popen(["google-chrome", "--force-device-scale-factor=1", f"--user-data-dir={H}/.slides", "--no-first-run", "--class=lessonslides", "--app=http://localhost:9999/slides.html", "--start-fullscreen", "--password-store=basic"], **q)
+        sp.Popen(["google-chrome", "--force-device-scale-factor=1", f"--user-data-dir={H}/.slides", "--no-first-run", "--class=lessonslides", "--app=http://localhost:9999/now.html", "--start-fullscreen", "--password-store=basic"], **q)
         time.sleep(5); i = s.focus("lessonslides"); sh("wmctrl", "-ir", i, "-b", "add,skip_taskbar"); sh("xdotool", "mousemove", "1900", "700")
         cap = sp.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "x11grab", "-framerate", "30", "-video_size", "1920x1080", "-i", ":1", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", "-pix_fmt", "yuv420p", f"{W}/take.mkv"], stdin=sp.PIPE, env=env)
         while not (os.path.exists(f"{W}/take.mkv") and time.time() - os.path.getmtime(f"{W}/take.mkv") < 1 and os.path.getsize(f"{W}/take.mkv") > 1000): time.sleep(.02)

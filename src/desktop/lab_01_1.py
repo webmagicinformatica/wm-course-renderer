@@ -75,3 +75,45 @@ ZOOM = {
  "x2": [("end", 1100, 40, 820)],
  "x4": [("left", 0, 40, 1100)],
 }
+
+# The explanation slides: data-n appears from step n, data-h is highlighted at step n. Styles are in slides.html.
+SLIDES = r"""
+<section id="title"><div style="position:absolute;left:150px;top:350px;border-left:7px solid var(--y);padding-left:50px"><div class="y" style="font:600 32px Outfit;letter-spacing:.14em">HANDS-ON LAB</div><h1 style="margin:22px 0">Install Docker and run<br>your first containers</h1><div class="sub">No Docker experience needed. We start from an empty machine.</div></div></section>
+<section id="why"><h2>The problem Docker solves</h2><div class="grid">
+<div class="card" data-n="1"><h3>Your laptop</h3><p>The app works.<br>Python 3.13, the right settings, the right libraries.</p><h3 class="ok" style="margin-top:34px">✓ Works</h3></div>
+<div class="card" data-n="2"><h3>The server</h3><p>The same app.<br>A different Python version, one library missing.</p><h3 class="bad" style="margin-top:34px">✗ Crashes</h3></div></div>
+<div class="row" data-n="3" style="margin-top:56px;font-size:44px"><span>Docker packs the app <b class="y">with everything it needs</b>, so it runs the same everywhere.</span></div></section>
+<section id="words"><h2>Two words to know</h2><div class="grid">
+<div class="card" data-n="1"><h3 class="y">Image</h3><p>The packed box: the app, its libraries and its settings. It just sits there. Nothing is running.</p><p style="margin-top:28px;color:var(--tx)">Like a recipe.</p></div>
+<div class="card" data-n="2"><h3 class="y">Container</h3><p>A running copy of an image. You can start many from the same image.</p><p style="margin-top:28px;color:var(--tx)">Like the meal you cook from the recipe.</p></div></div></section>
+<section id="build"><h2>What you'll have running</h2><div class="flow">
+<div class="node" data-n="1">Your browser<small>localhost:8080</small></div><div class="arr" data-n="2">port 8080<b>→</b></div>
+<div class="node" data-n="2">Your machine<small>with Docker installed</small></div><div class="arr" data-n="3">port 80<b>→</b></div>
+<div class="node" data-n="3">Container<small>a web server<br>called nginx</small></div></div></section>
+<section id="where"><h2>Where can you do this lab?</h2>
+<div class="row" data-n="1"><span class="num">1</span><span><b class="y">A Linux machine on Azure</b>: this is what I'm using</span></div>
+<div class="row" data-n="2"><span class="num">2</span><span><b>Any other cloud</b>: AWS, Google Cloud and others. The steps are the same on Ubuntu Linux</span></div>
+<div class="row" data-n="3"><span class="num">3</span><span><b>Your own laptop with Docker Desktop</b>: Windows, Mac or Linux. Install it, start it, and skip the install step here</span></div>
+<div class="row" data-n="4"><span class="num">4</span><span><b>A GitHub Codespace</b>: a ready machine in your browser</span></div></section>
+<section id="runcmd"><h2>Read the command before you run it</h2><div class="cmd"><span data-h="1">docker run</span> <span data-h="2">-d</span> <span data-h="3">--name web</span> <span data-h="4">-p 8080:80</span> <span data-h="5">nginx:1.30</span></div>
+<div class="ex" data-n="1"><code>docker run</code><span>Make a container from an image, and start it</span></div>
+<div class="ex" data-n="2"><code>-d</code><span>Run in the background, so you get your terminal back</span></div>
+<div class="ex" data-n="3"><code>--name web</code><span>Call it "web", so it's easy to find</span></div>
+<div class="ex" data-n="4"><code>-p 8080:80</code><span>Your machine's port <b class="y">8080</b> leads to the container's port <b class="y">80</b></span></div>
+<div class="ex" data-n="5"><code>nginx:1.30</code><span>The image to use, and its version</span></div></section>
+<section id="port"><h2>What -p 8080:80 does</h2><div class="flow">
+<div class="node">Your machine<small>door number 8080</small></div><div class="arr" data-n="1">-p 8080:80<b>→</b></div><div class="node">Container<small>door number 80<br>nginx listens here</small></div></div>
+<div class="row" data-n="2" style="margin-top:80px;justify-content:center"><span><b class="y">Left</b> is your machine. <b class="y">Right</b> is the container.</span></div>
+<div class="row" data-n="3" style="justify-content:center"><span class="bad">Leave -p out, and the browser can't get in.</span></div></section>
+<section id="cloud"><h2>On a cloud server with no desktop?</h2>
+<div class="row" data-n="1"><span class="num">1</span><span>Allow port 8080 in the cloud firewall, <b class="y">only from your own IP address</b></span></div>
+<div class="row" data-n="2"><span class="num">2</span><span>On your laptop, open <b class="y" style="font-family:JB">http://&lt;the machine's public IP&gt;:8080</b></span></div>
+<div class="row" data-n="3"><span class="num">3</span><span>Close the port again when you finish</span></div></section>
+<section id="recap"><h2>What you learned</h2>
+<div class="row" data-n="1"><span class="num">1</span><span>An <b class="y">image</b> is the packed app. A <b class="y">container</b> is a running copy.</span></div>
+<div class="row" data-n="2"><span class="num">2</span><span><b class="y" style="font-family:JB">docker run</b> starts one. <b class="y" style="font-family:JB">-p 8080:80</b> lets your browser in.</span></div>
+<div class="row" data-n="3"><span class="num">3</span><span><b class="y" style="font-family:JB">docker ps</b> shows what's running. <b class="y" style="font-family:JB">docker logs</b> shows what it's doing.</span></div>
+<div class="row" data-n="4"><span class="num">4</span><span><b class="y" style="font-family:JB">docker stop</b>, then <b class="y" style="font-family:JB">docker rm</b>, clears it away.</span></div></section>
+<section id="try"><h2>Now you try</h2><div class="card"><p style="color:var(--tx);font-size:42px">Run a different web server, called Apache, on port 8082.</p><p style="margin-top:26px">Image: <b class="y" style="font-family:JB">httpd:2.4</b> &nbsp; It listens on port 80 inside the container.</p><p style="margin-top:26px">You've got it when your browser says <b class="ok">It works!</b></p></div>
+<div class="row sub" data-n="1" style="margin-top:56px">Next lab: starting, stopping and fixing containers that go wrong</div></section>
+"""
