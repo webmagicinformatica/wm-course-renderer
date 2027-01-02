@@ -334,10 +334,19 @@
     return {
       fit() {
         const H = (hd ? 600 : 740) - 58 - 52;
-        const rowsN = blocks.reduce((a, b) => a + 1 + b.outN, 0) + blocks.length * 0.5;
-        const longest = Math.max(10, ...sc.units.map((u) => Math.max(u.cmd.length + 2, ...u.out.map((l) => l.length))));
         const width = body.clientWidth - 70;
-        fsz = Math.max(17, Math.floor(Math.min(30, H / (rowsN * 1.45), width / (longest * 0.6))));
+        // long lines wrap, so one long command doesn't shrink the whole window: the largest size whose wrapped
+        // rows fit (24 px and up; smaller only when the session itself is too tall)
+        const lens = sc.units.flatMap((u) => [u.cmd.length + 3, ...u.out.map((l) => l.length)]);
+        const fits = (fs) => {
+          const cols = Math.max(20, Math.floor(width / (fs * 0.6)));
+          const rowsN = lens.reduce((n, l) => n + Math.max(1, Math.ceil(l / cols)), 0) + blocks.length * 0.5;
+          return rowsN * Math.round(fs * 1.45) <= H;
+        };
+        const longest = Math.max(10, ...lens);
+        const unwrapped = Math.floor(width / (longest * 0.6));
+        fsz = Math.min(30, Math.max(unwrapped, 24));
+        while (fsz > 17 && !fits(fsz)) fsz--;
         body.style.fontSize = fsz + "px";
         body.style.lineHeight = Math.round(fsz * 1.45) + "px";
         if (hd) fit(hd.h1, 150, 40);
