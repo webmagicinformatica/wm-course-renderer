@@ -58,7 +58,7 @@ BEATS = [
  ("d1", "Second improvement. Copy, dot, dot, takes everything in the folder. Let me show you why that's dangerous. Many projects have a file called dot env, with passwords in it. I'll make one.", [("run", "clear"), ("at", "make"), ("run", "echo 'DB_PASSWORD=my-secret' > .env")], "Second improvement. COPY . . takes everything in the folder. Let me show you why that's dangerous. Many projects have a file called .env, with passwords in it. I'll make one."),
  ("d2", "Build, and ask a container to print that file. There's the password, inside the image. Anyone you share the image with can read it.", [("run", "docker build -q -t shop-api:dev ."), ("run", "docker run --rm shop-api:dev cat .env")]),
  ("d3", "So we write a list of files that must stay out. It's called dot docker ignore. The secrets file, the Git history, and the temporary files that Python makes.", [("term",), ("code", ".dockerignore"), ("at", "secrets"), ("etype", ".env\n"), ("at", "Git"), ("etype", ".git\n"), ("at", "temporary"), ("etype", "__pycache__\n"), ("save",)], "So we write a list of files that must stay out. It's called .dockerignore. The secrets file, the Git history, and the temporary files that Python makes."),
- ("d4", "Build again, and try to read it. No such file. The password stays on your machine.", [("term",), ("run", "clear"), ("run", "docker build -q -t shop-api:dev ."), ("run", "docker run --rm shop-api:dev cat .env")]),
+ ("d4", "Build again, and try to read it. No such file. The password stays on your machine.", [("term",), ("run", "clear"), ("run", "docker build -q -t shop-api:dev ."), ("run_fail", "docker run --rm shop-api:dev cat .env")]),
  ("e1", "Third improvement. When Docker says a container is up, it only means the program is running. It doesn't mean it works. A program can be stuck, and still be up.", [S("health", 1), ("at", "stuck"), S("health", 2)]),
  ("e2", "So we give Docker a question to ask, again and again. Here, it opens the health address of our app. An answer means healthy. No answer, three times in a row, means unhealthy.", [S("health", 3), ("at", "answer"), S("health", 4), ("at", "No"), S("health", 5)]),
  ("f1", "It's one more instruction in the Dockerfile, called health check. Ask every five seconds. Wait at most three seconds for the answer. And give up after three tries.", [("term",), ("code", "Dockerfile"), ("goto", 10), ("etype", "\n" + CHECK.split("\n")[0] + "\n")], "It's one more instruction in the Dockerfile, called HEALTHCHECK. Ask every five seconds. Wait at most three seconds for the answer. And give up after three tries."),
@@ -79,6 +79,11 @@ BEATS = [
 ]
 
 ZOOM = {
+ "a2": [("small", 470, 45, 1080)],
+ "c1": [("first", 470, 45, 1080, "c2")],
+ "d3": [("called", 470, 45, 1080)],
+ "f1": [("Ask", 470, 45, 1240, "f2")],
+ "g1": [("port", 470, 45, 1240)],
  "a4": [("step", 0, 40, 1300)],
  "c6": [("word", 0, 40, 1300)],
  "d4": [("No", 0, 40, 1200)],

@@ -30,12 +30,12 @@ BEATS = [
  ("g4", "Then replace the old container with one from the new image.", [("run", "docker rm -f api"), ("run", "docker run -d --name api -p 8000:8000 shop-api:0.2")]),
  ("g5", "Refresh, and the mug costs nine. Change, build, replace. That's how every app in a container gets updated.", [("sleep", 1), ("refresh",)]),
  ("h1", "Now a mistake that catches nearly everyone once. In the Dockerfile, I change the host from the zeros to one two seven, zero, zero, one. That's the address called localhost.", [("term",), ("code", "Dockerfile"), ("goto", 9), ("left", 20), ("at", "zeros"), ("erase", 7), ("etype", "127.0.0.1"), ("save",)], "Now a mistake that catches nearly everyone once. In the Dockerfile, I change the host from the zeros to 127.0.0.1. That's the address called localhost."),
- ("h2", "Build it with the name broken, and run it on port eight thousand and one.", [("term",), ("run", "clear"), ("run", "docker build -q -t shop-api:broken ."), ("run", "docker run -d --name broken -p 8001:8000 shop-api:broken")], "Build it with the name broken, and run it on port 8001."),
+ ("h2", "Build it with the name broken, and run it on port eight thousand and one. The first container still uses eight thousand, so this one needs a door of its own.", [("term",), ("run", "clear"), ("run", "docker build -q -t shop-api:broken ."), ("run", "docker run -d --name broken -p 8001:8000 shop-api:broken")], "Build it with the name broken, and run it on port 8001. The first container still uses 8000, so this one needs a door of its own."),
  ("h3", "Open it. An error. The browser gets no answer.", [("url_tab", "localhost:8001/products")]),
  ("h4", "You know the routine. Status: up. Logs: no error, the server is running. But read where: on one two seven, zero, zero, one.", [("term",), ("run", "clear"), ("run", "docker ps --filter name=broken --format '{{.Names}}: {{.Status}}'"), ("run", "docker logs broken")], "You know the routine. Status: up. Logs: no error, the server is running. But read where: on 127.0.0.1."),
  ("h5", "Inside a container, localhost means the container itself. So the app only listens to itself, and your browser is outside. Zero, zero, zero, zero means: listen to everyone who comes in through the open port.", [S("host", 1), ("at", "browser"), S("host", 2), ("at", "everyone"), S("host", 3)], "Inside a container, localhost means the container itself. So the app only listens to itself, and your browser is outside. 0.0.0.0 means: listen to everyone who comes in through the open port."),
  ("h6", "So put the zeros back, and save.", [("editor",), ("goto", 9), ("left", 20), ("erase", 9), ("etype", "0.0.0.0"), ("save",)]),
- ("h7", "Build, replace, and run.", [("term",), ("run", "clear"), ("run", "docker build -q -t shop-api:0.2 ."), ("run", "docker rm -f broken"), ("run", "docker run -d --name fixed -p 8001:8000 shop-api:0.2")]),
+ ("h7", "Build, replace, and run. The same three steps as before. You'll do them so often, that soon you won't have to think about them.", [("term",), ("run", "clear"), ("run", "docker build -q -t shop-api:0.2 ."), ("run", "docker rm -f broken"), ("run", "docker run -d --name fixed -p 8001:8000 shop-api:0.2")]),
  ("h8", "Refresh. And it answers.", [("sleep", 1), ("refresh",)]),
  ("i1", "Clean up. Remove both containers, and the broken image. R M I means remove image. Keep the good one, we make it better in the next lab.", [("term",), ("run", "clear"), ("run", "docker rm -f api fixed"), ("at", "image"), ("run", "docker rmi shop-api:broken"), ("run", "docker images shop-api")], "Clean up. Remove both containers, and the broken image. rmi means remove image. Keep the good one, we make it better in the next lab."),
  ("z1", "Let's go over it. A Dockerfile is the list of steps. Build turns it into an image. Run starts it.", [S("recap", 1), ("at", "image"), S("recap", 2)]),
@@ -44,6 +44,12 @@ BEATS = [
 ]
 
 ZOOM = {
+ "b3": [("app", 470, 45, 1180, "b5")],
+ "c1": [("lists", 470, 45, 1080)],
+ "d2": [("From", 470, 45, 1080, "d6")],
+ "g1": [("coffee", 470, 45, 1080)],
+ "h1": [("Dockerfile", 470, 45, 1080)],
+ "h6": [("zeros", 470, 45, 1080)],
  "e3": [("From", 0, 40, 1440)],
  "f2": [("list", 0, 40, 1240)],
  "g2": [("Still", 0, 40, 1240)],

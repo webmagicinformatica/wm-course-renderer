@@ -61,6 +61,8 @@ class Take:
             if s.now() - a > limit: raise RuntimeError("command did not finish")
             time.sleep(.05)
         b = s.now(); s.slow.append((a, b))
+    def failed(s):  # the shell writes 0 or 1 after each command (PROMPT_COMMAND in .bashrc)
+        with open(DONE) as f: return f.read()[-1:] == "1"
     def act(s, a, b0, words):
         k = a[0]
         if k == "at":
@@ -77,8 +79,9 @@ class Take:
         elif k == "type": s.pend = s.count(); s.typ(a[1])
         elif k == "enter": s.key("Return")
         elif k == "wait_done": s.wait_done(s.pend)
-        elif k == "run":
+        elif k in ("run", "run_fail"):  # run_fail: a mistake made on purpose, so it must fail
             n = s.count(); s.typ(a[1]); time.sleep(.35); s.key("Return"); s.wait_done(n)
+            if s.failed() != (k == "run_fail"): s.errors.append(("unexpected failure: " if k == "run" else "should have failed: ") + a[1][:80])
             if a[1] != "clear": time.sleep(.5)
         elif k == "run_shell": n = s.count(); s.typ(a[1]); time.sleep(.3); s.key("Return"); s.wait_done(n)
         elif k == "open_browser": s.desktop(); time.sleep(.6); s.click(984, 1057); time.sleep(.4); s.move(1890, 640); s.find("chromium"); time.sleep(1); s.full("chromium")
