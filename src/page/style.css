@@ -151,7 +151,7 @@ body { font-family: "Inter", sans-serif; color: var(--tx); -webkit-font-smoothin
 .term .tb { margin-bottom: .5em; }
 .term .cmd { white-space: pre-wrap; word-break: break-all; color: #F3F5FA; font-weight: 600; }
 .term .ps { color: var(--ok); }
-.term .cur { display: inline-block; width: .6em; height: 1.1em; vertical-align: text-bottom; background: var(--y); margin-left: 2px; }
+.term .cur { display: inline-block; width: .6em; height: 1.1em; vertical-align: text-bottom; background: var(--y); margin: 0 -.8em 0 2px; }
 .term .out { white-space: pre-wrap; word-break: break-all; color: #9FB0CC; }
 .clk { position: absolute; left: 140px; right: 140px; top: 290px; padding: 34px 44px; display: flex; flex-direction: column; gap: 22px; font-size: 38px; }
 .clk .crow { display: flex; align-items: center; gap: 26px; }
