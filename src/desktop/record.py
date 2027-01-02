@@ -44,7 +44,7 @@ class Take:
         sh("wmctrl", "-ir", i, "-e", f"0,{x},{y},{w},{h}"); time.sleep(.3)
     def desktop(s):  # "show desktop" skips the slides window, so minimise everything by id
         for l in sh("wmctrl", "-lx").splitlines():
-            if any(n in l.lower() for n in ("lessonslides", "xfce4-terminal", "chromium")): sh("xdotool", "windowminimize", str(int(l.split()[0], 16)))
+            if any(n in l.lower() for n in ("lessonslides", "xfce4-terminal", "chromium", "microsoft.vscode")): sh("xdotool", "windowminimize", str(int(l.split()[0], 16)))
         time.sleep(.3)
     def full(s, name): s.place(name, 0, 27, 1920, 975)  # between the top bar and the dock
     def typ(s, t, d=42):
@@ -91,16 +91,27 @@ class Take:
             for _ in range(a[1]): s.key("ctrl+minus")
             time.sleep(.3); s.place("xfce4-terminal", *s.geo["xfce4-terminal"])
         elif k == "full_term": s.full("xfce4-terminal")
+        elif k == "code":  # opens files in VS Code from the terminal, as the learner does
+            s.focus("xfce4-terminal"); n = s.count(); s.typ("code " + a[1]); time.sleep(.35); s.key("Return"); s.wait_done(n); s.find("microsoft.vscode", 40); time.sleep(4 if "microsoft.vscode" not in s.geo else 1.2); s.full("microsoft.vscode")
+        elif k == "editor": s.focus("microsoft.vscode")
+        elif k == "etype": s.focus("microsoft.vscode"); s.typ(a[1], 30)
+        elif k == "save": s.focus("microsoft.vscode"); time.sleep(.3); s.key("ctrl+s"); time.sleep(.6)
+        elif k == "goto": s.focus("microsoft.vscode"); s.key("ctrl+g"); time.sleep(.5); s.typ(str(a[1])); time.sleep(.2); s.key("Return"); time.sleep(.3); s.key("End")
+        elif k == "erase":  # delete n characters to the left, slowly enough to follow
+            for _ in range(a[1]): s.key("BackSpace"); time.sleep(.07)
+        elif k == "left":
+            for _ in range(a[1]): s.key("Left")
         elif k == "sleep": time.sleep(a[1])
         elif k == "answer": s.typ(a[1], 120); time.sleep(.6); s.key("Return")
         elif k == "side": s.place("chromium", 1160, 27, 760, 980); s.place("xfce4-terminal", 0, 27, 1150, 980)
         else: raise RuntimeError(f"unknown action {k}")
     def run(s):
-        sp.run(["pkill", "-f", "lessonslides"]); sp.run(["pkill", "-x", "chrome"]); sp.run(["pkill", "-f", "chromium"]); sp.run(["pkill", "-f", "xfce4-terminal"]); time.sleep(1)
+        sp.run(["pkill", "-f", "lessonslides"]); sp.run(["pkill", "-x", "chrome"]); sp.run(["pkill", "-f", "chromium"]); sp.run(["pkill", "-f", "xfce4-terminal"]); sp.run(["pkill", "-f", "/usr/share/code/"]); time.sleep(1)
         open(f"{R}/state.txt", "w").write("title 0"); open(DONE, "w").close()
         open(f"{R}/now.html", "w").write(open(f"{R}/slides.html").read().replace("<!--SLIDES-->", m.SLIDES))
         srv = sp.Popen([sys.executable, "-m", "http.server", "9999", "--bind", "127.0.0.1", "-d", R], stdout=sp.DEVNULL, stderr=sp.DEVNULL)
         time.sleep(.7)
+        if getattr(m, "SETUP", ""): sp.run(["bash", "-euc", m.SETUP], check=True, stdout=sp.DEVNULL, stderr=sp.DEVNULL)  # what the learner has from earlier labs
         q = dict(stdout=sp.DEVNULL, stderr=sp.DEVNULL, env=env, start_new_session=True)
         sp.Popen(["google-chrome", "--force-device-scale-factor=1", f"--user-data-dir={H}/.slides", "--no-first-run", "--class=lessonslides", "--app=http://localhost:9999/now.html", "--start-fullscreen", "--password-store=basic"], **q)
         time.sleep(5); i = s.focus("lessonslides"); sh("wmctrl", "-ir", i, "-b", "add,skip_taskbar"); sh("xdotool", "mousemove", "1900", "700")
@@ -166,7 +177,9 @@ def edit():
         cx = "(" + "+".join(f"{q[3]:.0f}*{x}" for q, x in zip(zs, e)) + f")/max({tot},0.0001)"; cy = "(" + "+".join(f"{q[4]:.0f}*{x}" for q, x in zip(zs, e)) + f")/max({tot},0.0001)"
         zoom = f",zoompan=z='{z}':x='clip({cx}-iw/zoom/2,0,iw-iw/zoom)':y='clip({cy}-ih/zoom/2,0,ih-ih/zoom)':d=1:s=1920x1080:fps=30"
     sf.write(f"{W}/voice.wav", buf, sr)
-    fl = ";".join(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS[v{k}]" for k, (a, b) in enumerate(keep)) + ";" + "".join(f"[v{k}]" for k in range(len(keep))) + f"concat=n={len(keep)}:v=1:a=0,fps=30{zoom}[v];[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]"
+    # Cut waits are dropped frame by frame (select). Separate trims joined with concat held the whole take in memory.
+    sel = "+".join(f"gte(t,{a:.3f})*lt(t,{b:.3f})" for a, b in keep)
+    fl = f"[0:v]fps=30,select='{sel}',setpts=N/30/TB{zoom}[v];[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]"
     sp.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{off:.3f}", "-i", f"{W}/take.mkv", "-i", f"{W}/voice.wav", "-filter_complex", fl, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.3f}", "-movflags", "+faststart", f"{W}/{LAB}.mp4"], check=True)
     f = lambda t: f"{int(t // 3600):02d}:{int(t // 60) % 60:02d}:{t % 60:06.3f}"
     esc = lambda x: x.replace("&", "&amp;").replace("<", "&lt;")
